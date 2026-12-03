@@ -1062,17 +1062,19 @@ PI.KNOWLEDGE.ch3 = {
   sections: [
     { id: "phenylpropanoid", title: "壹、類苯基丙烷", items: [
       { title: "合成與代謝", source: SRC4 + " p.30",
+        text: "1. 合成途徑：前驅物由★{{shikimic acid pathway|反應|Acetate-Mevalonate pathway/Acetate-Malonate pathway/Mannich-type condensation}} 合成而來\n2. 前驅物：cinnamic acid、p-hydroxycinnamic acid(★{{p-coumaric acid|成分|ferulic acid/gallic acid/caffeic acid}})\n3. 精簡圖示：",
+        images: ["assets/knowledge/pcog/phenylpropanoid-pathway.jpg"] },
+      { title: "成分分類與特性", source: SRC4 + " p.30", plain: true,
         points: [
-          "合成途徑：前驅物由★{{shikimic acid pathway|反應|Acetate-Mevalonate pathway/Acetate-Malonate pathway/Mannich-type condensation}} 合成而來",
-          "前驅物：cinnamic acid、p-hydroxycinnamic acid（★{{p-coumaric acid|成分|ferulic acid/gallic acid/caffeic acid}}）",
-          "精簡圖示：PEP ＋ D-Erythrose-4-phosphate → {{DAHP|中間產物|Mevalonate/Malonyl CoA/Squalene}} →（Shikimic acid pathway）→ phenylalanine → Cinnamic acid → ★p-Coumaric acid；tyrosine → ★p-Coumaric acid → 各式類苯基丙烷衍生物"
-        ] },
-      { title: "成分分類與特性", source: SRC4 + " p.30",
-        points: [
-          "分類：Simple phenylpropanoids（簡單類苯基丙烷）、Lignans（木酚素）、Neolignans（新木酚素）、Flavonoids（黃酮類）、Tannins（單寧）、Lignins（木質素）",
-          "特性：在自然界中主要以{{酚醛（phenolic）|結構|醣苷/生物鹼/萜類}}的形式存在",
-          "特性：結構上接著至少一個的 {{hydroxyl group（-OH）|結構|carboxyl group（-COOH）/amino group（-NH₂）/methyl group（-CH₃）}}，因此統稱為多酚類植物（plant phenolics）",
-          "特性：可作為組成高分子量聚合物的單元，最主要形成的聚合物為{{木質素（Lignins）和丹寧（Tannins）|分類|黃酮類和香豆素/木酚素和新木酚素/澱粉和纖維素}}"
+          "一、分類：",
+          "> 1. Simle phenylpropanoids(簡單類苯基丙烷)",
+          "> 2. Lignans(木酚素)、Neolignans(新木酚素)",
+          "> 3. Flavonoids(黃酮類)",
+          "> 4. Tannins(單寧)、Lignins(木質素)",
+          "二、特性：",
+          "> 1. 在自然界中主要以{{酚醛(phenolic)|結構|醣苷/生物鹼/萜類}}的形式存在",
+          "> 2. 結構上接著至少一個的 {{hydroxyl group(-OH)|結構|carboxyl group(-COOH)/amino group(-NH₂)/methyl group(-CH₃)}}，因此統稱為多酚類植物(plant phenolics)",
+          "> 3. 可作為組成高分子量聚合物的單元，最主要形成的聚合物為{{木質素(Lignins)和丹寧(Tannins)|分類|黃酮類和香豆素/木酚素和新木酚素/澱粉和纖維素}}"
         ] }
     ] },
     { id: "lignan", title: "貳、木酚素（Lignans）或新木酚素（Neolignans）", items: [
@@ -1082,42 +1084,36 @@ PI.KNOWLEDGE.ch3 = {
           "Neolignans：藉彼此間側鏈上{{不對稱|結構|對稱/反式/順式}}的 C-C 鍵結所合成",
           "木酚素為類苯丙烷的高分子量聚合物，常以★{{雙聚合體|結構|單體/三聚合體/四聚合體}}（dimeric phenylpropanoid derivatives）存在；具{{抗腫瘤與抗病毒|作用|抗凝血與抗痙攣/收斂與止血/保肝與抗氧化}}活性"
         ] },
-      { title: "Etoposide & Teniposide（皆為 podophyllotoxin 的半合成產物）", group: "Lignans", source: SRC4 + " p.33",
+      { title: "Etoposide&Teniposide (皆為 podophyllotoxin 的半合成產物)", group: "Lignans", source: SRC4 + " p.33",
         table: {
           head: ["", "結構", "機轉", "用途"],
           rows: [
-            [{ t: "Etoposide", b: true }, "1. C 環之 C-1 上有★ethylidene glucoside（因此減低抑制微管聚集的毒性）\n2. E 環上 C-4 接 OH（與 Etoposide 引導 DNA 單鏈斷裂有關）",
-              { t: "（機轉尚不明確）\n1. 作用在細胞週期：誘導 G2-phase 停止、優先殺死正值★G2 和 S 後期（late S phases）的細胞\n2. 活化核酸內切酶：間接誘導單股 DNA 的斷裂、★抑制 Topoisomerase II\n3. 藉 E 環上 4′-OH 代謝所產生的自由基阻斷癌細胞生長", rs: 2 },
-              "1. 常與化療製劑併用，治療難治的睪丸癌\n2. 小細胞肺癌（第一線）"],
-            [{ t: "Teniposide", b: true }, "1. Glucopyranoside 環上接 thenylidene ring（Podophyllotoxin 則是接 Me）", null,
-              "小孩急性淋巴細胞性白血病（childhood acute lymphocytic leukemia, ALL）的引導療法"]
-          ] },
-        points: [
-          "Etoposide 的 C 環之 C-1 上有★{{ethylidene glucoside|結構|thenylidene ring/lactone ring/methyl group}}，因此減低抑制微管聚集的毒性",
-          "Teniposide 的 Glucopyranoside 環上接 {{thenylidene ring|結構|ethylidene glucoside/OH 基/Me}}（Podophyllotoxin 則是接 Me）",
-          "優先殺死正值★{{G2 和 S 後期|名詞|G1 期/M 期/G0 期}}的細胞，並★抑制 {{Topoisomerase II|標的|Topoisomerase I/Tubulin/DHFR}}",
-          "Etoposide：小細胞肺癌（第一線）、難治的{{睪丸癌|疾病|乳癌/大腸癌/肝癌}}；Teniposide：小孩{{急性淋巴細胞性白血病|疾病|慢性骨髓性白血病/霍奇金氏淋巴瘤/神經母細胞瘤}}（ALL）的引導療法"
-        ] }
+            [{ t: "Etoposide", b: true }, "1. C 環之 C-1 上有★{{ethylidene glucoside|結構|thenylidene ring/lactone ring/methyl group}}\n(因此減低抑制微管聚集的毒性)\n2. E 環上 C-4 接 OH\n(與 Etoposide 引導 DNA 單鍵斷裂有關)",
+              { t: "(機轉尚不明確)\n1. 作用在細胞週期：誘導 G2-phase 停止、優先殺死正值★{{G2 和 S 後期|名詞|G1 期/M 期/G0 期}}(late S phases)的細胞\n2. 活化核酸內切酶：間接誘導單股 DNA 的斷裂、★抑制 {{Topoisomerase II|標的|Topoisomerase I/Tubulin/DHFR}}\n3. 藉 E 環上 4'-OH 代謝所產生的自由基阻斷癌細胞生長", rs: 2 },
+              "1. 常與化療製劑併用，治療難治的{{睪丸癌|疾病|乳癌/大腸癌/肝癌}}\n2. 小細胞肺癌(第一線)"],
+            [{ t: "Teniposide", b: true }, "1. Glucopyranoside 環上接 {{thenylidene ring|結構|ethylidene glucoside/OH 基/Me}}\n(Podophyllotoxin 則是接 Me)", null,
+              "小孩{{急性淋巴細胞性白血病|疾病|慢性骨髓性白血病/霍奇金氏淋巴瘤/神經母細胞瘤}}(childhood acute lymphocytic leukemia,ALL)的引導療法"]
+          ] } }
     ] },
     { id: "flavonoid", title: "參、黃酮類（Flavonoids）", items: [
       { title: "生合成", group: "Flavonoids", source: SRC4 + " p.34",
-        points: [
-          "由★p-Coumaroyl CoA 和 {{3|數值|1/2/4}} 個 Malonyl CoA 反應而得，以★{{C6-C3-C6|結構|C6-C3/C6-C1/C6-C2-C6}} 為基本骨架，具抗微生物的作用",
-          "合成途徑：(1) p-Coumaroyl CoA 和 3 個 Malonyl CoA 反應，來延長原本的側鏈 → (2) 關閉 A 環，形成 {{Chalcones|結構|Flavanone/Coumarins/Lignans}} 的結構（Naringenin chalcone）→ (3) 關閉 B 環，得到 {{flavanone|結構|chalcone/flavone/anthocyanidin}}（Naringenin）"
-        ] }
+        text: "※由★p-Coumaroyl CoA 和 {{3|數值|1/2/4}} 個 Malonyl CoA 反應而得，以★{{C6-C3-C6|結構|C6-C3/C6-C1/C6-C2-C6}} 為基本骨架，具抗微生物的作用\n1. 合成途徑：\n(1) p-Coumaroyl CoA 和 3 個 Malonyl CoA 反應，來延長原本的側鍊\n(2) 關閉 A 環，形成 {{Chalcones|結構|Flavanone/Coumarins/Lignans}} 的結構\n(3) 關閉 B 環，得到 {{flavanone|結構|chalcone/flavone/anthocyanidin}}",
+        images: ["assets/knowledge/pcog/flavonoid-synthesis.jpg"] }
     ] },
     { id: "tannin", title: "肆、單寧（Tannins）", items: [
-      { title: "Tannins 重要的性質與分類★", group: "Tannins", source: SRC4 + " p.36",
+      { title: "其他：一、Tannins 重要的性質與分類★", group: "Tannins", source: SRC4 + " p.36", plain: true,
         points: [
-          "常以★{{多酚類物質|結構|生物鹼/醣苷/萜類}}的混合物存在，無晶型",
-          "水解型：構成單位 → {{gallic acid 和醣類|結構|catechin/flavan-3-ol/leucocyanidin}}；兩者結合成酯",
-          "非水解型（縮合型）：構成單位 → {{catechin|結構|gallic acid/ellagic acid/glucose}}，屬 flavan-3-ol 或 flavan-3,4-diol，如 leucocyanidin；檳榔、★綠茶、葡萄籽富含",
-          "非水解型與熱酸反應會產生花青素單體（anthocyanidin）；加入水解劑時，會發生聚合反應產生不溶於水紅色產物 {{phlobaphene|成分|anthocyanidin/ellagic acid/catechin}}",
-          "易與單寧形成沉澱：★生物鹼（用於{{生物鹼中毒|用途|重金屬中毒/燒燙傷/口腔癌}}）、金屬離子、★蛋白質（可收斂、止血）、明膠",
-          "特殊反應：★Fe³⁺ → {{深藍／黑綠色|顏色|深紅色/黃色/無色}}水溶性物質；鐵氰化鉀（potassium ferricyanide）／氨 → {{深紅色|顏色|深藍色/黑綠色/黃色}}",
-          "特性：胃腸道疾病及皮膚擦傷可利用收斂作用，內服止瀉，外用消腫；可治療燒燙傷，形成抗菌保護膜",
-          "特性：可當{{抗氧化劑|用途|抗凝血劑/利尿劑/瀉劑}}，是體內自由基清道夫",
-          "（缺點）致癌性：可能引起口腔與食道癌（{{檳榔|生藥中文名|綠茶/葡萄籽/五倍子}}，富含非水解型單寧）、食道潰瘍或阻塞（茶，長期飲用造成）"
+          "1. 常以★{{多酚類物質|結構|生物鹼/醣苷/萜類}}的混合物存在，無晶型",
+          "2. 分類：",
+          "> (1) 水解型：構成單位 → {{gallic acid 和醣類|結構|catechin/flavan-3-ol/leucocyanidin}}；兩者結合成酯",
+          "> (2) 非水解型(縮合型)：構成單位 → {{catechin|結構|gallic acid/ellagic acid/glucose}}，屬 flavan-3-ol 或 flavan-3,4-diol，如 leucocyanidin。與熱酸反應會產生花青素單體(anthocyanidin)。檳榔、★綠茶、葡萄籽富含。加入水解劑時，會發生聚合反應產生不溶於水紅色產物 {{phlobaphene|成分|anthocyanidin/ellagic acid/catechin}}",
+          "3. 易與單寧形成沉澱：★生物鹼(用於{{生物鹼中毒|用途|重金屬中毒/燒燙傷/口腔癌}})、金屬離子、★蛋白質(可收斂、止血)、明膠",
+          "4. 特殊反應：★Fe⁺³ → {{深藍/黑綠色|顏色|深紅色/黃色/無色}}水溶性物質；鐵氰化鉀(potassium ferricyanide)/氨 → {{深紅色|顏色|深藍色/黑綠色/黃色}}",
+          "5. 特性：",
+          "> (1) 胃腸道疾病及皮膚擦傷可利用收斂作用，內服止瀉，外用消腫",
+          "> (2) 可治療燒燙傷，形成抗菌保護膜",
+          "> (3) 可當{{抗氧化劑|用途|抗凝血劑/利尿劑/瀉劑}}，是體內自由基清道夫",
+          "> (4) (缺點)致癌性：可能引起口腔與食道癌({{檳榔|生藥中文名|綠茶/葡萄籽/五倍子}}，富含非水解型單寧)、食道潰瘍或阻塞(茶，長期飲用造成)"
         ] }
     ] }
   ]
