@@ -2412,7 +2412,14 @@ kA(21, "Benzodiazepines", 137, "BZD 的作用時間", { table: {
   ["", "{{Temazepam|藥名}}", "Flurazepam"],
   ["", "", "Halazepam"] ] } });
 
-/* 講義第 138～162 頁（22～25 章）暫時沒有收錄。 */
+/* 講義第 138～159 頁（22、23 章）暫時沒有收錄。 */
+/* ===== 第 23-1 章 亨庭頓手足舞蹈症（拍攝第 160 頁）===== */
+chA(123, "23-1", "亨庭頓手足舞蹈症", "160");
+kA(123, "亨庭頓手足舞蹈症", 160, "亨庭頓手足舞蹈症（Huntington's disease）", { table: { head: ["藥物機轉", "藥名"], rows: [
+  [{ t: "疾病說明", b: true }, "1. 是一種{{遺傳性|性質}}的退化性中樞疾病\n2. 基底神經核中多巴胺、{{乙醯膽鹼|物質}}及 GABA 三種神經傳遞物質的不平衡所產生的中樞疾病\n3. 抑制{{多巴胺|物質}}神經傳遞系統的藥物可以緩解亨庭頓手足舞蹈症的臨床病症"],
+  [{ t: "Dopamine-antagonist", b: true }, "Haloperidol、Olanzapine、{{Risperidone|藥名}}"],
+  [{ t: "排空單胺（Dopamine）", b: true }, "{{Tetrabenazine|藥名}}、Deutetrabenazine、Reserpine"] ] } });
+/* 講義第 161～162 頁（24、25 章）暫時沒有收錄。 */
 
 /* ================= 心血管島（26～33） ================= */
 isleA("cardio", "心血管島", { ground: "#E8A9B6", light: "#F0C2CB", cliff: "#C27A89" });
