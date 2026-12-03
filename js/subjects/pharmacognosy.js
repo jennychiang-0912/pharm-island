@@ -1796,29 +1796,15 @@ PI.KNOWLEDGE.ch7 = {
     { id: "resin", title: "參、樹脂及樹脂類化合物", items: [
       { title: "成分分類與特性", source: SRC8 + " p.54",
         table: {
-          head: ["分類", "組成", "生藥"],
+          head: ["分類", "樹脂(Resins)", "油樹脂(Oleoresins)", "油膠樹脂(Oleo-gum-resins)", "香膠(Balsams)", "苷樹脂(Glycoresins)"],
           rows: [
-            [{ t: "樹脂（Resins）", b: true }, "多種物質", "松香（Rosin）、北美聖草（Eriodictyon）、乳香（Mastic）、印度大麻（Cannabis）、卡法椒（Kava）、藥喇叭（Jalap）"],
-            [{ t: "油樹脂（Oleoresins）", b: true }, "樹脂和揮發油", "松節油脂（Turpentine）、薑（Ginger）、辣椒（Capsicum）"],
-            [{ t: "油膠樹脂（Oleo-gum-resins）", b: true }, "油樹脂和樹膠", "沒藥（Myrrh）、阿魏（Asafetida）"],
-            [{ t: "香膠（Balsams）", b: true }, "肉桂酸（cinnamic acid）、苯甲酸或此二者之酯類的樹脂", "祕魯香膠（Peruvian Balsam）、吐魯香膠（Tolu Balsam）、安息香（Benzoin）"],
-            [{ t: "苷樹脂（Glycoresins）", b: true }, "樹脂和糖基", "配醣體"]
-          ] },
+            [{ t: "組成", b: true }, "多種物質", "樹脂和{{揮發油|成分|樹膠/糖基/肉桂酸}}", "{{油樹脂和樹膠|成分|樹脂和揮發油/樹脂和糖基/肉桂酸和苯甲酸}}", "肉桂酸(cinnamic acid)、{{苯甲酸|成分|阿魏酸/松香酸/沒食子酸}}或此二者之酯類的樹脂", "樹脂和{{糖基|成分|揮發油/樹膠/肉桂酸}}"],
+            [{ t: "生藥", b: true }, "松香(Rosin)、北美聖草(Eriodictyon)、乳香(Mastic)、印度大麻(Cannabis)、卡法椒(Kava)、藥喇叭(Jalap)", "松節油脂(Turpentine)\n薑(Ginger)\n辣椒(Capsicum)", "沒藥(Myrrh)\n阿魏(Asafetida)", "祕魯香膠(Peruvian Balsam)\n吐魯香膠(Tolu Balsam)\n安息香(Benzoin)", "配醣體"]
+          ] } },
+      { title: "其他：一、複方安息香酊(compound benzoin tincture)", group: "Balsams", source: SRC8 + " p.56", plain: true,
         points: [
-          "油樹脂（Oleoresins）：由樹脂和{{揮發油|成分|樹膠/糖基/肉桂酸}}組成，如松節油脂、薑、辣椒",
-          "油膠樹脂（Oleo-gum-resins）：由{{油樹脂和樹膠|成分|樹脂和揮發油/樹脂和糖基/肉桂酸和苯甲酸}}組成，如沒藥、阿魏",
-          "香膠（Balsams）：含肉桂酸（cinnamic acid）、{{苯甲酸|成分|阿魏酸/松香酸/沒食子酸}}或此二者之酯類的樹脂",
-          "苷樹脂（Glycoresins）：由樹脂和{{糖基|成分|揮發油/樹膠/肉桂酸}}組成"
-        ] },
-      { title: "油樹脂：辣椒（格子在第 3 章）", group: "Oleoresins", source: SRC8 + " p.55",
-        points: [
-          "辣椒 Capsicum（{{Capsicum annum|學名|Zingiber officinale/Pinus palustris/Piper methysticum}}，茄科，果實）：Capsaicin★：辛辣成分，{{酚類|結構|醇類/酮類/醚類}}（藉耗盡痛覺傳遞物質 {{substance P|標的|serotonin/histamine/PAF}} 止痛）",
-          "辣椒用途：調味劑、刺激劑、祛風劑"
-        ] },
-      { title: "其他：複方安息香酊（compound benzoin tincture）", group: "Balsams", source: SRC8 + " p.56",
-        points: [
-          "成分：Aloe（蘆薈）、Benzoin（安息香）、{{Storax（蘇合香）|生藥|Myrrh（沒藥）/Mastic（乳香）/Rosin（松香）}}、Tolu balsam（吐魯香膠）",
-          "功效：局部保護劑，當蒸發時可作為有效的{{祛痰劑|用途|收斂劑/瀉劑/局部麻醉劑}}"
+          "1. 成分：Aloe(蘆薈)、Benzoin(安息香)、{{Storax(蘇合香)|生藥|Myrrh(沒藥)/Mastic(乳香)/Rosin(松香)}}、Tolu balsam(吐魯香膠)",
+          "2. 功效：局部保護劑，當蒸發時可作為有效的{{祛痰劑|用途|收斂劑/瀉劑/局部麻醉劑}}"
         ] }
     ] }
   ]
@@ -1891,40 +1877,30 @@ PI.KNOWLEDGE.ch8 = {
   chapter: 8, title: "類固醇",
   sections: [
     { id: "steroid", title: "肆、類固醇", items: [
-      { title: "合成與代謝", source: SRC9 + " p.57",
+      { title: "合成與代謝", source: SRC9 + " p.57", plain: true,
+        text: "1. 合成途徑：{{Acetate-Mevalonate pathway|反應|Acetate-Malonate pathway/Shikimic acid pathway/Mannich-type condensation}} (與萜類生合成相似，前端反應皆相同)\n2. 前驅物：Acetate\n3. 中間產物：Mevalonate、Isopentenyl pyrophosphate(IPP)、{{Squalene|中間產物|Phytoene/Geraniol/Retinol}}、(3S)-2,3-oxidosqualene、lanosterol\n4. 產物：Cholesterol({{27C|數值|30C/24C/21C}})\n5. 反應：(Acetate 至 IPP 請參考萜類生合成)",
+        images: ["assets/knowledge/pcog/steroid-synthesis.jpg"],
         points: [
-          "合成途徑：{{Acetate-Mevalonate pathway|反應|Acetate-Malonate pathway/Shikimic acid pathway/Mannich-type condensation}}（與萜類生合成相似，前端反應皆相同）；前驅物：Acetate",
-          "中間產物：Mevalonate、Isopentenyl pyrophosphate（IPP）、{{Squalene|中間產物|Phytoene/Geraniol/Retinol}}、(3S)-2,3-oxidosqualene、lanosterol；產物：Cholesterol（{{27C|數值|30C/24C/21C}}）",
-          "複習：2 個 IPP（5C）與 3,3-dimethylallyl pyrophosphate（5C）相接形成 Farnesyl pyrophosphate；兩個 Farnesyl pyrophosphate（15C）相接形成 Squalene（{{30C|數值|27C/20C/40C}}）",
-          "(1) Squalene 經 {{squalene epoxidase|酵素|lanosterol cyclase/HMG-CoA reductase/squalene synthase}} 氧化，產生第一個環狀前驅物 (3S)-2,3-oxidosqualene",
+          "複習：\n2 個 IPP(5C)與 3,3-dimethylallyl pyrophosphate(5C)相接形成 Farnesyl pyrophosphate\n兩個 Farnesyl pyrophosphate(15C)相接形成 Squalene({{30C|數值|27C/20C/40C}})",
+          "(1) Squalene 經 {{squalene epoxidase|酵素|lanosterol cyclase/HMG-CoA reductase/squalene synthase}} 氧化，產生第一個環狀前驅物(3S)-2,3-oxidosqualene",
           "(2) (3S)-2,3-oxidosqualene 經 {{lanosterol cyclase|酵素|squalene epoxidase/HMG-CoA reductase/7α-dehydroxylase}} 環化，形成 lanosterol",
           "(3) 30C 的 {{Lanosterol|中間產物|Squalene/Cycloartenol/Ergosterol}} 生成最終產物 27C 的 cholesterol"
         ] },
-      { title: "結構與分類", source: SRC9 + " p.57",
+      { title: "成分分類與特性", source: SRC9 + " p.57", plain: true,
+        text: "一、結構：\n1. {{Cyclo-pentane-perhydro-phenathrene|結構|Isoprene/Naphthalene/Anthracene}}\n(1) 碳數編號：ABD {{逆|結構|順/交錯/對稱}}、C 順\n(2) C3 接 {{OH|結構|醣基/支鏈/甲基}}(與其他醣基相接形成配醣體)\n(3) C17 接支鏈(β-orineted)\n2. 立體組態：8β、9α、10β、13β、{{14α|結構|14β/9β/10α}}(詳見右表)",
+        images: ["assets/knowledge/pcog/steroid-skeleton.jpg"],
         table: {
           head: ["", "A/B 環", "B/C 環", "C/D 環"],
           rows: [
             [{ t: "強心配醣體", b: true }, "cis", "trans", "cis"],
-            [{ t: "膽酸", b: true }, "cis", "cis", "trans"],
+            [{ t: "膽酸", b: true }, "{{cis|結構|trans}}", "{{cis|結構|trans}}", "{{trans|結構|cis}}"],
             [{ t: "性荷爾蒙", b: true }, "trans", "trans", "trans"]
           ] },
-        points: [
-          "基本結構：{{Cyclo-pentane-perhydro-phenathrene|結構|Isoprene/Naphthalene/Anthracene}}",
-          "碳數編號：ABD {{逆|結構|順/交錯/對稱}}、C 順",
-          "C3 接 {{OH|結構|醣基/支鏈/甲基}}（與其他醣基相接形成配醣體）；C17 接支鏈（β-orineted）",
-          "立體組態：8β、9α、10β、13β、{{14α|結構|14β/9β/10α}}",
-          "膽酸的 A/B、B/C、C/D 環分別為 {{cis、cis、trans|結構|cis、trans、cis/trans、trans、trans/trans、cis、cis}}；性荷爾蒙皆為 trans",
-          "分類：固醇類 Sterols、膽固醇合成抑制劑 Cholesterol Biosynthesis Inhibitors、膽酸 {{Bile acids|分類|Saponins/Cardenolides/Carotenoids}}"
-        ] },
-      { title: "膽固醇合成抑制劑（Statin）", group: "Statins", source: SRC9 + " p.58",
-        points: [
-          "Statin 為 {{HMG-CoA reductase|標的|squalene epoxidase/lanosterol cyclase/7α-dehydroxylase}} inhibitor：抑制膽固醇的生合成、降低人體內 LDL"
-        ] },
-      { title: "膽酸生合成", group: "Cholelitholytic agents", source: SRC9 + " p.58",
-        points: [
-          "肝臟合成初級膽酸 cholic acid 和 {{chenodeoxycholic acid|成分|Deoxycholic acid/Lithocholic acid/ursodeoxycholic acid}}",
-          "腸道微生物進行 {{7α-deoxygenation|反應|3β-hydroxylation/epoxidation/isomerization}}，將初級膽酸轉換成 Deoxycholic acid 和 Lithocholic acid"
-        ] }
+        points: ["二、分類：固醇類 Sterols、膽固醇合成抑制劑 Cholesterol Biosynthesis Inhibitors、膽酸 {{Bile acids|分類|Saponins/Cardenolides/Carotenoids}}"] },
+      { title: "膽固醇合成抑制劑(Statin)", group: "Statins", source: SRC9 + " p.58",
+        text: "膽固醇合成抑制劑(Statin)：{{HMG-CoA reductase|標的|squalene epoxidase/lanosterol cyclase/7α-dehydroxylase}} inhibitor" },
+      { title: "膽石溶解藥物(cholelitholytic agent)：生合成", group: "Cholelitholytic agents", source: SRC9 + " p.58",
+        text: "生合成：\n肝臟合成初級膽酸 cholic acid 和 {{chenodeoxycholic acid|成分|Deoxycholic acid/Lithocholic acid/ursodeoxycholic acid}}，腸道微生物進行 {{7α-deoxygenation|反應|3β-hydroxylation/epoxidation/isomerization}}，將初級膽酸轉換成 Deoxycholic acid 和 Lithocholic acid" }
     ] }
   ]
 };
