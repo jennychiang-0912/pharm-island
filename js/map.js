@@ -594,6 +594,15 @@ PI.map = (function () {
      只在科目檔設定 PI.GROUP_REGIONS = true 時畫（目前是生藥頁）。
      交界線：相鄰兩格屬於不同小分類（或一邊是預留格）時，沿著共用的那條六角形邊畫線；靠海的邊不畫。
      名牌：每一類在自己區塊最上面一排的上緣，白色窄長的大寫字、每個字等寬排開，像山坡上的 HOLLYWOOD。 */
+  // 名牌字（和格子藥名同一個字型）每個字的寬度：用 canvas 量，結果以字級 1 為單位快取起來
+  const glyphCache = new Map(); let glyphCtx = null;
+  function glyphW(ch) {
+    if (glyphCache.has(ch)) return glyphCache.get(ch);
+    if (!glyphCtx) { glyphCtx = document.createElement("canvas").getContext("2d");
+      glyphCtx.font = `600 100px ${getComputedStyle(document.documentElement).getPropertyValue("--font") || "sans-serif"}`; }
+    const w = glyphCtx.measureText(ch).width / 100 || (ch.charCodeAt(0) > 0x2E00 ? 1 : 0.62);
+    glyphCache.set(ch, w); return w;
+  }
   function drawGroups(isl, g) {
     const lines = el("g", { class: "grp-borders", "pointer-events": "none" });
     let d = "", dSub = "";   // d：上層分類之間的交界（土黃色）；dSub：同一個上層分類裡、子分類之間的交界（第三層小標，另一個顏色）
@@ -619,7 +628,7 @@ PI.map = (function () {
     const FS0 = 20, MAXW = 270;   // 字級、名牌最寬像素（超過就整排等比縮小）
     // 名牌字體（Bebas Neue…）只有拉丁字母，中文字會 fallback 到系統字型、比較寬，要給比較寬的位，不然會疊在一起
     // 中文字給 1.2 個字寬（fallback 字型比 1 個字寬還寬，原本 1.02 會黏在一起）；英數字也多留一點字距
-    const advOf = (ch, fs) => ch === " " ? fs * 0.36 : (ch.charCodeAt(0) > 0x2E00 ? fs * 1.2 : fs * 0.62);
+    const advOf = (ch, fs) => ch === " " ? fs * 0.36 : glyphW(ch) * fs + fs * 0.08;   // 每個字實際的寬度＋一點字距（名牌字型和藥名一樣，是等比字，I 窄、M 寬）
     // 地圖名牌只留重點：拿掉「類衍生物／衍生物／類藥物／之衍生物」這種贅字（分類本身的 group 字串不變）
     // 科目檔可以用 PI.GROUP_LABELS 指定比較短的名牌字（完整名稱仍用在提示、知識樹）
     const labelOf = name => ((PI.GROUP_LABELS || {})[name] || name.replace(/\s*(類衍生物|類藥物|之衍生物|衍生物)\s*$/, "").trim() || name).toUpperCase();
