@@ -345,51 +345,40 @@ PI.KNOWLEDGE = {
     chapter: 1, title: "生物鹼",
     sections: [
       { id: "general", title: "通則：生物鹼合成與代謝", items: [
-        { title: "生物鹼合成與代謝【通則】", source: "生物鹼講義 p.1",
+        { title: "生物鹼合成與代謝【通則】", source: "生物鹼講義 p.1", plain: true,
           diagram: "assets/knowledge/alkaloid-general.svg?v=2",
           text: "需謹記的是不同的生物鹼其胺基酸和中間產物為何",
           points: [
-            "★前驅物：{{2 個胺基酸|前驅物|Schiff base/Carbanion/Aldehyde}}",
-            "★中間產物：{{Schiff base|中間產物|Amine/Aldehyde/Carbanion}}"
-          ],
-          flow: [
-            { title: "起始物為 2 個胺基酸",
-              text: ["一個脫去 {{CO₂|物質|H₂O/H⁺/Carbanion}} 而生成{{胺類|物質|醛類/Schiff base/Carbanion}}，另一個經由{{轉胺作用|反應|脫水/縮合反應/水解}}生成{{醛類|物質|胺類/Schiff base/Carbanion}}"] },
-            { title: "胺類加醛類脫水",
-              text: ["胺類加醛類進行{{脫水|反應|轉胺作用/縮合反應/水解}}，產生 {{Schiff base|中間產物|Amine/Aldehyde/Carbanion}}"] },
-            { title: "Mannich-Type condensation",
-              text: ["Schiff base 加上 {{Carbanion|物質|Amine/Aldehyde/CO₂}} 進行縮合反應（Mannich-Type condensation）後，形成{{生物鹼|名詞|胺基酸/醛類/胺類}}"] }
+            "1. ★前驅物：{{2 個胺基酸|前驅物|Schiff base/Carbanion/Aldehyde}}",
+            "2. ★中間產物：{{Schiff base|中間產物|Amine/Aldehyde/Carbanion}}",
+            "3. 代謝：",
+            "> (1) 起始物為 2 個胺基酸：\n一個脫去 {{CO₂|物質|H₂O/H⁺/Carbanion}} 而生成{{胺類|物質|醛類/Schiff base/Carbanion}}，另一個經由{{轉胺作用|反應|脫水/縮合反應/水解}}生成{{醛類|物質|胺類/Schiff base/Carbanion}}",
+            "> (2) 胺類加醛類進行{{脫水|反應|轉胺作用/縮合反應/水解}}，產生 {{Schiff base|中間產物|Amine/Aldehyde/Carbanion}}",
+            "> (3) Schiff base 加上 {{Carbanion|物質|Amine/Aldehyde/CO₂}} 進行縮合反應(Mannich-Type condensation)後，形成{{生物鹼|名詞|胺基酸/醛類/胺類}}"
           ] }
       ] },
       { id: "biosynthesis", title: "各類生物鹼的生合成", items: [
-        { title: "前驅物 → 中間產物一覽", source: "生物鹼講義 p.2–4",
-          table: {
-            head: ["類別", "★前驅物", "★中間產物"], lastRed: true,
-            rows: [
-              [{ t: "Pyridine-Piperidine", rs: 2, b: true }, "Pyrrolidine：Ornithine", "N-Methylpyrrolinium ion"],
-              [null, "Pyridine：Aspartic acid + Glyceraldehyde-3-phosphate", "Nicotinic acid"],
-              [{ t: "★Tropane", rs: 2, b: true }, "Pyrrolidine：Ornithine、Acetate、Methionine", "Tropine"],
-              [null, "Pyridine：Phenylalanine", "(-)-Tropic acid"],
-              [{ t: "Quinoline", b: true }, "Tryptophan + Secologanin", ""],
-              [{ t: "Isoquinoline", b: true }, "Phenylalanine + Tyrosine", ""]
-            ],
-            note: "[★國考] Tropane 生成物不具光學活性，互為 enantiomer"
-          } },
-        { title: "Pyridine-Piperidine：Nicotine 生合成", group: "Pyridine-Piperidine", source: "生物鹼講義 p.2",
+        { title: "Pyridine-Piperidine Alkaloid：※Nicotine 生合成", group: "Pyridine-Piperidine", source: "生物鹼講義 p.2", plain: true,
           points: [
-            "Pyrrolidine：由★{{Ornithine|前驅物|Aspartic acid/Phenylalanine/Tryptophan}} 生合成，再形成★中間產物 {{N-Methylpyrrolinium ion|中間產物|Nicotinic acid/Tropine/(-)-Tropic acid}}",
-            "Pyridine：★{{Aspartic acid|前驅物|Ornithine/Phenylalanine/Tyrosine}} 與 {{Glyceraldehyde-3-phosphate|前驅物|Acetate/Methionine/Secologanin}} 縮合形成 Quinolinic acid，再形成★中間產物 {{Nicotinic acid|中間產物|N-Methylpyrrolinium ion/Tropine/(-)-Tropic acid}}"
+            "1. Pyrrolidine：由★{{Ornithine|前驅物|Aspartic acid/Phenylalanine/Tryptophan}} 生合成，再形成★中間產物 {{N-Methylpyrrolinium ion|中間產物|Nicotinic acid/Tropine/(-)-Tropic acid}}",
+            "2. Pyridine：★{{Aspartic acid|前驅物|Ornithine/Phenylalanine/Tyrosine}} 與 {{Glyceraldehyde-3-phosphate|前驅物|Acetate/Methionine/Secologanin}} 縮合形成 Quinolinic acid，再形成★中間產物 {{Nicotinic acid|中間產物|N-Methylpyrrolinium ion/Tropine/(-)-Tropic acid}}"
           ] },
-        { title: "Tropane：Hyoscyamine 生合成", group: "Tropane", source: "生物鹼講義 p.3",
+        { title: "★Tropane alkaloid：※Hyoscyamine 生合成", group: "Tropane", source: "生物鹼講義 p.3", plain: true,
+          text: "[★國考]生成物{{不具光學活性|性質|具光學活性/為非鏡像異構物/含四級胺}}，互為 enantiomer",
           points: [
-            "[★國考]生成物{{不具光學活性|性質|具光學活性/為非鏡像異構物/含四級胺}}，互為 enantiomer",
-            "Pyrrolidine：由★{{Ornithine|前驅物|Tryptophan/Tyrosine/Aspartic acid}}、Acetate、Methionine 生合成，再形成★中間產物 {{Tropine|中間產物|(-)-Tropic acid/Nicotinic acid/N-Methylpyrrolinium ion}}",
-            "Pyridine：★{{Phenylalanine|前驅物|Ornithine/Tryptophan/Aspartic acid}}，再形成★中間產物 {{(-)-Tropic acid|中間產物|Tropine/Nicotinic acid/N-Methylpyrrolinium ion}}"
+            "1. Pyrrolidine：由★{{Ornithine|前驅物|Tryptophan/Tyrosine/Aspartic acid}}、Acetate、Methionine 生合成，再形成★中間產物 {{Tropine|中間產物|(-)-Tropic acid/Nicotinic acid/N-Methylpyrrolinium ion}}",
+            "2. Pyridine：★{{Phenylalanine|前驅物|Ornithine/Tryptophan/Aspartic acid}}，再形成★中間產物 {{(-)-Tropic acid|中間產物|Tropine/Nicotinic acid/N-Methylpyrrolinium ion}}"
           ] },
-        { title: "Quinoline：Quinine 前驅物", group: "Quinoline", source: "生物鹼講義 p.4",
-          points: ["Quinine 前驅物為★{{Tryptophan|前驅物|Ornithine/Phenylalanine/Aspartic acid}} 與 {{Secologanin|前驅物|Acetate/Methionine/Glyceraldehyde-3-phosphate}}"] },
-        { title: "Isoquinoline：合成前驅物", group: "Isoquinoline", source: "生物鹼講義 p.4",
-          points: ["Isoquinoline 的合成前驅物為★{{phenylalanine|前驅物|Ornithine/Tryptophan/Aspartic acid}} 與 {{tyrosine|前驅物|Secologanin/Acetate/Methionine}}"] }
+        { title: "Quinoline alkaloid", group: "Quinoline", source: "生物鹼講義 p.4",
+          text: "※Quinine 前驅物為★{{Tryptophan|前驅物|Ornithine/Phenylalanine/Aspartic acid}} 與 {{Secologanin|前驅物|Acetate/Methionine/Glyceraldehyde-3-phosphate}}" },
+        { title: "Isoquinoline Alkaloid", group: "Isoquinoline", source: "生物鹼講義 p.4",
+          text: "※Isoquinoline 的合成前驅物為★{{phenylalanine|前驅物|Ornithine/Tryptophan/Aspartic acid}} 與 {{tyrosine|前驅物|Secologanin/Acetate/Methionine}}" },
+        { title: "Isoquinoline Alkaloid：北美黃連 Hydrastis", group: "Isoquinoline", source: "生物鹼講義 p.4", plain: true,
+          points: [
+            "1. Hydrastine 含有 {{Phthalideisoquinoline|結構|Benzylisoquinoline/Protoberberine/Morphinan}}(γ-lactone ring) 結構",
+            "2. Berberine 含有{{四級胺|結構|三級胺/lactone/epoxide}}的結構，易溶於水",
+            "3. ★三種含有四級胺的生物鹼：{{Berberine|成分|Hydrastine/Canadine/Emetine}}、{{Sanguinarine|成分|Cephaeline/Coniine/Piperine}}、{{Tubocurarine|成分|Cocaine/Quinine/Nicotine}}"
+          ] }
       ] },
       { id: "tests", title: "生物鹼的檢定方式", items: [
         { title: "生物鹼試劑", source: "生物鹼講義 p.5", diagram: "assets/knowledge/alkaloid-tests.svg?v=2",
@@ -409,51 +398,59 @@ PI.KNOWLEDGE = {
             "{{Protoberberines|分類|Morphinans/Benzophenanthridines/Benzylisoquinolines}}：Berberine 小蘗鹼"
           ] }
       ] },
-      { id: "summary", title: "重點整理", items: [
-        { title: "含四級胺的生物鹼", group: "Isoquinoline", source: "生物鹼講義 p.4",
-          points: ["★三種含有四級胺的生物鹼：{{Berberine|成分|Hydrastine/Canadine/Emetine}}、{{Sanguinarine|成分|Cephaeline/Coniine/Piperine}}、{{Tubocurarine|成分|Cocaine/Quinine/Nicotine}}"] },
-        { title: "Tropane 類：唯一非茄科", group: "Tropane", source: "生物鹼講義 p.3",
-          points: ["Tropane alkaloid 的生藥中，{{古柯|生藥中文名|顛茄/東莨菪葉/曼陀羅葉}}（古柯樹科）是唯一非茄科"] }
-      ] },
       { id: "morphine", title: "★★★★★Morphine 的合成與代謝", items: [
-        { title: "Morphine 的合成與代謝", group: "Isoquinoline", source: "生物鹼講義（續）",
-          text: "Morphine 的生合成只須注意下面三項即可，詳細的步驟請參考生藥共筆 Vol. 14 p.32",
+        { title: "★★★★★Morphine 的合成與代謝", group: "Isoquinoline", source: "生物鹼講義（續）", plain: true,
           points: [
-            "前驅物：{{2 個 Tyrosine|前驅物|2 個 Tryptophan/2 個 Ornithine/2 個 Phenylalanine}}",
-            "重要的中間產物：{{(S)-Norcoclaurine|中間產物|(S)-Reticuline/Salutaridine/Codeinone}}",
-            "重要反應路徑：{{Mannich-type condensation|反應|Oxidative phenolic coupling/轉胺作用/去甲基}}"
+            "1. 前驅物：{{2 個 Tyrosine|前驅物|2 個 Tryptophan/2 個 Ornithine/2 個 Phenylalanine}}",
+            "2. 重要的中間產物：{{(S)-Norcoclaurine|中間產物|(S)-Reticuline/Salutaridine/Codeinone}}",
+            "3. 重要反應路徑：{{Mannich-type condensation|反應|Oxidative phenolic coupling/轉胺作用/去甲基}}",
+            "> Morphine 的生合成只須注意上述三項即可，詳細的步驟請參考生藥共筆 Vol. 14 p.32",
+            "4. Thebaine、Codeine、Morphine 的比較"
           ],
           flow: [
-            { title: "Thebaine（3 個甲基）", text: ["Thebaine：{{無療效|作用|止咳、輕微止痛/止痛（具成癮性）/降血壓}}"] },
-            { title: "去甲基 → Codeine（2 個甲基）", text: ["Codeine：{{止咳、輕微止痛|作用|無療效/止痛（具成癮性）/降血壓}}"] },
-            { title: "去甲基 → Morphine（1 個甲基）", text: ["Morphine：{{止痛（具成癮性）|作用|無療效/止咳、輕微止痛/降血壓}}"] }
+            { title: "Thebaine (3 個甲基)", text: ["Thebaine：{{無療效|作用|止咳、輕微止痛/止痛（具成癮性）/降血壓}}"] },
+            { title: "去甲基 → Codeine (2 個甲基)", text: ["Codeine：{{止咳、輕微止痛|作用|無療效/止痛（具成癮性）/降血壓}}"] },
+            { title: "去甲基 → Morphine (1 個甲基)", text: ["Morphine：{{止痛 (具成癮性)|作用|無療效/止咳、輕微止痛/降血壓}}"] }
           ],
           diagram: "assets/knowledge/morphine-biosynthesis.svg", original: "assets/knowledge/morphine-biosynthesis.jpg" }
       ] },
       { id: "caffeine", title: "Caffeine", items: [
-        { title: "Caffeine：[★國考]2,6-Dioxypurine 衍生物", group: "Purine", source: "生物鹼講義（續）",
+        { title: "二、Caffeine：[★國考]2,6-Dioxypurine 衍生物", group: "Purine", source: "生物鹼講義（續）p.12", plain: true,
+          images: ["assets/knowledge/pcog/caffeine.jpg"],
           points: [
-            "結構：[★國考]{{3 個甲基|結構|2 個甲基/1 個甲基/4 個甲基}} → 1,3,7-trimethylxanthine",
-            "兩個環 → {{pyrimidine|結構|pyridine/pyrrolidine/piperidine}} × {{imidazole|結構|indole/quinoline/tropane}}",
-            "Theobromine 可可鹼：3,7-dimethylxanthine（{{2 個甲基|結構|3 個甲基/1 個甲基/4 個甲基}}）",
-            "Theophylline 茶鹼：1,3-dimethylxanthine（2 個甲基）[★國考]4 個 N",
-            "[★國考]{{Murexide test|試驗|Dragendorff's/Mayer's/Wagner's}}（紫脲酸銨試驗）：取少量 Caffeine 結晶蒸發至乾，再加入兩滴 Ammonium hydroxide，可得{{紫色|顏色|紅棕色/淡黃色/棕褐色}}殘餘物"
-          ],
-          diagram: "assets/knowledge/caffeine-structure.svg?v=2", original: "assets/knowledge/caffeine-structure.jpg" }
+            "1. 結構：",
+            "> [★國考]{{3 個甲基|結構|2 個甲基/1 個甲基/4 個甲基}} → 1,3,7-trimethylxanthine",
+            "> 兩個環 → {{pyrimidine|結構|pyridine/pyrrolidine/piperidine}} × {{imidazole|結構|indole/quinoline/tropane}}",
+            "2. 碳的來源：C1 → Asp\nC3, N9 → Glu\nC4, C5, N7 → Gly\nC6 → {{二氧化碳|物質|Asp/Glu/Gly}}",
+            "3. [★國考]{{Murexide test|試驗|Dragendorff's/Mayer's/Wagner's}}(紫脲酸銨試驗)：",
+            "> 取少量 Caffeine 結晶與 3~4 滴濃鹽酸置於蒸發皿中並蒸發至乾，再加入兩滴 Ammonium hydroxide，可得{{紫色|顏色|紅棕色/淡黃色/棕褐色}}殘餘物"
+          ] },
+        { title: "Theobromine 與 Theophylline", group: "Purine", source: "生物鹼講義（續）p.12",
+          table: {
+            head: ["Theobromine 可可鹼", "Theophylline 茶鹼[★國考]{{4 個 N|結構|3 個 N/5 個 N/2 個 N}}"],
+            rows: [
+              [{ t: "{{2 個甲基|結構|3 個甲基/1 個甲基/4 個甲基}}", cs: 2 }, null],
+              ["{{3,7-dimethylxanthine|結構|1,3-dimethylxanthine/1,3,7-trimethylxanthine/1,7-dimethylxanthine}}", "{{1,3-dimethylxanthine|結構|3,7-dimethylxanthine/1,3,7-trimethylxanthine/1,7-dimethylxanthine}}"],
+              [{ img: "assets/knowledge/pcog/theobromine.jpg", t: "Theobromine" }, { img: "assets/knowledge/pcog/theophylline.jpg", t: "Theophylline" }]
+            ]
+          } }
       ] },
       { id: "coumarin", title: "Coumarin", items: [
-        { title: "Coumarin 與其衍生物", group: "Rodenticide", source: "生物鹼講義（續）p.13",
-          points: [
-            "Coumarin：具有 {{lactone|結構|lactam/epoxide/imidazole}}，為 ortho-羥基與其側鏈的羧基環化而成",
-            "cinnamic acid → o-coumaric acid → o-coumaric acid-β-D-Glucoside ⇌ 環化 → coumarin",
-            "Dicumarol：{{Bishydroxycoumarin|結構|6-Methoxy-7-hydroxycoumarin/4-Hydroxycoumarin/o-coumaric acid}}",
-            "Scopoletin：{{6-Methoxy-7-hydroxycoumarin|結構|Bishydroxycoumarin/4-Hydroxycoumarin/o-coumaric acid}}"
-          ],
-          diagram: "assets/knowledge/coumarin-derivatives.svg", original: "assets/knowledge/coumarin-derivatives.jpg" }
+        { title: "一、Coumarin", group: "Rodenticide", source: "生物鹼講義（續）p.13",
+          text: "Coumarin：具有 {{lactone|結構|lactam/epoxide/imidazole}}，為 ortho-羥基與其側鏈的羧基環化而成",
+          images: ["assets/knowledge/pcog/coumarin-synthesis.jpg"] },
+        { title: "二、Coumarin 的衍生物", group: "Rodenticide", source: "生物鹼講義（續）p.13",
+          table: {
+            head: ["Dicumarol", "Scopoletin"],
+            rows: [
+              ["{{Bishydroxycoumarin|結構|6-Methoxy-7-hydroxycoumarin/4-Hydroxycoumarin/o-coumaric acid}}", "{{6-Methoxy-7-hydroxycoumarin|結構|Bishydroxycoumarin/4-Hydroxycoumarin/o-coumaric acid}}"],
+              [{ img: "assets/knowledge/pcog/dicumarol.jpg", t: "Dicumarol" }, { img: "assets/knowledge/pcog/scopoletin.jpg", t: "Scopoletin" }]
+            ]
+          } }
       ] },
       { id: "amine", title: "Alkaloidal Amine", items: [
         { title: "Alkaloidal Amine（AA）", group: "Alkaloidal Amine", source: "生物鹼講義（續）",
-          points: ["Alkaloidal Amine（AA）→ {{沒有含 N 雜環|結構|含 N 雜環/含四級胺/含 lactone}}的生物鹼"] }
+          text: "Alkaloidal Amine(AA) → {{沒有含 N 雜環|結構|含 N 雜環/含四級胺/含 lactone}}的生物鹼" }
       ] }
     ]
   }

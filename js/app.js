@@ -413,7 +413,7 @@
         ${(it.images || []).map(src => `<img class="k-img k-img-fit" src="${esc(src)}" alt="${esc(it.title || "講義圖")}" loading="lazy">`).join("")}
         ${it.table ? tableHtml(it.table) : ""}
         ${it.gallery ? `<div class="k-gallery">${it.gallery.map(g => `<figure><img src="${esc(g.img)}" alt="${esc(g.cap || "")}" loading="lazy">${g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
-        ${pts || isEd ? `<ul class="k-pts">${pts}</ul>` : ""}
+        ${pts || isEd ? `<ul class="k-pts${it.plain ? " is-plain" : ""}">${pts}</ul>` : ""}
         ${it.diagram ? `<figure class="k-diagram" title="點圖放大／再點一下縮回"><img src="${esc(it.diagram)}" alt="${esc(it.title || "示意圖")}" loading="lazy"></figure>
           ${PI.GLOSSARY && Object.keys(PI.GLOSSARY).length && !isEd ? `<p class="k-gl-row"><span class="muted">點名詞看小框框：</span>${Object.keys(PI.GLOSSARY).map(esc).join("・")}</p>` : ""}` : ""}
         ${it.flow ? (it.diagram ? `<details class="k-flow-wrap"${isEd ? " open" : ""}><summary>看文字步驟</summary>${flowHtml(it)}</details>` : flowHtml(it)) : ""}
