@@ -163,6 +163,22 @@
   // 但 PI.MAP 是五科共用的全域設定，這個值會一路留到合併地圖，害其他科目之間隔的海也變超大、
   // 看起來像一堆各自偏遠的小島而不是五塊大洲——在這裡蓋掉，重新設一個合併地圖專用的間隔。
   window.PI.MAP.clusterGap = 6;
+  // 每科只留一座大島（真正的「五大洲」）：把同一科的所有島（藥化原本一章一座、生藥分生藥／配醣體／中藥…）併成一塊陸地，
+  // 章節變成同一座島上的區塊。只影響世界地圖，各科自己的頁面還是原本的島。陸地顏色用該科第一座島的配色。
+  (function () {
+    const NAMES = { medchem: "藥化", pharmacognosy: "生藥", amulet: "藥理藥化平安符", analysis: "藥分", pharmaceutics: "藥劑" };
+    const bySub = new Map();
+    PI.LANDMASSES.forEach(l => {
+      const sub = String(l.id).split(":")[0];
+      if (!bySub.has(sub)) bySub.set(sub, { id: sub + ":all", name: (NAMES[sub] || sub) + "大陸", chapters: [], palette: l.palette, cluster: sub + ":all" });
+      bySub.get(sub).chapters.push(...l.chapters);
+    });
+    const assigned = new Set(PI.LANDMASSES.flatMap(l => l.chapters));   // 沒有被分到島的章節也併進自己那一科
+    PI.CHAPTERS.filter(ch => !assigned.has(ch.id)).forEach(ch => { const b = bySub.get(String(ch.id).split(":")[0]); if (b) b.chapters.push(ch.id); });
+    PI.LANDMASSES = [...bySub.values()];
+    PI.CLUSTERS = Object.fromEntries([...bySub.keys()].map(sub => [sub + ":all", NAMES[sub] || sub]));
+    PI.CLUSTER_RING = {}; PI.CLUSTER_DIR = {};
+  })();
   window.PI.STORAGE_KEY = "pharma-island-world-v1";   // 蓋掉最後一科自己設的 key，合併頁面存自己的進度
 </script>
 <script src="js/state.js?v=20261117k"></script>
