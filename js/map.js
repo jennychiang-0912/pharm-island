@@ -925,7 +925,9 @@ PI.map = (function () {
     const { w, h } = size(); const pad = Math.min(PI.MAP.padding, Math.min(w, h) * 0.06);   // 小螢幕時留白跟著縮小
     return Math.min((w - pad * 2) / (b.maxX - b.minX), (h - pad * 2) / (b.maxY - b.minY));
   }
-  function limits() { const f = fitScale(bounds); return { min: f * 0.6, max: Math.max(f * 4, 1.6) }; }
+  const FOCUS_CELL_PX = 230;               // 按「目前挑戰的格子」時，一格在畫面上大約多寬（px）
+  const focusK = () => FOCUS_CELL_PX / (SQ3 * R);
+  function limits() { const f = fitScale(bounds); return { min: f * 0.6, max: Math.max(f * 4, 1.6, focusK()) }; }
   function clamp() {
     // 讓地圖至少有一部分留在畫面裡，不會被拖到看不見
     const { w, h } = size(), m = 80;
@@ -1076,8 +1078,23 @@ PI.map = (function () {
     onSelectIsland(chId);
   }
 
-  function focusChapter(chId) {
+  /* 鏡頭飛到某一格並放大（約 FOCUS_CELL_PX 寬），同時選取它（打開資訊卡、套上選取框）。
+     資訊卡在左下角，畫面夠寬時把格子放在資訊卡右邊的空間正中間，不會被蓋住。 */
+  function focusCell(id) {
+    const c = cellById.get(id); if (!c) return false;
+    select(id);
+    const { w, h } = size(); if (!w || !h) return true;
+    const info = document.getElementById("info");
+    const left = info && !info.hidden && w >= 900 ? info.getBoundingClientRect().width + 32 : 0;
+    const k = focusK(), sx = left + (w - left) / 2, sy = h / 2;
+    view.ready = true;
+    animateTo({ k, x: sx - c.x * k, y: sy - c.y * k }, 420);
+    return true;
+  }
+
+  function focusChapter(chId, noFrame) {
     focusCh = chId; render();
+    if (noFrame) return;   // 只換章節篩選，不移動鏡頭
     if (chId === null) { fit(true); return; }
     const isl = islandOf.get(chId);
     frame(isl.bounds, true, 0.95);   // 聚焦章節時不要放得太大
@@ -1128,7 +1145,7 @@ PI.map = (function () {
   }
 
   return {
-    init, render, select, focusChapter, addUnit,
+    init, render, select, focusChapter, focusCell, addUnit,
     fit: () => fit(true), zoomIn: () => zoomBy(1.25), zoomOut: () => zoomBy(0.8),
     get islands() { return islands; },
     getView: () => ({ x: view.x, y: view.y, k: view.k }),

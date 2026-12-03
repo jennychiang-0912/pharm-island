@@ -212,9 +212,32 @@
   }
   const bar = (label, done, total, unit) => `<div class="isl-prog"><div class="isl-prog-top"><span>${label}</span><b>${done}<small> / ${total} ${unit}</small></b></div>
       <div class="isl-bar"><i style="width:${total ? Math.round(done / total * 100) : 0}%"></i></div></div>`;
+  /* 「目前挑戰的格子」：右下角準星按鈕用。順序：正在看的格子（可挑戰）→ 上次挑戰的格子 → 同一章下一格可挑戰的 → 任何可挑戰的格子 */
+  const LAST_KEY = () => (PI.STORAGE_KEY || "pharma-island") + ":lastCell";
+  const rememberCell = cell => { try { localStorage.setItem(LAST_KEY(), cell.id); } catch (e) {} };
+  function challengeTarget() {
+    const avail = c => c && c.unit && PI.state.statusOf(c) === "available";
+    let last = null; try { last = cells.find(c => c.id === localStorage.getItem(LAST_KEY())) || null; } catch (e) {}
+    if (avail(current)) return current;
+    if (avail(last)) return last;
+    for (const ch of [current && current.chapter, last && last.chapter, focus]) {
+      if (ch == null) continue;
+      const c = cells.find(x => x.chapter === ch && avail(x)); if (c) return c;
+    }
+    const any = cells.find(avail); if (any) return any;
+    // 都還不能挑戰（例如告示牌還沒做）：找已開放的島上、還沒佔領、輪到的小白標那一類的第一格，資訊卡會告訴你下一步
+    const todo = c => c && c.unit && PI.state.statusOf(c) !== "occupied" && islandOpen(c.chapter);
+    const turn = c => !PI.GROUP_GATE || !c.unit.group || c.unit.group === flowState(c.chapter).current;
+    for (const ch of [current && current.chapter, last && last.chapter, focus]) {
+      if (ch == null) continue;
+      const c = cells.find(x => x.chapter === ch && todo(x) && turn(x)) || cells.find(x => x.chapter === ch && todo(x)); if (c) return c;
+    }
+    return cells.find(x => todo(x) && turn(x)) || cells.find(todo) || null;
+  }
   function challenge(cell) {
     const practice = PI.state.statusOf(cell) === "occupied";
     if (!practice && PI.state.statusOf(cell) !== "available") { showInfo(cell); return; }
+    rememberCell(cell);
     const { all } = cellProgress(cell);
     if (!all.length) { $("info").querySelector("p:last-of-type").textContent = "這格的資料還不夠出題。"; return; }
     const rnd = a => a.sort(() => Math.random() - .5);
@@ -688,7 +711,12 @@
   /* ---------- 地圖按鈕 ---------- */
   $("zoomIn").onclick = () => PI.map.zoomIn();
   $("zoomOut").onclick = () => PI.map.zoomOut();
-  $("zoomFit").onclick = () => setFocus(null);
+  $("zoomFit").onclick = () => {   // 準星：飛到目前挑戰的格子；沒有可挑戰的格子時顯示整張地圖
+    const t = challengeTarget();
+    if (!t) { setFocus(null); toast("目前沒有可以挑戰的格子"); return; }
+    if (focus !== null && focus !== t.chapter) { focus = t.chapter; renderChapters(); PI.map.focusChapter(t.chapter, true); }
+    PI.map.focusCell(t.id);
+  };
 
   /* ---------- 全螢幕 ---------- */
   const mapEl = $("map");
