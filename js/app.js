@@ -84,15 +84,18 @@
     const P = PI.GROUP_PARENTS || {}, firstKid = new Map();
     groups.forEach(g => { const p = P[g]; if (p && !groups.includes(p) && !firstKid.has(p)) firstKid.set(p, g); });
     const parentQs = g => [...firstKid].filter(([, k]) => k === g).flatMap(([p]) => pick(pref(gs => gs.includes(p))));
-    const f = { key, sign: pick(pref(gs => !gs.length)), groups,
-      white: new Map(groups.map(g => [g, [...parentQs(g), ...pick(pref(gs => gs.includes(g))),
+    // 世界地圖：考驗的題目和面板上實際出的題一樣——也包含這一類藥的認藥題、認結構題（w:／s:）
+    const ws = test => PI.SIGN_ON_LAND ? tq.filter(q => /^[ws]:/.test(q.qid) && test((unitById(q.qid.slice(2)) || {}).group)).map(q => q.qid) : [];
+    const f = { key, sign: [...pick(pref(gs => !gs.length)), ...ws(g => !g)], groups,
+      white: new Map(groups.map(g => [g, [...parentQs(g), ...pick(pref(gs => gs.includes(g))), ...ws(x => x === g),
         ...PI.UNITS.filter(u => u.chapter === chId && u.type === "topic" && u.group === g).flatMap(u => PI.quiz.allForUnit(u).map(q => q.qid))]])) };
     flowCache.set(chId, f); return f;
   }
   const allDone = ids => ids.every(id => PI.state.isTreeDone(id));
   const groupCleared = (chId, g) => cells.filter(c => c.chapter === chId && c.unit && c.unit.group === g).every(c => PI.state.isOccupied(c.id));
   function flowState(chId) {   // 告示牌完成了沒、現在輪到哪一個小白標
-    const f = flowOf(chId), signOk = allDone(f.sign);
+    // 世界地圖：還沒有知識樹（沒有號碼牌）的章節＝考驗還不存在，不能當成已通過，整章先鎖著（例如藥劑、藥分）
+    const f = flowOf(chId), signOk = (!PI.SIGN_ON_LAND || !!f.key) && allDone(f.sign);
     const current = f.groups.find(g => !groupCleared(chId, g)) || null;
     return { f, signOk, current };
   }
@@ -102,18 +105,24 @@
     if (!PI.GROUP_GATE) return undefined;
     const g = cell.unit.group;
     if (!groupOpen(cell.chapter, g)) return false;
-    if (!g || cell.unit.type === "topic") return true;
-    return allDone(flowOf(cell.chapter).white.get(g) || []);
+    // 沒有小白標的格子：號碼牌（告示牌）通過就能挑戰。
+    // 通論格子：單科頁面小白標一打開就能挑戰；世界地圖要等小白標的考驗通過（通論題目本來就在小白標的題目裡）
+    if (!g || (cell.unit.type === "topic" && !PI.SIGN_ON_LAND)) return true;
+    const w = flowOf(cell.chapter).white.get(g) || [];
+    if (PI.SIGN_ON_LAND && !w.length) return false;   // 世界地圖：小白標沒有題目＝考驗還不存在，不能當成已通過
+    return allDone(w);
   }
   // 格子為什麼還不能挑戰（資訊卡上的說明＋按鈕）
   function flowLock(cell) {
     if (!PI.GROUP_GATE) return null;
     const s = flowState(cell.chapter), g = cell.unit.group, cnt = ids => `${ids.filter(id => PI.state.isTreeDone(id)).length} / ${ids.length}`;
+    if (PI.SIGN_ON_LAND && !s.f.key) return { text: "🔒 這一章還沒有號碼牌（告示牌）的題目。加入號碼牌和小白標的題目後，通過考驗才能開始佔領。", btn: null, key: null, group: null };
     if (!s.signOk) return PI.SIGN_ON_LAND
       ? { text: `🔒 先通過這一章號碼牌的考驗（${cnt(s.f.sign)}），小白標才會打開。`, btn: "打開號碼牌", key: s.f.key, group: null }
       : { text: `🔒 先完成這座島的告示牌題目（${cnt(s.f.sign)}），小白標才會打開。`, btn: "打開告示牌", key: s.f.key, group: null };
     if (g && !groupOpen(cell.chapter, g)) return { text: `🔒 先佔領完小白標「${s.current}」這一類的格子，才會輪到「${g}」。`, btn: `前往「${s.current}」`, key: s.f.key, group: s.current };
     const w = g && s.f.white.get(g) || [];
+    if (g && PI.SIGN_ON_LAND && !w.length) return { text: `🔒 小白標「${g}」還沒有題目。加入這一類的題目後，通過考驗才能佔領這一類的格子。`, btn: null, key: null, group: null };
     if (g && !allDone(w)) return { text: `🔒 先完成小白標「${g}」的題目（${cnt(w)}），這一類的格子才能挑戰。`, btn: "打開小白標", key: s.f.key, group: g };
     return null;
   }
