@@ -8784,11 +8784,9 @@ PI.KNOWLEDGE = {
                   null,
                   null
                 ]
-              ]
-            },
-            "points": [
-              "※ Penicillin 類經由{{腎臟|器官}}★排除（例外：{{Nafcillin|藥名}}、{{Oxacillin|藥名}} 經由{{膽汁|器官}}排出）"
-            ]
+              ],
+              "note": "※ Penicillin 類經由{{腎臟|器官}}★排除（例外：{{Nafcillin|藥名}}、{{Oxacillin|藥名}} 經由{{膽汁|器官}}排出）"
+            }
           }
         ]
       },
@@ -13190,15 +13188,9 @@ PI.KNOWLEDGE = {
         "title": "三、解毒劑",
         "items": [
           {
-            "title": "解毒劑整理",
+            "title": "三、解毒劑",
             "source": "統整（三）p.118",
-            "points": [
-              "藥物中毒：一般中毒治療 → {{活性碳|藥名}}；Acetaminophen → {{N-acetylcysteine|藥名}}；Benzodiazepines → {{Flumazenil|藥名}}；Opium → {{Naloxone|藥名}}",
-              "強心配醣體 → Digoxin-specific antibody；Isoniazid → {{Pyridoxine|藥名}}（Vit B₆）；錐體外症狀 → Diphenhydramine、Biperiden；變性血紅素血症 → {{Methylene blue|藥名}}",
-              "抗膽鹼作用劑 → {{Physostigmine|藥名}}；有機磷化合物 → Atropine + Pralidoxime；抗凝血劑 → {{Phytonadione|藥名}}（Vit K₁）；NOACs → Idarucizumab；Heparin → {{Protamine|藥名}}",
-              "酒精：戒斷症狀 → Diazepam；慢性治療 → {{Disulfiram|藥名}}；氰化物 → {{Hydroxocobalamin|藥名}}★、Nitrite、Sodium thiosulfate；Penicillin 引起之過敏性休克 → {{Epinephrine|藥名}}",
-              "金屬中毒：汞、鉛、砷 → {{Dimercaprol|藥名}}、Succimer；鉛、砷 → {{EDTA|藥名}}；鐵、鋁 → {{Deferoxamine|藥名}}；銅 → {{Penicillamine|藥名}}；鈾 → Calcium disodium diethylenetriaminepentaacetic acid"
-            ]
+            "table": {"head": ["致毒物", "解毒劑", "致毒物", "解毒劑"], "rowNames": false, "rows": [[{"t": "藥物中毒", "cs": 4, "band": true}], ["一般中毒治療（General）", "{{活性碳|藥名}}（Active charcoal）", "抗膽鹼作用劑（Anticholinergics）", "{{Physostigmine|藥名}}"], ["Acetaminophen", "{{N-acetylcysteine|藥名}}", "有機磷化合物", "Atropine + Pralidoxime"], ["Benzodiazepines", "{{Flumazenil|藥名}}", "抗凝血劑（Anticoagulants）", "{{Phytonadione|藥名}}（Vit K₁）"], ["Opium", "{{Naloxone|藥名}}", "新型抗凝血劑（NOACs）", "Idarucizumab"], ["強心配醣體（Cardiac glycosides）", "Digoxin-specific antibody", "Heparin", "{{Protamine|藥名}}"], ["Isoniazid", "{{Pyridoxine|藥名}}（Vit B₆）", "酒精", "戒斷症狀：Diazepam\n慢性治療：{{Disulfiram|藥名}}"], ["藥物引發之錐體外症狀\n（Chlorpromazine、Haloperidol 等）", "Diphenhydramine、Biperiden", "氰化物（Cyanide）", "{{Hydroxocobalamin|藥名}}★、Nitrite、\nSodium thiosulfate"], ["變性血紅素血症（Methemoglobinemia）\n（Nitrites、Phenazopyridine 等）", "{{Methylene blue|藥名}}", "Penicillin 引起之過敏性休克", "{{Epinephrine|藥名}}"], [{"t": "金屬中毒", "cs": 4, "band": true}], ["汞、鉛、砷", "{{Dimercaprol|藥名}}、Succimer", "鉛、砷", "{{EDTA|藥名}}"], ["鐵、鋁", "{{Deferoxamine|藥名}}", "銅", "{{Penicillamine|藥名}}"], ["鈾", {"t": "Calcium disodium diethylenetriaminepentaacetic acid", "cs": 3}, null, null]]}
           }
         ]
       },
