@@ -2419,7 +2419,18 @@ kA(123, "亨庭頓手足舞蹈症", 160, "亨庭頓手足舞蹈症（Huntington'
   [{ t: "疾病說明", b: true }, "1. 是一種{{遺傳性|性質}}的退化性中樞疾病\n2. 基底神經核中多巴胺、{{乙醯膽鹼|物質}}及 GABA 三種神經傳遞物質的不平衡所產生的中樞疾病\n3. 抑制{{多巴胺|物質}}神經傳遞系統的藥物可以緩解亨庭頓手足舞蹈症的臨床病症"],
   [{ t: "Dopamine-antagonist", b: true }, "Haloperidol、Olanzapine、{{Risperidone|藥名}}"],
   [{ t: "排空單胺（Dopamine）", b: true }, "{{Tetrabenazine|藥名}}、Deutetrabenazine、Reserpine"] ] } });
-/* 講義第 161～162 頁（24、25 章）暫時沒有收錄。 */
+/* 講義第 161 頁（24 章）暫時沒有收錄。 */
+/* ===== 第 25 章 酒精（拍攝第 162 頁）===== */
+chA(25, "25", "酒精", "162");
+kA(25, "酒精代謝", 162, "乙醇代謝路徑", { images: ["assets/amulet/fig/alcohol.png"], points: [
+  "乙醇 →{{Alcohol dehydrogenase|酵素}}→ 乙醛 →{{Aldehyde dehydrogenase|酵素}}→ 乙酸",
+  "{{Fomepizole|藥名}} 抑制 Alcohol dehydrogenase",
+  "{{Disulfiram|藥名}} 抑制 Aldehyde dehydrogenase"] });
+kA(25, "酒精代謝", 162, "Disulfiram 與 Fomepizole", [
+  "臨床上使用 Disulfiram 主要利用阻斷：{{Aldehyde dehydrogenase|酵素|Alcohol dehydrogenase}}",
+  "使用 Disulfiram 戒酒癮時會發生臉紅噁心嘔吐等不適症狀，乃血中乙醛代謝為乙酸的反應受抑制，{{乙醛|物質|乙醇}}濃度太高",
+  "誤飲假酒（甲醇）、乙二醇時應以 {{Fomepizole|藥名}} 急救或靜脈注射 Ethanol",
+  "會引發 Disulfiram-like reaction 的藥物：Cephalosporin、{{Metronidazole|藥名}}、Griseofulvin"]);
 
 /* ================= 心血管島（26～33） ================= */
 isleA("cardio", "心血管島", { ground: "#E8A9B6", light: "#F0C2CB", cliff: "#C27A89" });
