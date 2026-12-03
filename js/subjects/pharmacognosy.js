@@ -1414,99 +1414,97 @@ PI.KNOWLEDGE.ch5 = {
   chapter: 5, title: "萜類",
   sections: [
     { id: "terpene", title: "壹、萜類", items: [
-      { title: "生合成", source: SRC6 + " p.44",
+      { title: "生合成", source: SRC6 + " p.44", plain: true,
+        text: "1. 合成途徑：{{Acetate-Mevalonate pathway|反應|Acetate-Malonate pathway/Shikimic acid pathway/Mannich-type condensation}}★★★【提示：小心不要選成 malonate】\n2. 前驅物：{{Acetate|成分|Malonate/Phenylalanine/Shikimic acid}}\n3. 中間產物：3-Acetyl-CoA, HMG-CoA, Mevalonic acid, Mevalonate 5-pyrophosphate, Isopentenyl pyrophosphate (IPP, {{5C|數值|10C/15C/20C}}), Geranyl pyrophosphate ({{10C|數值|5C/15C/20C}})\n4. 產物：單萜類、倍半萜類、雙萜類、三萜類、類固醇、四萜類、類胡蘿蔔素",
+        images: ["assets/knowledge/pcog/terpene-synthesis.jpg"],
         points: [
-          "合成途徑：{{Acetate-Mevalonate pathway|反應|Acetate-Malonate pathway/Shikimic acid pathway/Mannich-type condensation}}★★★【提示：小心不要選成 malonate】",
-          "前驅物：{{Acetate|成分|Malonate/Phenylalanine/Shikimic acid}}",
-          "中間產物：3-Acetyl-CoA、HMG-CoA、Mevalonic acid、Mevalonate 5-pyrophosphate、Isopentenyl pyrophosphate（IPP, {{5C|數值|10C/15C/20C}}）、Geranyl pyrophosphate（{{10C|數值|5C/15C/20C}}）",
-          "產物：單萜類、倍半萜類、雙萜類、三萜類、類固醇、四萜類、類胡蘿蔔素",
-          "(1) {{三|數值|兩/四/六}}個 Acetyl-CoA 結合形成 HMG-CoA；(2) HMG-CoA 經 NADPH₂、{{HMG-CoA reductase|酵素|HMG-CoA synthase/Mevalonate kinase/Squalene synthase}} 還原成 Mevalonic acid",
-          "(3) Mevalonic acid 經兩次{{磷酸化|反應|脫羧/還原/異構化}}後產生 Mevalonate 5-pyrophosphate；(4) Mevalonate 5-pyrophosphate 去除 {{CO₂|成分|H₂O/ATP/NADPH}}，形成 Isopentenyl pyrophosphate（IPP）",
-          "(5) IPP 異構化形成 {{3,3-dimethylallyl pyrophosphate|中間產物|Geranyl pyrophosphate/Farnesyl pyrophosphate/Mevalonic acid}}（化學式不變）；(6) IPP 與 3,3-dimethylallyl pyrophosphate 相接形成 Geranyl pyrophosphate",
+          "(1) {{三|數值|兩/四/六}}個 Acetyl-CoA 結合形成 HMG-CoA",
+          "(2) HMG-CoA 經 NADPH₂、{{HMG-CoA reductase|酵素|HMG-CoA synthase/Mevalonate kinase/Squalene synthase}} 還原成 Mevalonic acid",
+          "(3) Mevalonic acid 經兩次{{磷酸化|反應|脫羧/還原/異構化}}後產生 Mevalonate 5-pyrophosphate",
+          "(4) Mevalonate 5-pyrophosphate 去除 {{CO₂|成分|H₂O/ATP/NADPH}}，形成 Isopentenyl pyrophosphate(IPP)",
+          "(5) IPP 異構化形成 {{3,3-dimethylallyl pyrophosphate|中間產物|Geranyl pyrophosphate/Farnesyl pyrophosphate/Mevalonic acid}} (化學式不變)",
+          "(6) IPP 與 3,3-dimethylallyl pyrophosphate 相接形成 Geranyl pyrophosphate",
           "(7) 單萜類：Geranyl pyrophosphate 上 C₂ 的雙鍵為 {{trans|結構|cis/α/β}}，不易環化，經由 Monoterpenoid synthases 變成 cis 後，才可被環化酶環化",
-          "(9) 三萜類：Farnesyl pyrophosphate（15C）會先生成角鯊烯 {{squalene|中間產物|phytoene/lanosterol/geraniol}}（非環化）★，再生成其他三萜",
-          "(11) 四萜類：Geranylgeranyl pyrophosphate（20C）頭尾相接形成 prephytoene pyrophosphate（40C），再生成 {{phytoene|中間產物|squalene/lycopene/retinol}}，最後形成四萜類",
-          "Geranyl pyrophosphate（10C）＋ IPP（5C）→ Farnesyl pyrophosphate → 倍半萜類（15C）；Farnesyl pyrophosphate ×2 → 三萜類、類固醇（30C）；Farnesyl pyrophosphate ＋ IPP → Geranylgeranyl pyrophosphate → 雙萜類（20C）；×2 → 四萜類、類胡蘿蔔素（40C）"
-        ] },
-      { title: "依照 Isoprene（異戊二烯，C₅H₈）組成的數量分類★★", source: SRC6 + " p.45",
+          "(9) 三萜類：Farnesyl pyrophosphate(15C)會先生成角鯊烯 {{squalene|中間產物|phytoene/lanosterol/geraniol}}(非環化)★，再生成其他三萜",
+          "(11) 四萜類：Geranylgeranyl pyrophosphate (20C)頭尾相接形成 prephytoene pyrophosphate(40C)，再生成 {{phytoene|中間產物|squalene/lycopene/retinol}}，最後形成四萜類"
+        ],
+        diagram: "assets/knowledge/pcog/monoterpene-cyclization.jpg" },
+      { title: "成分分類與特性：一、分類 1. 依照 Isoprene (異戊二烯,C₅H₈)組成的數量★★", source: SRC6 + " p.45",
+        text: "【提示：萜類的 Isoprene 數=萜數 x2】",
         table: {
-          head: ["分類", "Isoprene 數量", "分子式", "生藥"],
+          head: ["分類", "單萜類\nMonoterpenoids", "倍半萜類\nSesquiterpenoids", "雙萜類\nDiterpenoids", "三萜類\nTriterpenoids", "四萜類\nTetraterpenoids", "類胡蘿蔔素\nCarotenoids"],
           rows: [
-            [{ t: "單萜類 Monoterpenoids", b: true }, "2", "C₁₀H₁₆", "Camphor, Cineole, Menthol, Terpinol, Thymol"],
-            [{ t: "倍半萜類 Sesquiterpenoids", b: true }, "3", "C₁₅H₂₄", "Artemisinin, Chamomile, Feverfew, Valerian"],
-            [{ t: "雙萜類 Diterpenoids", b: true }, "4", "C₂₀H₃₂", "Forskolin, Ginkgo, Taxol"],
-            [{ t: "三萜類 Triterpenoids", b: true }, "6", "C₃₀H₄₈", "Squalene、Saponins"],
-            [{ t: "四萜類 Tetraterpenoids", b: true }, "8", "C₄₀H₆₀", "Vitamin A, Tretinoin, Isotretinoin"],
-            [{ t: "類胡蘿蔔素 Carotenoids", b: true }, "8", "C₄₀H₆₀", "beta-carotene"]
-          ],
-          note: "【提示：萜類的 Isoprene 數＝萜數 ×2】" },
+            [{ t: "Isoprene 數量", b: true }, "2", "{{3|數值|2/4/6}}", "4", "{{6|數值|3/4/8}}", "8", "8"],
+            [{ t: "分子式", b: true }, "C₁₀H₁₆", "C₁₅H₂₄", "C₂₀H₃₂", "{{C₃₀H₄₈|結構|C₂₀H₃₂/C₄₀H₆₀/C₁₅H₂₄}}", "C₄₀H₆₀", "C₄₀H₆₀"],
+            [{ t: "生藥", b: true }, "Camphor, Cineole, Menthol, Terpinol, Thymol", "Artemisinin, Chamomile, Feverfew, Valerian", "Forskolin, Ginkgo, Taxol", "Squalene、Saponins", "Vitamin A, Tretinoin, Isotretinoin", "beta-carotene"]
+          ] } },
+      { title: "成分分類與特性：2. 依照環的數量分類★★★", source: SRC6 + " p.45",
+        table: {
+          head: ["分類", "非環類 (Acyclic)", "單環類 (Monocyclic)", "雙環類 (Bicyclic)", "三環類 (Tricyclic)"],
+          rows: [
+            [{ t: "生藥", b: true }, "芳樟醇 {{Linallol|成分|Thymol/Borneol/Abietic acid}}", "麝香草酚 thymol★★、薄荷 {{menthol|成分|Borneol/Camphor/Pinene}}★★、\n茴香 Anethole、桂皮油 Cinnamaldehyde", "龍腦 {{Borneol|成分|menthol/thymol/Linallol}}★★、\n樟腦 Camphor★、Pinene", "{{Abietic acid|成分|Pinene/Anethole/Cinnamaldehyde}}"]
+          ] } },
+      { title: "成分分類與特性：二、萜類衍生物 三、特性", source: SRC6 + " p.45", plain: true,
         points: [
-          "倍半萜類的 Isoprene 數量為 {{3|數值|2/4/6}}，分子式 C₁₅H₂₄",
-          "三萜類的 Isoprene 數量為 {{6|數值|3/4/8}}，分子式 {{C₃₀H₄₈|結構|C₂₀H₃₂/C₄₀H₆₀/C₁₅H₂₄}}"
-        ] },
-      { title: "依照環的數量分類★★★", source: SRC6 + " p.45",
-        points: [
-          "非環類（Acyclic）：芳樟醇 {{Linallol|成分|Thymol/Borneol/Abietic acid}}",
-          "單環類（Monocyclic）：麝香草酚 thymol★★、薄荷 {{menthol|成分|Borneol/Camphor/Pinene}}★★、茴香 Anethole、桂皮油 Cinnamaldehyde",
-          "雙環類（Bicyclic）：龍腦 {{Borneol|成分|menthol/thymol/Linallol}}★★、樟腦 Camphor★、Pinene",
-          "三環類（Tricyclic）：{{Abietic acid|成分|Pinene/Anethole/Cinnamaldehyde}}"
-        ] },
-      { title: "萜類衍生物與特性", source: SRC6 + " p.45",
-        points: [
-          "萜類衍生物：揮發油、樹脂、混萜類 {{Meroterpenoids|分類|Sesquiterpenoids/Diterpenoids/Carotenoids}}",
-          "混萜類：由 Isoprene 和 Nonisoprene 混合，包含麥角生物鹼、大麻、奎寧、Phylloquinones（ex. {{Vit. K|成分|Vit. E/Vit. A/Vit. D}}）、Tocopherols（ex. Vit. E）",
-          "單萜類：具揮發性（volatility）、強烈氣味（pungent ordors）→ 使植物具有香氣（fragramce）與味道（flavor）的主要成份",
-          "{{倍半萜類|分類|單萜類/雙萜類/三萜類}}：萜類中最大的一類",
-          "雙萜類：較少與醣類結合成配醣體（唯一的例外是甜菊苷 {{stevioside|成分|saponins/rutin/salicin}}）",
-          "三萜類：大部份為醇類，可和醣類形成配醣體，如：{{saponins|成分|stevioside/Ginkgolides/Taxol}}",
-          "四萜類及類胡蘿蔔素：具{{光敏感性|性質|揮發性/溶血性/強烈氣味}}"
+          "二、萜類衍生物：",
+          "> 1. 揮發油",
+          "> 2. 樹脂",
+          "> 3. 混萜類 {{Meroterpenoids|分類|Sesquiterpenoids/Diterpenoids/Carotenoids}}：\n由 Isoprene 和 Nonisoprene 混合，包含麥角生物鹼、大麻、奎寧、Phylloquinones (ex. {{Vit. K|成分|Vit. E/Vit. A/Vit. D}})、Tocopherols (ex. Vit. E)",
+          "三、特性：",
+          "> 1. 單萜類：具揮發性(volatility)、強烈氣味(pungent ordors) → 使植物具有香氣(fragramce)與味道(flavor)的主要成份",
+          "> 2. {{倍半萜類|分類|單萜類/雙萜類/三萜類}}：萜類中最大的一類",
+          "> 3. 雙萜類：較少與醣類結合成配醣體(唯一的例外是甜菊苷({{stevioside|成分|saponins/rutin/salicin}}))",
+          "> 4. 三萜類：大部份為醇類，可和醣類形成配醣體，如：{{saponins|成分|stevioside/Ginkgolides/Taxol}}",
+          "> 5. 四萜類及類胡蘿蔔素：具{{光敏感性|性質|揮發性/溶血性/強烈氣味}}"
         ] }
     ] },
     { id: "monoterpene", title: "單萜類：其他", items: [
-      { title: "樟腦、松油酚、薄荷並用", group: "Monoterpenoids", source: SRC6 + " p.46",
+      { title: "單萜類：其他", group: "Monoterpenoids", source: SRC6 + " p.46", plain: true,
         points: [
-          "樟腦（Camphor）、松油酚（Cineole）、薄荷（Menthol）並用：可製成軟膏、止咳藥、鼻腔噴劑、吸入劑",
-          "口服{{小劑量|名詞|大劑量/中劑量/單次劑量}}：祛風劑，舒緩支氣管炎（bronchitis）、鼻竇炎（sinusitis）和鼻塞（nasal congestion）",
-          "口服大劑量：有{{心臟抑制|作用|心臟興奮/血管收縮/中樞興奮}}作用，可緩和心律不整（嬰幼兒使用時須特別注意）",
-          "結構式：Menthol vs. Thymol：Thymol 為單環{{酚類|結構|醇類/酮類/醚類}}，Menthol 為單環醇類"
-        ] }
+          "一、樟腦(Camphor)、松油酚(Cineole)、薄荷(Menthol)並用",
+          "> 1. 可製成軟膏、止咳藥、鼻腔噴劑、吸入劑",
+          "> (1) 口服{{小劑量|名詞|大劑量/中劑量/單次劑量}}：祛風劑，舒緩支氣管炎(bronchitis)、鼻竇炎(sinusitis)和鼻塞(nasal congestion)",
+          "> (2) 口服大劑量：有{{心臟抑制|作用|心臟興奮/血管收縮/中樞興奮}}作用，可緩和心律不整(嬰幼兒使用時須特別注意)",
+          "二、結構式：Menthol vs. Thymol (見右圖)"
+        ],
+        images: ["assets/knowledge/pcog/thymol-menthol.jpg"] }
     ] },
     { id: "sesquiterpene", title: "倍半萜類：其他", items: [
-      { title: "依照環碳骨架（carbocyclic skeleton）分為三大類★★★", group: "Sesquiterpenoids", source: SRC6 + " p.47",
+      { title: "倍半萜類：其他", group: "Sesquiterpenoids", source: SRC6 + " p.47", plain: true,
+        text: "一、依照環碳骨架(carbocyclic skeleton)分為三大類★★★",
         table: {
           head: ["分類", "Germacranolides", "Eudesmanolides", "Guaianolides"],
           rows: [
-            [{ t: "結構特色", b: true }, "十元環", "兩個相連的六元環", "相連的五元環和七元環"],
-            [{ t: "生藥", b: true }, "Feverfew", "Valerian", "Artemisinin、Chamomile"]
+            [{ t: "結構特色", b: true }, "{{十元環|結構|兩個相連的六元環/相連的五元環和七元環/單一六元環}}", "{{兩個相連的六元環|結構|十元環/相連的五元環和七元環/單一六元環}}", "相連的五元環和七元環"],
+            [{ t: "生藥", b: true }, "{{Feverfew|生藥|Valerian/Chamomile/Ginkgo}}", "Valerian", "Artemisinin、{{Chamomile|生藥|Feverfew/Valerian/Ginkgo}}"]
           ] },
+        images: ["assets/knowledge/pcog/sesquiterpene-skeletons.jpg"],
         points: [
-          "{{Germacranolides|分類|Eudesmanolides/Guaianolides/Monoterpenoids}}：十元環，如 Feverfew",
-          "Eudesmanolides：{{兩個相連的六元環|結構|十元環/相連的五元環和七元環/單一六元環}}，如 Valerian",
-          "Guaianolides：相連的五元環和七元環，如 Artemisinin、{{Chamomile|生藥|Feverfew/Valerian/Ginkgo}}",
-          "特色：皆含有 {{α-methylene-γ-lactone|結構|β-ionone/internal peroxide/epoxide}} 結構",
-          "特色：大部份含有 α,β-unsaturated carbonyls 或 {{epoxide|結構|peroxide/hydroxyl/ester}} 官能基"
+          "二、特色：",
+          "> 1. 皆含有 {{α-methylene-γ-lactone|結構|β-ionone/internal peroxide/epoxide}} 結構(框框)",
+          "> 2. 大部份含有 α,β-unsaturated carbonyls 或 {{epoxide|結構|peroxide/hydroxyl/ester}} 官能基"
         ] }
     ] },
     { id: "diterpene", title: "雙萜類、三萜類：其他", items: [
-      { title: "雙萜類：結構與生物活性", group: "Diterpenoids", source: SRC6 + " p.48",
+      { title: "雙萜類：其他", group: "Diterpenoids", source: SRC6 + " p.48", plain: true,
         points: [
-          "結構：主要為環數少於{{五環|結構|三環/四環/六環}}的碳環化合物，少部分則為非環狀化合物",
-          "生物活性：樹脂酸（resin acid）、吉貝素（{{gibberellins|成分|cucurbitacins/limonoids/quassinoid}}）、羅漢松內脂（podolactone）、巴豆脂（diesters of phorbol）"
+          "一、結構：主要為環數少於{{五環|結構|三環/四環/六環}}的碳環化合物，少部分則為非環狀化合物。",
+          "二、生物活性：樹脂酸(resin acid)、吉貝素({{gibberellins|成分|cucurbitacins/limonoids/quassinoid}})、羅漢松內脂(podolactone)、巴豆脂 (diesters of phorbol)"
         ] },
-      { title: "三萜類：結構與生物活性", source: SRC6 + " p.48",
+      { title: "三萜類：其他", source: SRC6 + " p.48", plain: true,
         points: [
-          "結構：分成{{四環（tetracyclic）和五環化合物（pentacyclic）|結構|單環和雙環化合物/雙環和三環化合物/非環和單環化合物}}",
-          "少部份三萜類少於 30 個 C，因為在生合成後期某些片段被移除，如：四降三萜類 Tetranortriterpenoids（{{26|數值|27/28/24}} 個 C，如植物蛻皮素）、C₂₇ steroids",
-          "Free triterpenoid 是指 {{OH 基未接其他官能基|結構|未與醣類結合/含有雙鍵/含有 epoxide}}，常為植物的樹脂（resin）、膠體（latex）、表皮（cuticle）",
-          "生物活性：雪膽甲素（cucurbitacins）、苦木苦味素（quassinoid）、皂甘（saponins）、檸檬苦素類（{{limonoids|成分|gibberellins/podolactone/phorbol}}）"
+          "一、結構：",
+          "> 1. 分成{{四環 (tetracyclic)和五環化合物(pentacyclic)|結構|單環和雙環化合物/雙環和三環化合物/非環和單環化合物}}",
+          "> 2. 少部份三萜類少於 30 個 C，因為在生合成後期某些片段被移除，如：四降三萜類 Tetranortriterpenoids({{26|數值|27/28/24}} 個 C，如植物蛻皮素)、C₂₇ steroids",
+          "> 3. Free triterpenoid 是指 {{OH 基未接其他官能基|結構|未與醣類結合/含有雙鍵/含有 epoxide}}，常為植物的樹脂(resin)、膠體(latex)、表皮(cuticle)",
+          "二、生物活性：雪膽甲素(cucurbitacins)、苦木苦味素(quassinoid)、皂甘(saponins)、檸檬苦素類({{limonoids|成分|gibberellins/podolactone/phorbol}})"
         ] }
     ] },
     { id: "tetraterpene", title: "四萜類及類胡蘿蔔素：其他", items: [
-      { title: "其他生合成產物", group: "Tetraterpenoids", source: SRC6 + " p.49",
+      { title: "一、其他生合成產物", group: "Tetraterpenoids", source: SRC6 + " p.49", plain: true,
         points: [
-          "{{Homocarotenoids|分類|Apocarotenoids/Meroterpenoids/Xanthophylls}}（C₄₅ 和 C₅₀ 的類胡蘿蔔素）：某些微生物在四萜類的主幹上加上 isopentenyl groups 產生",
-          "Apocarotenoids（少於 C₄₀ 的類胡蘿蔔素）：C₄₀ 的類胡蘿蔔素被{{氧化|反應|還原/水解/異構化}}而形成低於 C40 的類胡蘿蔔素",
-          "維生素 A 類源自{{魚肝油|生藥中文名|大豆油/玉米油/亞麻仁油}}，活性結構為 β-ionone"
+          "1. {{Homocarotenoids|分類|Apocarotenoids/Meroterpenoids/Xanthophylls}} (C₄₅ 和 C₅₀ 的類胡蘿蔔素)：某些微生物在四萜類的主幹上加上 isopentenyl groups 產生",
+          "2. Apocarotenoids (少於 C₄₀ 的類胡蘿蔔素)：C₄₀ 的類胡蘿蔔素被{{氧化|反應|還原/水解/異構化}}而形成低於 C40 的類胡蘿蔔素"
         ] }
     ] }
   ]
