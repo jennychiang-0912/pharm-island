@@ -1653,52 +1653,40 @@ PI.KNOWLEDGE.ch6 = {
   chapter: 6, title: "揮發油與香料",
   sections: [
     { id: "volatile-oil", title: "貳、揮發油與香料", items: [
-      { title: "合成與代謝", source: SRC7 + " p.50",
+      { title: "合成與代謝", source: SRC7 + " p.50", plain: true,
         points: [
-          "Terpene derivatives（無苯環、直鏈）→ {{Acetate-mevalonic acid pathway|反應|Shikimic acid phenylpropanoid pathway/Acetate-Malonate pathway/Mannich-type condensation}}★★（參考萜類）",
-          "Aromatic compounds（含苯環）→ {{Shikimic acid phenylpropanoid pathway|反應|Acetate-mevalonic acid pathway/Acetate-Malonate pathway/Mannich-type condensation}}★★（參考類苯基丙烷）"
+          "1. 合成途徑：",
+          "> (1) Terpene derivatives(無苯環、直鏈) → {{Acetate-mevalonic acid pathway|反應|Shikimic acid phenylpropanoid pathway/Acetate-Malonate pathway/Mannich-type condensation}}★★ (參考萜類)",
+          "> (2) Aromatic compounds(含苯環) → {{Shikimic acid phenylpropanoid pathway|反應|Acetate-mevalonic acid pathway/Acetate-Malonate pathway/Mannich-type condensation}}★★ (參考類苯基丙烷)"
         ] },
-      { title: "結構分類★★★（框框為 Monoterpenoids）", source: SRC7 + " p.50",
+      { title: "成分分類與特性：一、分類", source: SRC7 + " p.50",
+        text: "1. 結構★★★：［框框為 Monoterpenoids］",
         table: {
-          head: ["", "非環類（Acyclic）", "單環類（Monocyclic）", "雙環類（Bicyclic）"],
+          head: ["", "非環類(Acyclic)", "單環類(Monocyclic)", "雙環類(Bicyclic)"],
           rows: [
-            [{ t: "醇類", b: true }, "芳樟醇 Linallol、［香茅醇 Citronellol］", "［薄荷腦 Menthol★★］", "［龍腦 Borneol★★］、［Pinene］"],
-            [{ t: "醛類", b: true }, "［檸檬醛 Citral］", "桂皮油 Cinnamaldehyde、檸檬油精 Limonene、香草醛 Vanillin", "--"],
-            [{ t: "酮類", b: true }, "--", "藏茴香酮 Carvone", "［樟腦 Camphor★］"],
+            [{ t: "醇類", b: true }, "芳樟醇 Linallol、［香茅醇 {{Citronellol|成分|Citral/Carvone/Borneol}}］", "［薄荷腦 Menthol★★］", "［龍腦 Borneol★★］、［Pinene］"],
+            [{ t: "醛類", b: true }, "［檸檬醛 {{Citral|成分|Limonene/Citronellol/Vanillin}}］", "桂皮油 Cinnamaldehyde、檸檬油精 Limonene、香草醛 Vanillin", "--"],
+            [{ t: "酮類", b: true }, "--", "藏茴香酮 {{Carvone|成分|Camphor/Citral/Cineole}}", "［樟腦 Camphor★］"],
             [{ t: "酚類", b: true }, "--", "［麝香草酚 Thymol★★］、丁香油酚 Eugenol、［茴香 Anethole］", "［桉油酚 Cineole］"],
-            [{ t: "醚類", b: true }, "--", "--", "肉豆蔻醚 Myristicin"]
-          ],
-          note: "［ ］＝講義上框起來的 Monoterpenoids" },
+            [{ t: "醚類", b: true }, "--", "--", "肉豆蔻醚 {{Myristicin|成分|Anethole/Eugenol/Safrole}}"]
+          ] } },
+      { title: "成分分類與特性：二、來源", source: SRC7 + " p.50",
+        table: {
+          head: ["植物科別", "唇形科(Lamiaceae)★★", "胡椒科(Piperaceae)", "繖形科(Apiaceae/Umbelliferae)", "松柏科(Pinaceae)", "芸香科(Rutaceae)"],
+          rows: [
+            [{ t: "特化的\n分泌構造", b: true }, "{{腺毛|名詞|油管/柔細胞/離生通道}}(Glandular hairs)★★\n(例：薄荷)", "經修飾的{{柔細胞|名詞|腺毛/油管/離生通道}}(parenchyma cell)", "稱做{{油室|名詞|腺毛/柔細胞/破生通道}}(vittae)的油管(oil-tubes)\n(例：丁香)", { t: "{{離生通道或是破生通道|名詞|腺毛/油室/柔細胞}}\n(Schizogenous、Lysigenous passages)", cs: 2 }, null]
+          ] } },
+      { title: "成分分類與特性：三、特性", source: SRC7 + " p.50", plain: true,
         points: [
-          "非環類醇類：芳樟醇 Linallol、香茅醇 {{Citronellol|成分|Citral/Carvone/Borneol}}",
-          "非環類醛類：檸檬醛 {{Citral|成分|Limonene/Citronellol/Vanillin}}",
-          "單環類酮類：藏茴香酮 {{Carvone|成分|Camphor/Citral/Cineole}}；雙環類酮類：樟腦 Camphor★",
-          "雙環類醚類：肉豆蔻醚 {{Myristicin|成分|Anethole/Eugenol/Safrole}}"
-        ] },
-      { title: "來源：植物科別與特化的分泌構造", source: SRC7 + " p.50",
-        points: [
-          "唇形科（Lamiaceae）★★：{{腺毛|名詞|油管/柔細胞/離生通道}}（Glandular hairs）★★（例：薄荷）",
-          "胡椒科（Piperaceae）：經修飾的{{柔細胞|名詞|腺毛/油管/離生通道}}（parenchyma cell）",
-          "繖形科（Apiaceae/Umbelliferae）：稱做{{油室|名詞|腺毛/柔細胞/破生通道}}（vittae）的油管（oil-tubes）（例：丁香）",
-          "松柏科（Pinaceae）、芸香科（Rutaceae）：{{離生通道或是破生通道|名詞|腺毛/油室/柔細胞}}（Schizogenous、Lysigenous passages）"
-        ] },
-      { title: "特性", source: SRC7 + " p.50",
-        points: [
-          "分離揮發油，冷卻、析出後為固體結晶：{{Stearoptene|名詞|Eleoptene/Meroterpenoids/Oleoresin}}（硬脂腦）：(-)-menthol、Thymol、(E)-anethole",
-          "分離揮發油，冷卻、析出後為液體：{{Eleoptene|名詞|Stearoptene/Oleoresin/Balsam}}（輕油精／揮發精油）",
-          "比重大於水：{{Clove oil|生藥|Lemon oil/Peppermint oil/Orange oil}}、Japanese star anise oil、Chinese star anise oil"
+          "1. 分離揮發油，冷卻、析出後為：",
+          "> A. 固體結晶：{{Stearoptene|名詞|Eleoptene/Meroterpenoids/Oleoresin}}(硬脂腦)：(-)-menthol、Thymol、(E)-anethole",
+          "> B. 液體：{{Eleoptene|名詞|Stearoptene/Oleoresin/Balsam}}(輕油精/揮發精油)",
+          "2. 比重大於水：{{Clove oil|生藥|Lemon oil/Peppermint oil/Orange oil}}、Japanese star anise oil、Chinese star anise oil"
         ] }
     ] },
     { id: "volatile-other", title: "揮發油：其他", items: [
-      { title: "其他酯類揮發油", group: "Ester volatile oil", source: SRC7 + " p.53",
-        points: [
-          "其他酯類揮發油：Terpineol（松油醇）之醋酸鹽、Borneol（龍腦／冰片）之醋酸鹽、Geraniol（香葉醇）之醋酸鹽、芥子油（Mustard oil）中的 {{Allyl isothiocyanate|成分|Methyl salicylate/linalyl acetate/Enanthic alcohol}}"
-        ] },
-      { title: "詳見其他章", source: SRC7 + " p.52",
-        points: [
-          "酮類揮發油：樟腦 Camphor★★★（{{Cinnamomun camphora|學名|Mentha spicata/Thymus vulgaris/Dipteryx oppositifolia}}，樟科，樟樹樹幹）：詳見單萜（第 5 章）",
-          "氧化型揮發油：香豆素 Coumarin（Dipteryx oppositifolia，{{豆科|科別|唇形科/樟科/桃金孃科}} Leguminosae，種子）：講義寫「詳見配醣體」（格子在第 3 章簡單類苯基丙烷）"
-        ] }
+      { title: "酯類揮發油(Ester volatile oil)", group: "Ester volatile oil", source: SRC7 + " p.53",
+        text: "其他酯類揮發油：Terpineol(松油醇)之醋酸鹽、Borneol(龍腦/冰片)之醋酸鹽、Geraniol(香葉醇)之醋酸鹽、芥子油(Mustard oil)中的 {{Allyl isothiocyanate|成分|Methyl salicylate/linalyl acetate/Enanthic alcohol}}" }
     ] }
   ]
 };
