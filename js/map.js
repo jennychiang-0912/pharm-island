@@ -61,7 +61,9 @@ PI.map = (function () {
   // 下一格要放哪裡：只從已有格子旁邊的空位挑
   function nextSpot(isl, group) {
     const shared = isl.shared;
-    const taken = key => isl.occ.has(key) || (shared && shared.has(key));
+    // 陸地有輪廓（世界地圖的五大洲）：新格子只能長在輪廓裡面；輪廓裡真的沒空位了才放寬
+    const mask = (landOf.get(isl.chapter) || {}).mask, useMask = mask && !isl.noMask;
+    const taken = key => isl.occ.has(key) || (shared && shared.has(key)) || (useMask && !mask.has(key));
     if (!isl.cells.length) return shared && shared.size ? seedSpot(isl) : [0, 0];
     // 同一組已有的格子：算出中心，新格子越靠近中心越好，同組才會聚成一團，不會拉成長條
     const mates = group ? isl.cells.filter(c => c.group === group) : [];
@@ -97,7 +99,8 @@ PI.map = (function () {
       if (score > bestScore) { bestScore = score; best = [q, r]; }
     }));
     // 主島上這一章被別章包住、旁邊沒有空位時：改從整座島的邊緣找離這章最近的空位
-    if (!best && shared) best = frontierOf(shared).sort((A, B) => hexDist(A[0] - cq, A[1] - cr) - hexDist(B[0] - cq, B[1] - cr))[0];
+    if (!best && shared) best = frontierOf(shared).filter(([q, r]) => !useMask || mask.has(`${q},${r}`)).sort((A, B) => hexDist(A[0] - cq, A[1] - cr) - hexDist(B[0] - cq, B[1] - cr))[0];
+    if (!best && useMask) { isl.noMask = true; best = nextSpot(isl, group); isl.noMask = false; }
     return best;
   }
   // 整塊陸地外圍的空位
@@ -115,7 +118,8 @@ PI.map = (function () {
     const shared = isl.shared, land = landOf.get(isl.chapter);
     const prev = land.regions[land.regions.length - 1];
     let best = null, bestScore = -Infinity;
-    frontierOf(shared).forEach(([q, r]) => {
+    const mask = land.mask, fr = frontierOf(shared), inMask = mask ? fr.filter(([q, r]) => mask.has(`${q},${r}`)) : fr;
+    (inMask.length ? inMask : fr).forEach(([q, r]) => {
       let nb = 0, nbPrev = 0;
       DIRS.forEach(([a, b]) => { const n = shared.get(`${q + a},${r + b}`); if (n) { nb++; if (prev && n.chapter === prev.chapter) nbPrev++; } });
       const score = nb * 2 + nbPrev * 2.5 - hexDist(q, r) * 1.2 + noise(q, r, isl.chapter * 131) * 1;
@@ -275,7 +279,7 @@ PI.map = (function () {
       if (cl && ringDone.has(cl)) { if (!clusterAt.has(cl)) clusterAt.set(cl, { x: 0, y: 0 }); return; }
       const firstOfCluster = cl && !clusterAt.has(cl) && placedLands.length > 0;
       const origin = (cl && clusterAt.get(cl)) || { x: 0, y: 0 }, myGap = firstOfCluster ? cGap : gap;
-      land.center = findSpot(placedLands, land.radius, myGap + noise(land.regions[0].chapter, 3, 9) * R * 0.5, ang, Math.PI * 0.9, origin);
+      land.center = findSpot(placedLands, land.radius, myGap + noise(land.regions[0].chapter, 3, 9) * R * 0.5, ang, land.def.spread ?? Math.PI * 0.9, origin);   // spread：可偏離指定方向多少（世界地圖各洲要照方位，給小一點）
       // 用圓形估的距離太保守（島不是圓的）：沿著方向往主島（群島的第一座島）拉近，直到格子和別的島的格子剛好隔 islandGap 格海
       const rel = landCellsRel(land);
       if (placedLands.length && rel.length) {
@@ -331,6 +335,14 @@ PI.map = (function () {
     const assigned = new Set(defs.flatMap(d => d.chapters));
     PI.CHAPTERS.filter(ch => !assigned.has(ch.id)).forEach(ch => defs.push({ id: `ch${ch.id}`, chapters: [ch.id] }));   // 新章節自動成為獨立島
     defs.forEach(def => { const land = { id: def.id, def, regions: [], g: null, occ: new Map() }; lands.push(land); def.chapters.forEach(id => landOf.set(id, land)); });
+    // 世界地圖：陸地設了 shape（asia、europe…）就照真實的洲輪廓長；輪廓大小配合這塊陸地要放的格子數
+    if (PI.continentMask) lands.forEach(land => {
+      if (!land.def.shape) return;
+      const tree = id => PI.SIGN_ON_LAND && Object.values(PI.KNOWLEDGE || {}).some(K => K.chapter === id) ? 1 : 0;
+      const n = land.def.chapters.reduce((s, id) => { const ch = chapterOf(id); if (!ch) return s;
+        const u = PI.UNITS.filter(x => x.chapter === id).length; return s + u + Math.max((ch.estimate || 0) - u, 0) + tree(id); }, 0);
+      land.mask = PI.continentMask(land.def.shape, n);
+    });
     PI.CHAPTERS.forEach(ch => {
       const isl = makeIsland(ch);
       const units = PI.UNITS.filter(u => u.chapter === ch.id);

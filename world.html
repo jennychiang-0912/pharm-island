@@ -175,7 +175,10 @@
     });
     const assigned = new Set(PI.LANDMASSES.flatMap(l => l.chapters));   // 沒有被分到島的章節也併進自己那一科
     PI.CHAPTERS.filter(ch => !assigned.has(ch.id)).forEach(ch => { const b = bySub.get(String(ch.id).split(":")[0]); if (b) b.chapters.push(ch.id); });
-    PI.LANDMASSES = [...bySub.values()];
+    // 每科一洲：照真實的洲輪廓長（格子最多的藥化是亞洲），位置也大致照世界地圖排（angle：從亞洲往哪個方向找位置）
+    const SHAPE = { medchem: ["asia", 0, 0], pharmaceutics: ["europe", 202, 1], amulet: ["africa", 148, 2], analysis: ["america", 182, 3], pharmacognosy: ["oceania", 30, 4] };
+    bySub.forEach((l, sub) => { const s = SHAPE[sub]; if (s) Object.assign(l, { shape: s[0], angle: s[1], order: s[2], spread: 0.3 }); });
+    PI.LANDMASSES = [...bySub.values()].sort((a, b) => (a.order ?? 9) - (b.order ?? 9));
     PI.CLUSTERS = Object.fromEntries([...bySub.keys()].map(sub => [sub + ":all", NAMES[sub] || sub]));
     PI.CLUSTER_RING = {}; PI.CLUSTER_DIR = {};
     PI.SIGN_ON_LAND = true;   // 告示牌立在每章區塊中心的一格上，不再在大陸外圍另外長一圈小島
@@ -185,7 +188,8 @@
 <script src="js/state.js?v=20261117k"></script>
 <script src="js/edits.js?v=20261108a"></script>
 <script src="js/sync.js?v=20261117a"></script>
-<script src="js/map.js?v=20261203k"></script>
+<script src="js/continents.js?v=20261203a"></script>
+  <script src="js/map.js?v=20261203m"></script>
 <script src="js/quiz.js?v=20261118b"></script>
 <script src="js/app.js?v=20261203f"></script>
 </body>
