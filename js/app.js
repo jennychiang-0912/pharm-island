@@ -715,6 +715,12 @@
     const t = challengeTarget();
     if (!t) { setFocus(null); toast("目前沒有可以挑戰的格子"); return; }
     if (focus !== null && focus !== t.chapter) { focus = t.chapter; renderChapters(); PI.map.focusChapter(t.chapter, true); }
+    // 這格還鎖著、下一步其實是告示牌或小白標的題目：鏡頭改飛到告示牌／小白標
+    const why = PI.state.statusOf(t) === "locked" && islandOpen(t.chapter) ? flowLock(t) : null;
+    if (why && why.key && PI.map.focusSign(why.key, t.chapter, why.group)) {
+      toast(why.group ? `下一步：小白標「${why.group}」的題目，點名牌開始` : "下一步：這座島的告示牌題目，點告示牌開始");
+      return;
+    }
     PI.map.focusCell(t.id);
   };
 

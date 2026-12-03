@@ -1092,6 +1092,25 @@ PI.map = (function () {
     return true;
   }
 
+  /* 鏡頭飛到告示牌（group 為空）或某個小白標，放大到和 focusCell 差不多，並讓它閃一下 */
+  function focusSign(key, chId, group) {
+    if (!svg) return false;
+    const pick = group
+      ? [...svg.querySelectorAll(".grp-sign")].find(s => s.dataset.group === group && String(s.dataset.ch) === String(chId))
+      : [...svg.querySelectorAll(".k-tree.k-sign")].find(s => s.dataset.tree === key);
+    if (!pick) return false;
+    select(null);
+    const bb = pick.getBBox(), m = world.getCTM().inverse().multiply(pick.getCTM());
+    const p = new DOMPoint(bb.x + bb.width / 2, bb.y + bb.height / 2).matrixTransform(m);
+    const { w, h } = size(); if (!w || !h) return true;
+    const k = focusK();
+    view.ready = true;
+    animateTo({ k, x: w / 2 - p.x * k, y: h / 2 - p.y * k }, 420);
+    pick.classList.remove("is-ping"); void pick.getBBox(); pick.classList.add("is-ping");
+    setTimeout(() => pick.classList.remove("is-ping"), 2600);
+    return true;
+  }
+
   function focusChapter(chId, noFrame) {
     focusCh = chId; render();
     if (noFrame) return;   // 只換章節篩選，不移動鏡頭
@@ -1145,7 +1164,7 @@ PI.map = (function () {
   }
 
   return {
-    init, render, select, focusChapter, focusCell, addUnit,
+    init, render, select, focusChapter, focusCell, focusSign, addUnit,
     fit: () => fit(true), zoomIn: () => zoomBy(1.25), zoomOut: () => zoomBy(0.8),
     get islands() { return islands; },
     getView: () => ({ x: view.x, y: view.y, k: view.k }),
