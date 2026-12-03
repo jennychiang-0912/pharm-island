@@ -96,7 +96,8 @@
     const current = f.groups.find(g => !groupCleared(chId, g)) || null;
     return { f, signOk, current };
   }
-  const groupOpen = (chId, g) => { const s = flowState(chId); return s.signOk && (!g || groupCleared(chId, g) || g === s.current); };
+  // 世界地圖（PI.SIGN_ON_LAND）：號碼牌通過後，這一章所有小白標同時打開（不用照順序一類一類佔領）
+  const groupOpen = (chId, g) => { const s = flowState(chId); return s.signOk && (!g || PI.SIGN_ON_LAND || groupCleared(chId, g) || g === s.current); };
   function cellGate(cell) {
     if (!PI.GROUP_GATE) return undefined;
     const g = cell.unit.group;
@@ -108,7 +109,9 @@
   function flowLock(cell) {
     if (!PI.GROUP_GATE) return null;
     const s = flowState(cell.chapter), g = cell.unit.group, cnt = ids => `${ids.filter(id => PI.state.isTreeDone(id)).length} / ${ids.length}`;
-    if (!s.signOk) return { text: `🔒 先完成這座島的告示牌題目（${cnt(s.f.sign)}），小白標才會打開。`, btn: "打開告示牌", key: s.f.key, group: null };
+    if (!s.signOk) return PI.SIGN_ON_LAND
+      ? { text: `🔒 先通過這一章號碼牌的考驗（${cnt(s.f.sign)}），小白標才會打開。`, btn: "打開號碼牌", key: s.f.key, group: null }
+      : { text: `🔒 先完成這座島的告示牌題目（${cnt(s.f.sign)}），小白標才會打開。`, btn: "打開告示牌", key: s.f.key, group: null };
     if (g && !groupOpen(cell.chapter, g)) return { text: `🔒 先佔領完小白標「${s.current}」這一類的格子，才會輪到「${g}」。`, btn: `前往「${s.current}」`, key: s.f.key, group: s.current };
     const w = g && s.f.white.get(g) || [];
     if (g && !allDone(w)) return { text: `🔒 先完成小白標「${g}」的題目（${cnt(w)}），這一類的格子才能挑戰。`, btn: "打開小白標", key: s.f.key, group: g };
@@ -466,7 +469,7 @@
         <button type="button" class="close" id="kClose" aria-label="關閉知識面板">×</button></div>
       ${chips ? `<div class="k-chips">${chips}</div>` : ""}
 
-      <div class="k-exp${nQ ? " is-btn" : ""}">${group && flowF && !groupOpen(K.chapter, group) ? `<p>🔒 ${flowState(K.chapter).signOk ? `先佔領完小白標「${esc(flowState(K.chapter).current)}」這一類的格子，才會輪到這個小白標。` : "先完成這座島的告示牌題目，小白標才會打開。"}</p>`
+      <div class="k-exp${nQ ? " is-btn" : ""}">${group && flowF && !groupOpen(K.chapter, group) ? `<p>🔒 ${flowState(K.chapter).signOk ? `先佔領完小白標「${esc(flowState(K.chapter).current)}」這一類的格子，才會輪到這個小白標。` : (PI.SIGN_ON_LAND ? "先通過這一章號碼牌的考驗，小白標才會打開。" : "先完成這座島的告示牌題目，小白標才會打開。")}</p>`
         : nQ ? `<button type="button" class="btn btn-primary" id="kQuiz">開始答題（${Math.min(5, nQ)} 題）</button>`
         : signOnly ? `<p>這座島的告示牌沒有總論題目，直接從下面的小白標開始。</p>`
         : nRef ? `<p>★ 這裡的挖空題在本章的格子上作答，佔領一格 <b>+${PI.LEVEL.expPerCell} EXP</b></p>`
@@ -720,7 +723,7 @@
     // 這格還鎖著、下一步其實是告示牌或小白標的題目：鏡頭改飛到告示牌／小白標
     const why = PI.state.statusOf(t) === "locked" && islandOpen(t.chapter) ? flowLock(t) : null;
     if (why && why.key && PI.map.focusSign(why.key, t.chapter, why.group)) {
-      toast(why.group ? `下一步：小白標「${why.group}」的題目，點名牌開始` : "下一步：這座島的告示牌題目，點告示牌開始");
+      toast(why.group ? `下一步：小白標「${why.group}」的題目，點名牌開始` : PI.SIGN_ON_LAND ? "下一步：這一章號碼牌的考驗，點號碼牌開始" : "下一步：這座島的告示牌題目，點告示牌開始");
       return;
     }
     PI.map.focusCell(t.id);
@@ -834,18 +837,17 @@
   /* ---------- 進度變動時全部更新 ---------- */
   PI.state.onChange(() => { openCache = null; PI.map.render(); renderStats(); renderChapters(); if (current) showInfo(current); });
 
-  /* ---------- 世界地圖：交界地式「討伐」 ----------
-     每一章的號碼牌（原本的告示牌）就是這一章的守門者，一開始全部開放、哪一章先打都可以。
-     號碼牌的題目全部答對＝通過考驗：這一章的地一次全部佔領，畫面跳出「章節征服」的金色橫幅。
-     沒有號碼牌題目的章節（例如藥分、藥劑）照原本一格一格佔領。 */
+  /* ---------- 世界地圖：交界地式的攻略流程 ----------
+     號碼牌（每章的守門者）一開始全部開放、哪一章先打都可以 → 通過號碼牌的考驗，這一章所有小白標打開
+     → 通過某個小白標的考驗，這一類的領地全部可以挑戰佔領（不用等別類佔完）。
+     一章的格子全部佔領完的那一刻，畫面跳出「章節征服」的金色橫幅。 */
   if (PI.SIGN_ON_LAND) {
-    const conquer = announce => PI.CHAPTERS.forEach(ch => {
-      const f = flowOf(ch.id); if (!f.sign.length || !allDone(f.sign)) return;
-      const ids = cells.filter(c => c.chapter === ch.id && c.unit && !PI.state.isOccupied(c.id)).map(c => c.id);
-      if (ids.length && PI.state.occupyMany(ids) && announce) felled(ch, ids.length);
-    });
-    conquer(false);   // 之前就答完的章節：載入時直接補佔領，不跳橫幅
-    PI.state.onChange(() => conquer(true));
+    const full = ch => { const p = PI.state.chapterProgress(cells, ch.id); return p.total > 0 && p.done >= p.total; };
+    const doneCh = new Set(PI.CHAPTERS.filter(full).map(ch => ch.id));   // 載入時已經完成的章節不跳橫幅
+    PI.state.onChange(() => PI.CHAPTERS.forEach(ch => {
+      if (doneCh.has(ch.id) || !full(ch)) return;
+      doneCh.add(ch.id); felled(ch, PI.state.chapterProgress(cells, ch.id).total);
+    }));
   }
   function felled(ch, n) {
     let b = $("piFelled");
