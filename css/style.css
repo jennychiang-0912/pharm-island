@@ -621,3 +621,6 @@ li.k-sub.k-arrow { list-style-type: none; }
 @keyframes signPing { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 249, 238, 0)); } 50% { filter: drop-shadow(0 0 10px #FFF9EE) drop-shadow(0 0 4px #FFF9EE); } }
 .k-sign.is-ping, .grp-sign.is-ping { animation: signPing .85s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) { .k-sign.is-ping, .grp-sign.is-ping { animation: none; filter: drop-shadow(0 0 8px #FFF9EE); } }
+
+/* 世界地圖：告示牌那一格（章節中心）畫成一塊沙地，告示牌立在上面 */
+.cell.is-sign-cell .cell-hex { fill: #EADCB8; fill-opacity: .95; stroke: #C9B48A; stroke-opacity: .8; stroke-width: 2; }

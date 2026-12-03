@@ -331,7 +331,13 @@ PI.map = (function () {
     PI.CHAPTERS.forEach(ch => {
       const isl = makeIsland(ch);
       const units = PI.UNITS.filter(u => u.chapter === ch.id);
+      // PI.SIGN_ON_LAND（世界地圖用）：告示牌不另外長一座小島，而是在這一章區塊的正中間保留一格給它。
+      // 這格最先放，所以會在章節的中心；它不是預留格（不會被新單元填掉）、不算進度、也不能挑戰。
+      const hasTree = PI.SIGN_ON_LAND && Object.values(PI.KNOWLEDGE || {}).some(K => K.chapter === ch.id);
+      const signCell = hasTree ? placeCell(isl, { id: `sign:${ch.id}` }) : null;
+      if (signCell) { signCell.isSign = true; signCell.isStart = false; isl.signCell = signCell; }
       units.forEach(u => placeCell(isl, { id: `u:${u.id}`, unit: u, group: u.group }));
+      if (signCell && isl.cells[1]) isl.cells[1].isStart = true;
       const slots = Math.max((ch.estimate || 0) - units.length, 0);
       for (let i = 0; i < slots; i++) placeCell(isl, { id: `s${ch.id}-${units.length + i}` });
       isl.unitCount = units.length; isl.slotCount = slots;
@@ -485,6 +491,7 @@ PI.map = (function () {
     // 每格只有一個六角形；可挑戰的虛線圈與已佔領的旗子，等狀態需要時才加（見 render）
     g.appendChild(el("path", { class: "cell-hex", d: HEX_PATH }));   // 填色與外框由 render 依狀態設定
     if (!c.unit) { g.classList.add("is-slot"); g.removeAttribute("role"); g.setAttribute("aria-hidden", "true"); }   // 預留格：不能點
+    if (c.isSign) g.classList.add("is-sign-cell");   // 告示牌的那一格（世界地圖）：底下畫成草地，告示牌立在上面
     c.st = null;
     if (c.unit) {
       const t = el("text", { class: "cell-name", y: 34 });
@@ -697,6 +704,15 @@ PI.map = (function () {
       const isl = islandOf.get(K.chapter);
       if (!isl || !isl.cells.length) return;
       const start = isl.cells.find(c => c.isStart) || isl.cells[0];
+      if (isl.signCell) {   // 告示牌立在章節中心保留的那一格上，不用找海上的空位、也不畫小島
+        const pos = { x: isl.signCell.x, y: isl.signCell.y };
+        let t = trees.get(key);
+        if (!t) { t = { g: drawTree(key, K), land: el("g", { class: "k-tree k-islet", "data-tree": key }) }; terrainLayer.appendChild(t.land); treeLayer.appendChild(t.g); trees.set(key, t); }
+        Object.assign(t, { chapter: K.chapter, x: pos.x, y: pos.y });
+        t.g.setAttribute("transform", `translate(${pos.x.toFixed(1)},${pos.y.toFixed(1)})`);
+        isl.signPos = pos;
+        return;
+      }
       const others = cells.filter(c => Math.abs(c.x - start.x) < D * 14 && Math.abs(c.y - start.y) < D * 14);
       let pos = null;
       for (let k = 1; k <= 6 && !pos; k++) {
@@ -1176,7 +1192,7 @@ PI.map = (function () {
     if (cellById.has(`u:${u.id}`)) throw new Error(`單元 id 重複：${u.id}`);
     PI.UNITS.push(u);
     const isl = islandOf.get(u.chapter);
-    let c = isl.cells.find(x => !x.unit);
+    let c = isl.cells.find(x => !x.unit && !x.isSign);
     const wasSlot = !!c;
     if (c) {   // 預留格 → 正式單元
       const oldId = c.id, newId = `u:${u.id}`;

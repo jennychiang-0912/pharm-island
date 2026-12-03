@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261203b">
+<link rel="stylesheet" href="css/style.css?v=20261203e">
 </head>
 <body>
 <div class="app">
@@ -178,14 +178,15 @@
     PI.LANDMASSES = [...bySub.values()];
     PI.CLUSTERS = Object.fromEntries([...bySub.keys()].map(sub => [sub + ":all", NAMES[sub] || sub]));
     PI.CLUSTER_RING = {}; PI.CLUSTER_DIR = {};
+    PI.SIGN_ON_LAND = true;   // 告示牌立在每章區塊中心的一格上，不再在大陸外圍另外長一圈小島
   })();
   window.PI.STORAGE_KEY = "pharma-island-world-v1";   // 蓋掉最後一科自己設的 key，合併頁面存自己的進度
 </script>
 <script src="js/state.js?v=20261117k"></script>
 <script src="js/edits.js?v=20261108a"></script>
 <script src="js/sync.js?v=20261117a"></script>
-<script src="js/map.js?v=20261203d"></script>
+<script src="js/map.js?v=20261203e"></script>
 <script src="js/quiz.js?v=20261118b"></script>
-<script src="js/app.js?v=20261203b"></script>
+<script src="js/app.js?v=20261203f"></script>
 </body>
 </html>

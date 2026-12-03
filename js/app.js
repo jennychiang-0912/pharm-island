@@ -161,7 +161,8 @@
   }
   $("chapterList").addEventListener("click", e => {
     const b = e.target.closest(".ch-btn"); if (!b) return;
-    const id = +b.dataset.ch;
+    // 章節 id：單科頁面是數字；世界地圖是「科目:數字」字串，不能直接轉成數字（會變成 NaN，點章節會壞掉）
+    const id = PI.CHAPTERS.find(c => String(c.id) === b.dataset.ch)?.id ?? +b.dataset.ch;
     setFocus(focus === id ? null : id);
   });
   $("allBtn").onclick = () => setFocus(null);
