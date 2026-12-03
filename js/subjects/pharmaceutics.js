@@ -2251,5 +2251,249 @@ tP(18, "補充資料", 138, "other-excipients", "物質與功用：Tartrazine、
   "冷知識：陰道遞送的 {{Crinone Gel|藥名}} 除了含有 progesterone 外，還添加了 {{Polycarbophil|物質}} 使其具備{{生物黏著|名詞}}之長效作用"
 ]);
 
+/* ================= 第 1 章 注射劑：知識樹（照講義表格排版，拍攝第 1～11 頁，只收印刷字）================= */
+PI.KNOWLEDGE.ch1 = {
+  chapter: 1, title: "注射劑",
+  sections: [
+    { id: "inj-general", title: "注射劑概論", items: [
+      { title: "注射劑", source: SRC_P + " 第 1 頁", group: "注射劑",
+        table: { head: [{ t: "注射劑", cs: 2 }], rows: [
+          [{ t: "外觀", b: true }, "通常應為{{澄清透明|性質}}，且不得含可見異物\n(若為注射性乳劑或注射性懸液劑則應符合該劑型之外觀、均一性與微粒等相關規範)"],
+          [{ t: "處理", b: true }, "應符合{{無菌性|性質}}要求，並依規定進行{{細菌內毒素試驗、熱原試驗|名詞}}、微粒物質檢測及{{目視檢查|名詞}}"],
+          [{ t: "功用", b: true }, "可供注射或配製注射劑用之滅菌製劑"],
+          [{ t: "抽驗", b: true }, "目視檢查百分比為 {{100%|數值}}"],
+          [{ t: "內容物", b: true }, "藥品、緩衝溶液、防腐劑、抗氧化劑等"],
+          [{ t: "降低吸附", b: true }, "添加{{白蛋白|物質}}、縮小輸注導管{{內徑與長度|名詞}}(減少與管路之接觸表面積與接觸時間)"],
+          [{ t: "中華藥典\n(歷年曾考過內容)", b: true, rs: 4 }, "{{Vasopressin|藥名}} 注射劑：冷藏避光儲存，且其注射液不得冷凍"],
+          [null, "Methocarbamol 注射液：藥品溶於{{聚乙二醇 300|物質}}(Polyethylene glycol 300)水溶液所製成"],
+          [null, "Apomorphine hydrochloride 注射液：可添加 {{Sodium bisulfite 0.05%|物質}} 作為安定劑"],
+          [null, "Alprostadil 注射劑：使用{{無水酒精|物質}}所製成之滅菌溶液"]
+        ] } },
+      { title: "單劑量容器 vs 多劑量容器", source: SRC_P + " 第 1 頁", group: "注射劑",
+        table: { head: ["", "單劑量容器", "多劑量容器"], rows: [
+          [{ t: "次數", b: true }, "供單一患者一次注射或輸注使用\n開封後不得保存供再次使用", "可供多次抽取使用\n通常含有適當抗微生物防腐劑"],
+          [{ t: "注射", b: true }, "靜脈(IV)、脊椎管內、心內、小腦延髓", "{{皮內、皮下、肌內|名詞}}"],
+          [{ t: "用量", b: true }, "無特定限制", "≤ 10 個單位劑量\n(第八版藥典之規定；第九版已刪除)"],
+          [{ t: "容量", b: true }, "≤ {{1 L|數值}}", "≤ {{30 mL|數值}}*"]
+        ],
+        note: "備註：\n*多劑量容器一般容量不得超過 30 mL，但藥局散裝包裝不屬一般多劑量容器，不受 30 mL 限制\n灌洗、血液透析等容量超過 1 公升者需標示不得供注射用\n注射劑彈性蓋塞檢測中，{{自封能力試驗|名詞}}僅用在{{多劑量容器|名詞}}之彈性蓋塞檢測(單劑量容器一次性抽取完畢即丟棄，蓋塞不會經歷反覆穿刺，因此不需測量其密合能力)" } }
+    ] },
+    { id: "inj-container", title: "容器與注射部位", items: [
+      { title: "容器", source: SRC_P + " 第 3 頁", group: "容器",
+        table: { head: [{ t: "容器", cs: 2 }], rows: [
+          [{ t: "密蓋容器\n(Well-closed container)", b: true }, "在藥品日常處理、裝運、儲存與運送條件下，保護內容物避免外來固體污染，防止藥品內容物損失之包裝\n防護等級{{最低|性質}}(主要防止固體汙染)，例如：甘油栓劑"],
+          [{ t: "緊密容器\n(Tight container)", b: true }, "保護內容物避免被外來液體、固體或蒸氣污染，也能避免藥品發生風化、潮解或蒸發等現象，容器開啟後可緊密再閉合之包裝系統\n常見於易潮解或揮發之藥品"],
+          [{ t: "密閉容器\n(Hermetic container)", b: true }, "防護等級{{最高|性質}}，在日常條件下操作、裝運、儲存與運送時，能防止空氣或其他氣體混入(滲透)之包裝，防護等級高於密蓋容器與緊密容器"]
+        ] } },
+      { title: "注射部位", source: SRC_P + " 第 3 頁", group: "容器",
+        table: { head: ["部位", "簡介", "常見投與體積", "投與風險\n(血液感染等)"], rows: [
+          [{ t: "肌肉注射\n(Intramuscular, IM)", b: true }, "注入骨骼肌\n水/油溶液皆可", "成人單一肌肉注射部位通常以 0.5-3 mL 為原則\n(實際依肌肉部位、年齡、體型與製劑而定)", "中"],
+          [{ t: "皮下注射\n(Subcutaneous, SC)", b: true }, "注入皮下組織", "多為小體積注射(0.5-1.5 mL)\n部分特定製劑可達 2.5 mL", "低"],
+          [{ t: "皮內注射\n(Intradermal, ID)", b: true }, "注入真皮層\n使用劑量最小", "常見投與量約 {{0.1 mL|數值}}", "極低"],
+          [{ t: "鞘內注射\n(Intrathecal, IT)", b: true }, "注入脊椎管內蛛網膜下腔\n製劑通常須為無菌、無熱原，且多為等張", "依製劑與輸注方式而定", "高"],
+          [{ t: "靜脈注射\n(Intravenous, IV)", b: true }, "注入血液、藥效快", "無固定單次投與體積上限\n(依製劑與給藥方式而定)", "高"]
+        ],
+        note: "備註：上述數值多屬臨床操作、疫苗接種或個別產品仿單之常用投與原則，非中華藥典或 USP 對各注射途徑訂定之統一最大注射體積，實際投與體積應依個別製劑仿單、病人年齡、注射部位、病人體型與臨床狀況判定~" } }
+    ] },
+    { id: "inj-pyrogen", title: "熱原與內毒素", items: [
+      { title: "熱原(Pyrogen)", source: SRC_P + " 第 4 頁", group: "熱原",
+        table: { head: [{ t: "熱原(Pyrogen)", cs: 2 }], rows: [
+          [{ t: "內容", b: true }, "最常見之外源性熱原為{{革蘭氏陰性菌內毒素|名詞}}(Bacterial endotoxin)，內毒素為革蘭氏陰性菌外膜之組成成分，主要由{{脂多醣|物質}}(Lipopolysaccharide, LPS)所構成；其中 {{Lipid A|成分}} 為主要引發生物活性與毒性反應部分。內毒素可存在於活菌、死亡細菌之碎片或生物膜相關結構中。進入人體後，可能引起發熱反應、血壓下降、淋巴球數下降及 CRP* 上升等反應"],
+          [{ t: "CRP*", b: true }, "全名 C-Reactive Protein，由肝臟生成，可作為發炎指標"],
+          [{ t: "來源", b: true }, "革蘭氏陰性菌內毒素(不是病毒內毒素)、脂多醣"],
+          [{ t: "性質", b: true }, "{{水溶性|性質}}(熱原最大汙染源-水)"],
+          [{ t: "汙染", b: true }, "製藥用水系統為內毒素污染之重要風險來源之一，內毒素可由水或管線生物膜中之革蘭氏陰性菌釋出"],
+          [{ t: "活性", b: true }, "主要來自脂多醣中之 Lipid A"],
+          [{ t: "限量", b: true }, "注射用水、無菌注射用水內毒素不可超過 {{0.25 EU/mL|數值}}\n(EU：內毒素單位)"],
+          [{ t: "去除熱源", b: true }, "置於 {{250°C|數值}} 中乾熱 {{30 分鐘|數值}}以上\n氧化劑法，如：高錳酸鉀(Potassium permanganate, KMnO₄)＋氫氧化鋇(Barium hydroxide, Ba(OH)₂)\n逆滲透、去離子化、超過濾、蒸餾、內毒素吸附濾膜\n[比較] 高壓蒸氣滅菌法、濕熱法可滅菌，但不足以作為有效去熱原方法"],
+          [{ t: "檢驗", b: true }, "家兔試驗(Rabbit test)、細菌內毒素試驗(BET test, LAL test)"],
+          [{ t: "附加物", b: true }, "注射用量超過 5 mL 者，對於附加物之選擇與應用須特別注意"]
+        ] } },
+      { title: "內毒素熱原閾值", source: SRC_P + " 第 4 頁", group: "熱原",
+        table: { head: [{ t: "內毒素熱原閾值(Threshold human pyrogenic dose of endotoxin)", cs: 2 }], rows: [
+          [{ t: "Intramuscular route(肌肉注射)\nIntravenous route(靜脈注射)\nSubcutaneous route(皮下注射)", b: true }, "{{5 EU/kg|數值}}"],
+          [{ t: "Intrathecal route(鞘內注射)", b: true }, "{{0.2 EU/kg|數值}}"]
+        ] } },
+      { title: "家兔試驗", source: SRC_P + " 第 5 頁", group: "熱原",
+        table: { head: [{ t: "家兔試驗", cs: 3 }], rows: [
+          [{ t: "體重", b: true, cs: 2 }, null, "≥ 1.5 kg 健康成年家兔"],
+          [{ t: "體溫", b: true, cs: 2 }, null, "38.9-39.8°C"],
+          [{ t: "室溫", b: true, cs: 2 }, null, "溫度變化 ≤ 3°C"],
+          [{ t: "溫度計", b: true, rs: 3 }, "單位刻度", "0.1°C"],
+          [null, "插入部位", "肛門"],
+          [null, "插入深度", "7.5 cm"],
+          [{ t: "注射", b: true, rs: 3 }, "部位", "耳靜脈"],
+          [null, "劑量", "每公斤 10 毫升(10 mL/kg)"],
+          [null, "時間", "不超過 10 分鐘"],
+          [{ t: "方法", b: true, rs: 3 }, "注射前", "於注射試驗劑量前 30 分鐘，確定每隻實驗兔之對照溫度"],
+          [null, "注射", "將檢品自家兔耳靜脈注入，注射劑量為每公斤 10 毫升(10 mL/kg)，注射時間不超過 10 分鐘"],
+          [null, "注射後", "注射後 1～3 小時內，每隔 30 分鐘測量並記錄每隻家兔體溫"],
+          [{ t: "降低影響", b: true, cs: 2 }, null, "實驗器具應於 250°C 烘箱內乾熱 30 分鐘以除去熱原"],
+          [{ t: "試驗後", b: true, rs: 2 }, { t: "無熱原反應 → 休息 2 天", cs: 2 }, null],
+          [null, { t: "有熱原反應或最大上升溫度達 0.6°C 或以上 → 休息 2 週", cs: 2 }, null],
+          [{ t: "結果", b: true, rs: 4 }, "第一次試驗\n{{3 隻|數值}}家兔", "無任何家兔體溫上升達 0.5°C 或超過 0.5°C"],
+          [null, null, "若有 1 隻達 0.5°C，另取 5 隻進行第二次試驗"],
+          [null, "第二次試驗\n{{8 隻|數值}}家兔", "不超過 3 隻(最多 3 隻)家兔體溫上升各達 0.5°C 或超過 0.5°C"],
+          [null, null, "全部 8 隻家兔體溫上升總和不超過 {{3.3°C|數值}}"],
+          [{ t: "干擾", b: true, cs: 2 }, null, "NSAID 類藥物可能干擾家兔試驗結果(解熱作用造成家兔體溫↓)"]
+        ] } },
+      { title: "細菌內毒素試驗(BET；LAL test)", source: SRC_P + " 第 6 頁", group: "熱原",
+        table: { head: [{ t: "細菌內毒素試驗(Bacterial endotoxins test, BET；LAL test)", cs: 3 }], rows: [
+          [{ t: "全名", b: true }, { t: "BET = Bacterial Endotoxin Test\nLAL = Limulus Amebocyte Lysate", cs: 2 }, null],
+          [{ t: "分類", b: true }, { t: "屬於{{體外試驗|名詞}}(In vitro)", cs: 2 }, null],
+          [{ t: "<補充>", b: true }, { t: "Vitro：體外試驗　Vivo：體內試驗\nIn：基因直接導入體內　Ex：先體外培養，再導入體內", cs: 2 }, null],
+          [{ t: "內毒素來源", b: true }, { t: "主要來自革蘭氏陰性菌之外膜脂多醣(Lipopolysaccharide, LPS)，常用代表菌種如大腸桿菌(E. coli)", cs: 2 }, null],
+          [{ t: "試劑", b: true }, { t: "鱟試劑(鱟阿米巴樣細胞溶解物)(Limulus Amebocyte Lysate)", cs: 2 }, null],
+          [{ t: "檢驗法", b: true, rs: 3 }, "凝膠法", "利用內毒素與 BET 試劑反應形成凝膠後，進行定量或限量試驗"],
+          [null, "濁度法", "利用光度定量法檢測生物質裂解後，產生之濁度變化"],
+          [null, "呈色法", "利用光度定量法檢測合成肽色原複合物(Synthetic peptide chromogen complex)裂解後，產生之顏色變化"],
+          [{ t: "原理", b: true }, { t: "若三種檢驗法結果相異，應以{{凝膠法|名詞}}結果作為最終判定", cs: 2 }, null],
+          [{ t: "優點", b: true }, { t: "反應迅速、敏感度高、操作簡單", cs: 2 }, null],
+          [{ t: "缺點", b: true, rs: 3 }, "可能干擾 LAL 試驗", "Vancomycin, Sulfisoxazole, Oxacillin\n(直接檢測可能產生抑制或增強反應，應先進行干擾因子試驗)"],
+          [null, "需稀釋處理\n(以無熱原之稀釋液補足供試體積)", "Meperidine, Promethazine, Diphenhydramine, Thiamine"],
+          [null, "不需稀釋", "Pentobarbital"]
+        ] } }
+    ] },
+    { id: "inj-prep", title: "調配場所與溶媒", items: [
+      { title: "調配場所", source: SRC_P + " 第 7 頁", group: "調配",
+        table: { head: [{ t: "調配場所", cs: 2 }], rows: [
+          [{ t: "簡介", b: true }, "依照標準程序完成作業人員更衣、手部清潔與消毒、環境清潔消毒及無菌操作準備"],
+          [{ t: "原理", b: true }, "利用微生物內核酸吸收{{紫外光|名詞}}之特性，達到滅菌、消毒效果"],
+          [{ t: "光源", b: true }, "汞蒸氣燈"],
+          [{ t: "波長", b: true }, "{{254 nm|數值}}(2537 Å)"],
+          [{ t: "對 UV 耐受力", b: true }, "黴菌芽胞 > 細菌芽胞\n(一般情況下，細菌芽胞耐受力 > 黴菌芽胞耐受力)"],
+          [{ t: "備註", b: true }, "Grade A = 每立方公尺(m³)中，含 0.5 μm 以上質粒不超過 3500 粒\n(舊版美國資料，歷屆可能出現)\nClass 100 = 每立方英尺(ft³)中，含 0.5 μm 以上質粒不超過 100 粒\nClass 100、1000、10000、100000 為舊版美國用語，現行建議以 ISO 之 ISO 5、ISO 6、ISO 7、ISO 8 表示"]
+        ] } },
+      { title: "清潔室潔淨度", source: SRC_P + " 第 7 頁", group: "調配",
+        text: "清潔室，通常維持相對正壓",
+        table: { head: ["ISO 潔淨度", "舊版美國 Class", "粒徑 ≥ 0.5 μm 最大粒子數"], rows: [
+          ["ISO 5", "100", "3520 particles/m³ = 100 particles/ft³"],
+          ["ISO 6", "1000", "35200 particles/m³ = 1000 particles/ft³"],
+          ["ISO 7", "10000", "352000 particles/m³ = 10000 particles/ft³"],
+          ["ISO 8", "100000", "3520000 particles/m³ = 100000 particles/ft³"]
+        ] } },
+      { title: "EU Grade", source: SRC_P + " 第 7 頁", group: "調配",
+        table: { head: ["EU Grade", "靜態 ≥ 0.5 μm 粒子數/m³", "動態 ≥ 0.5 μm 粒子數/m³"], rows: [
+          ["A", "3520", "3520"],
+          ["B", "3520", "352000"],
+          ["C", "352000", "3520000"],
+          ["D", "3520000", "依風險評估而定"]
+        ],
+        note: "備註：\n靜態(At rest) = 設備已安裝完成並正常運轉，但無作業人員進行操作，如空調、HEPA、層流等系統開啟；設備可運作，但尚未開始製程\n動態(In operation) = 設備正常運轉，且有規定數量之人員依標準作業程序進行實際操作，如人員進出、操作、物料移動、無菌調配或充填進行中等" } },
+      { title: "傳統開放式無菌調配／無菌製造概念圖", source: SRC_P + " 第 8 頁", group: "調配",
+        table: { head: [{ t: "傳統開放式無菌調配/無菌製造概念圖", cs: 2 }], rows: [
+          [{ t: "前室", b: true }, "{{ISO 8|數值}} (Class 100000)(通常)"],
+          [{ t: "清潔室", b: true }, "{{ISO 7|數值}} (Class 10000)(通常)"],
+          [{ t: "層流操作台", b: true }, "{{ISO 5|數值}} (Class 100)"]
+        ],
+        note: "講義附概念圖：層流操作台位於清潔室內，清潔室外為前室，人員由前室進入" } },
+      { title: "空氣過濾", source: SRC_P + " 第 8 頁", group: "調配",
+        table: { head: [{ t: "空氣過濾", cs: 2 }], rows: [
+          [{ t: "設備", b: true }, "使用 HEPA(High Efficiency Particulate Air)過濾微粒"],
+          [{ t: "過濾", b: true }, "0.3 μm 以上粒子可達 {{99.97%|數值}}"],
+          [{ t: "流速", b: true }, "90 ± 20 fpm"],
+          [{ t: "檢測", b: true }, "常使用 PAO(poly-alpha-olefin)替代早期 DOP(Dioctyl phthalate，鄰苯二甲酸二辛酯)；但實務上仍常將此類檢測泛稱為「DOP test」"]
+        ] } },
+      { title: "溶媒(需不具藥理活性)", source: SRC_P + " 第 8 頁", group: "溶媒",
+        table: { head: ["", "水溶性", "非水溶性(全油性)"], rows: [
+          [{ t: "功用", b: true }, "助溶(增加溶解度)\n降低藥品水解速率\n(減少水的極性影響)", "助溶(增加油溶性藥品溶解度)\n延長藥品作用時間"],
+          [{ t: "給藥方式", b: true }, "靜脈注射", "肌肉注射(靜脈注射易造成{{肺栓塞|副作用}})"],
+          [{ t: "物質", b: true }, "水、乙醇、丙酮、甘油\nNaCl(調節等張)", "胡麻油、玉米油、棉籽油、花生油\n蓖麻油(Castor oil)、橄欖油\n礦物油(Mineral Oil)無法被人體吸收"],
+          [{ t: "相關規範", b: true }, "內毒素試驗\n無菌試驗", "符合碘價(79-141)、皂化價(185-200)\n脂肪酸酯碘價(≤140)\n動物脂肪碘價(≤90)\n冷卻至 10°C 時必須保持透明"],
+          [{ t: "備註", b: true }, "", "碘價 = 衡量脂肪酸不飽和程度指標，不飽和脂肪酸比例越高，油品熔點越低，低溫下流動性越佳(越不易凝固)\n(流動性可由不飽和脂肪酸比例所決定)"]
+        ] } }
+    ] },
+    { id: "inj-oil", title: "油溶性注射劑", items: [
+      { title: "Haloperidol 注射劑", source: SRC_P + " 第 9 頁", group: "油溶性注射劑",
+        table: { head: [{ t: "Haloperidol 注射劑", cs: 2 }], rows: [
+          [{ t: "Haloperidol deconate", b: true, rs: 3 }, "脂溶性、肌肉注射(配方於胡麻油可供肌肉注射)"],
+          [null, "給藥間隔 {{4 週|數值}}"],
+          [null, "到達尖峰濃度時間較長"],
+          [{ t: "Haloperidol lactate", b: true, rs: 3 }, "水溶性、口服、肌肉注射"],
+          [null, "肌肉注射 20 分鐘可達尖峰濃度(達尖峰濃度時間較短)"],
+          [null, "Haloperidol 注射劑不易溶於水中，但配方中可添加 {{Lactic acid(乳酸)|物質}}促進溶解"]
+        ] } },
+      { title: "油溶性注射劑", source: SRC_P + " 第 9 頁", group: "油溶性注射劑",
+        table: { head: ["藥名", "油", "用途"], rows: [
+          ["Dimercaprol", { t: "花生油\n(Peanut oil)", b: true, rs: 3 }, "汞、鉛、砷中毒解毒劑"],
+          ["Diethylstilbestrol", null, "雌激素製劑"],
+          ["Progesterone in oil", null, "黃體素製劑"],
+          ["Estradiol cypionate", { t: "棉籽油\n(Cotton seed oil)", b: true, rs: 2 }, "雌激素製劑"],
+          ["Testosterone cypionate", null, "雄性素製劑"],
+          ["Hydroxyprogesterone caproate", { t: "蓖麻油\n(Castor oil)", b: true }, "黃體素製劑"],
+          ["Estradiol valerate", { t: "胡麻油\n(Sesame oil)", b: true, rs: 4 }, "雌激素製劑"],
+          ["Fluphenazine enanthate", null, "抗精神病藥物"],
+          ["Haloperidol decanoate", null, "抗精神病藥物"],
+          ["Testosterone enanthate", null, "雄性素製劑"]
+        ] } }
+    ] },
+    { id: "inj-additive", title: "附加物與標示", items: [
+      { title: "抗氧化劑", source: SRC_P + " 第 10 頁", group: "附加物",
+        table: { head: [{ t: "抗氧化劑", cs: 3 }], rows: [
+          [{ t: "水溶性", b: true, rs: 4 }, "Sodium metabisulfite", "偏亞硫酸氫鈉、焦亞硫酸鈉，適用於{{酸性|性質}}溶液"],
+          [null, "Sodium bisulfite", "亞硫酸氫鈉，適用於{{中性|性質}}溶液"],
+          [null, "Sodium sulfite", "亞硫酸鈉，適用於{{鹼性|性質}}溶液"],
+          [null, "Ascorbic acid (Vit C)", "抗壞血酸(維生素 C)"],
+          [{ t: "油溶性", b: true, rs: 4 }, "α-tocopherol (Vit E)", "α-生育醇(維生素 E 之一種主要活性型態)"],
+          [null, "Butylated Hydroxyanisole (BHA)\n(Butylhydroxy anisole)", "丁基羥基甲氧苯"],
+          [null, "Butylated hydroxytoluene (BHT)\n(Butylhydroxy toluene)", "二丁基羥基甲苯"],
+          [null, "Ascorbyl palmitate", "抗壞血酸棕櫚酸酯"]
+        ] } },
+      { title: "螯合劑", source: SRC_P + " 第 10 頁", group: "附加物",
+        table: { head: [{ t: "螯合劑(Chelating agent)", cs: 2 }], rows: [
+          [{ t: "名稱", b: true }, "EDTA (Ethylene diamine tetra acetic acid，乙二胺四乙酸)"],
+          [{ t: "別名", b: true }, "Edetate disodium (= Disodium EDTA)"],
+          [{ t: "功用", b: true }, "可螯合銅、鎳等金屬"]
+        ] } },
+      { title: "防腐劑", source: SRC_P + " 第 10 頁", group: "附加物",
+        table: { head: [{ t: "防腐劑(使用濃度可能因不同版本有所差異)", cs: 3 }], rows: [
+          ["Benzyl alcohol", "苯甲醇", "2%"],
+          ["Chlorobutanol", "氯丁醇", "0.5%"],
+          ["Phenol", "酚", "0.5%"],
+          ["Phenylethyl alcohol", "苯乙醇", "0.5%"],
+          ["Cresol", "煤餾油酚(甲酚)", "0.4%"],
+          ["Sulphur dioxide (SO₂)", "二氧化硫", "0.2%"],
+          ["Methylparaben\n(Methyl p-hydroxybenzoate)", "對羥基苯甲酸甲酯", "0.1%"],
+          ["Propylparaben", "對羥基苯甲酸丙酯", "0.05%"],
+          ["Butylparaben", "對羥基苯甲酸丁酯", "0.01-0.02%"],
+          ["Benzalkonium chloride", "氯化苯甲烴銨", "0.01%"],
+          ["Thimerosal", "硫汞", "0.01%"],
+          ["Phenylmercuric nitrate", "硝酸苯基汞", "0.002-0.004%"]
+        ] } },
+      { title: "標籤與標誌容量", source: SRC_P + " 第 11 頁", group: "標示",
+        table: { head: [{ t: "標籤", cs: 2 }], rows: [
+          [{ t: "標誌", b: true }, "注射劑容器上之任何符號，包含圖形、文字"],
+          [{ t: "備註", b: true }, "若標籤面積過小，需標示製劑之{{名稱、含量、容量|名詞}}"],
+          [{ t: "標籤", b: true }, "注射劑容器上任何標誌"]
+        ] } },
+      { title: "標誌容量", source: SRC_P + " 第 11 頁", group: "標示",
+        text: "簡介：注射劑各標誌容量所需之建議增量容積",
+        table: { head: ["體積(mL)", "流動液體之建議增量容積(mL)", "黏滯液體之建議增量容積(mL)"], rows: [
+          ["0.5", "0.1", "0.12"],
+          ["1", "0.1", "0.15"],
+          ["2", "0.15", "0.25"],
+          ["5", "0.3", "0.5"],
+          ["10", "0.5", "0.7"],
+          ["20", "0.6", "0.9"],
+          ["30", "0.8", "1.2"],
+          ["50 以上", "2%", "3%"]
+        ] } },
+      { title: "易注射度(Syringeability)", source: SRC_P + " 第 11 頁", group: "標示",
+        table: { head: [{ t: "易注射度(Syringeability)", cs: 2 }], rows: [
+          [{ t: "簡介", b: true }, "注射用懸浮劑因含有不溶性固體，需進行易注射度檢查"],
+          [{ t: "檢查內容", b: true }, "懸浮液之黏度、粒徑分布、顆粒形狀、沉降性及注射時所需推注力"],
+          [{ t: "提高易注射度", b: true }, "降低{{黏度、密度、顆粒半徑|名詞}}"]
+        ] } },
+      { title: "藥局製備無菌產品之危險水平分級", source: SRC_P + " 第 11 頁", group: "標示",
+        table: { head: [{ t: "藥局製備無菌產品之危險水平分級(舊版 USP 概念，for 寫歷屆參考用)", cs: 2 }], rows: [
+          [{ t: "簡介", b: true }, "現行 USP<797> 已改用 Category 1、Category 2 與 Category 3 CSPs 分類；下面內容可當作歷屆國考題理解使用~\n依美國衛生系統藥師協會(ASHP)出版之「藥局製備無菌產品指引」，對藥局製備的無菌產品之危險水平區分為低、中、高 3 個等級"],
+          [{ t: "低度風險", b: true }, "大容積注射液容器"],
+          [{ t: "中度風險", b: true }, "TPN(Total Parenteral Nutrition，全靜脈營養)、部分眼用製劑"],
+          [{ t: "高度風險", b: true }, "由非無菌成分製備"]
+        ] } }
+    ] }
+  ]
+};
+
 // 合併多科目地圖用（見 js/subject-merge.js），單科頁面不受影響
 PI.mergeSubject("pharmaceutics", PI.__stash);
