@@ -833,6 +833,7 @@ PI.KNOWLEDGE.ch2 = {
         diagram: "assets/knowledge/cardiac-structure.svg",
         table: {
           head: [{ t: "非醣基", cs: 2 }, "Cardenolide", "Bufadienolide"],
+          cols: ["非醣基", "", "Cardenolide", "Bufadienolide"], rowNames: ["總碳數", "C₁₇ 支鏈", "來源"],
           rows: [
             [{ t: "結構", rs: 2, b: true }, { t: "總碳數", b: true }, "{{23C|數值|24C/21C/27C}}", "24C"],
             [null, { t: "C₁₇ 支鏈", b: true }, "α,β不飽和雙鍵{{五元內酯環|結構|六元內酯環/七元內酯環/四元內酯環}}\n(α,β-Unsaturated 5-membered lactone ring)", "兩個不飽和鍵{{六元內酯環|結構|五元內酯環/七元內酯環/四元內酯環}}\n(Double unsaturated 6-membered lactone ring)"],
@@ -911,7 +912,7 @@ PI.KNOWLEDGE.ch2 = {
           ] } },
       { title: "結構與特性：2. ★第 3 碳上甲基之氧化生合成[★國考]", group: "Anthraquinone Glycosides", source: SRC3 + " p.23",
         table: {
-          head: ["還原態 V.S.氧化態", "R₁", "R₂", "還原氧化過程", "骨架"],
+          head: ["還原態 V.S.氧化態", "R₁", "R₂", "還原氧化過程", "骨架"], rowNames: ["大黃酚(Chrysophanol)", "大黃素(Emodin)", "蘆薈大黃素(Aloe-emodin)", "大黃酸(Rhein)"],
           rows: [
             ["1. 大黃酚(Chrysophanol)", "H", "CH₃", { t: "↓\n氧\n化", rs: 4 }, { img: "assets/knowledge/pcog/anthraquinone-skeleton.jpg", t: "骨架", rs: 4 }],
             ["2. 大黃素(Emodin)", "{{OH|結構|H/CH₃/COOH}}", "CH₃", null, null],
@@ -1957,34 +1958,15 @@ PI.KNOWLEDGE.ch9 = {
   chapter: 9, title: "健康食品",
   sections: [
     { id: "health-food", title: "伍、健康食品", items: [
-      { title: "菊花茶：萜類（詳見萜類）★★★", source: SRC10 + " p.59",
+      { title: "萜類(詳見萜類)★★★", source: SRC10 + " p.59",
         table: {
-          head: ["生藥", "基源", "部位", "成分", "用途"],
+          head: [{ t: "生藥", cs: 2 }, "基源", "科別", "部位", "成分", "用途"],
+          cols: ["", "生藥", "基源", "科別", "部位", "成分", "用途"], rowNames: ["洋甘菊 Chamomile", "小白菊 Feverfew", "青蒿 Artemisinin"],
           rows: [
-            ["洋甘菊 Chamomile\n（Ginseng of Europe）", "Marticaria recutita（德國）\nChamaemelum nobile（羅馬）", "乾燥的頭狀花", "(-)-α-Bisabolol、(-)-α-Bisaboloxides、Matricin", "抗發炎、解痙"],
-            ["小白菊 Feverfew", "Tanacetum parthenium", "葉", "Parthenolide", "抑制 Serotonin 從血小板釋放"],
-            ["青蒿 Artemisinin", "Artemisia annua", "葉和花頂", "Artemisinin", "抗瘧疾"]
-          ],
-          note: "三者皆為菊科 Asteraceae" },
-        points: [
-          "菊花茶的三種生藥皆為{{菊科|科別|唇形科/繖形科/薔薇科}} Asteraceae",
-          "小白菊 Feverfew：成分 {{Parthenolide|成分|Artemisinin/Matricin/Bisabolol}}，抑制 Serotonin 從血小板釋放"
-        ] },
-      { title: "其他健康食品（格子在前面章節）", source: SRC10 + " p.59",
-        table: {
-          head: ["生藥", "基源", "科別", "部位", "成分", "用途"],
-          rows: [
-            ["水飛薊（乳薊）Milk Thistle", "Silybum marianum", "菊科 Asteraceae", "果實的冠毛", "Flavonolignan：Silymarin\nPhenylpropanoid：Silybin", "強力的抗氧化功能，治療慢性肝硬化、慢性肝炎"],
-            ["銀杏（公孫樹）Ginkgo", "Ginkgo biloba", "銀杏科 Ginkgoaceae", "樹葉", "Ginkgolides、flavone glycosides", "抑制血小板活化因子（PAF），抗凝血預防血栓，改善末梢血液循環"],
-            ["紫錐花 Purple cone flower\n（錐根、cone flower）", "Echinacea purpurea（歐洲）\nEchinacea ngustifolia、Echinacea pallida（美國）", "菊科 Asteraceae", "乾燥莖和根", "L-chicoric acid：增加吞噬細胞活性\nHeteroxyla：活化吞噬細胞\nArabinoglactan：促 TNF 釋放", "服用後快速刺激免疫系統（反覆發作中耳炎才需持續補充）"],
-            ["聖約翰草 St John's wort\n（貫葉連翹、金絲桃）", "Hypericum perforatum", "金絲桃科", "花和葉（5：1）", "Hyperforin（金絲桃素）", "舒緩輕度和中度憂鬱症的症狀；CYP450 inducer"]
-          ] },
-        points: [
-          "水飛薊（乳薊）：Flavonolignan：{{Silymarin|成分|Silybin/Hyperforin/aescin}}；Phenylpropanoid：Silybin；治療慢性肝硬化、慢性肝炎",
-          "銀杏：抑制{{血小板活化因子（PAF）|標的|COX-2/HMG-CoA reductase/Serotonin}}，抗凝血預防血栓，改善末梢血液循環",
-          "紫錐花：服用後快速刺激{{免疫系統|名詞|中樞神經/心血管/內分泌}}（反覆發作中耳炎才需持續補充）",
-          "聖約翰草：成分 {{Hyperforin|成分|Hypericin/Silybin/aescin}}（金絲桃素），為 {{CYP450 inducer|作用|CYP450 inhibitor/MAO inhibitor/COX-2 inhibitor}}"
-        ] }
+            [{ t: "菊\n花\n茶", rs: 3, b: true }, "洋甘菊 Chamomile\nGinseng of Europe", "Marticaria recutita(德國)\nChamaemelum nobile(羅馬)", { t: "Asteraceae {{菊科|科別|唇形科/繖形科/薔薇科}}", rs: 3 }, "乾燥的\n頭狀花", "(-)-α-Bisabolol、\n(-)-α-Bisaboloxides、Matricin", "抗發炎、解痙"],
+            [null, "小白菊 Feverfew", "Tanacetum parthenium", null, "葉", "{{Parthenolide|成分|Artemisinin/Matricin/Bisabolol}}", "抑制 Serotonin 從血小板釋放"],
+            [null, "青蒿 Artemisinin", "Artemisia annua", null, "葉和花頂", "Artemisinin", "抗瘧疾"]
+          ] } }
     ] }
   ]
 };
