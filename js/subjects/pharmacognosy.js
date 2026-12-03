@@ -2222,13 +2222,9 @@ PI.KNOWLEDGE.ch15 = {
         table: {
           head: ["生藥名／部位", "基源", "科別", "成分", "常見用途", "國考備註"],
           rows: [
-            ["附子（乾燥旁生塊根）\nAconiti Tuber", "Aconitum carmichaeli", "毛茛科（Ranunculaceae）", "★雙萜類生物鹼：Aconitine（烏頭鹼）", "★祛寒溫中", "104-1 國考"],
-            ["貝母（★鱗莖）\nFritillariae Bulbus", "Fritillaria thunbergii", "★百合科（Liliaceae）", "★Steroidal 類生物鹼，如 Verticine（Peimine）", "★清熱化痰、潤肺止咳", ""]
-          ] },
-        points: [
-          "附子：★{{雙萜類|分類|倍半萜類/Indole 類/Steroidal 類}}生物鹼：Aconitine（烏頭鹼）；用途：★{{祛寒溫中|用途|清熱化痰/活血散瘀/鎮痙降壓}}",
-          "貝母：★{{Steroidal|分類|Isoquinoline/Indole/雙萜類}} 類生物鹼，如 Verticine（Peimine）；部位：★{{鱗莖|部位|塊根/根莖/果實}}"
-        ] }
+            ["附子（乾燥旁生塊根）\nAconiti Tuber", "Aconitum carmichaeli", "毛茛科（Ranunculaceae）", "★{{雙萜類|分類|倍半萜類/Indole 類/Steroidal 類}}生物鹼：Aconitine（烏頭鹼）", "★{{祛寒溫中|用途|清熱化痰/活血散瘀/鎮痙降壓}}", "104-1 國考"],
+            ["貝母（★{{鱗莖|部位|塊根/根莖/果實}}）\nFritillariae Bulbus", "Fritillaria thunbergii", "★百合科（Liliaceae）", "★{{Steroidal|分類|Isoquinoline/Indole/雙萜類}} 類生物鹼，如 Verticine（Peimine）", "★清熱化痰、潤肺止咳", ""]
+          ] } }
     ] }
   ]
 };
@@ -2242,26 +2238,18 @@ PI.KNOWLEDGE.ch16 = {
           head: ["生藥名／部位", "基源", "科別", "成分", "常見用途", "國考備註"],
           rows: [
             ["車前子（成熟種子）\nPlantago Seed", "Plantago psyllium", "車前科（Plantaginaceae）", "親水性膠體（hydrocolloids）", "緩瀉劑", ""],
-            ["★★大黃（去周皮根莖）\nRhei Rhizoma", "（北）Rheum palmatum\n（南）Rheum officinale", "★蓼科（Polygonaceae）", "Rhein、Chrysophanol\nTannins", "小劑量：苦味健胃劑\n大劑量：瀉下、收斂", "104-1 國考"],
+            ["★★大黃（去周皮根莖）\nRhei Rhizoma", "（北）Rheum palmatum\n（南）Rheum officinale", "★蓼科（Polygonaceae）", "Rhein、Chrysophanol\nTannins", "{{小劑量|名詞|大劑量/中劑量/單次劑量}}：苦味健胃劑\n大劑量：瀉下、收斂", "104-1 國考"],
             ["杏仁（成熟種子）\nArmeniacae Semen", "★Prunus armeniaca", "薔薇科（Rosaceae）", "雙醣苷：Amygdalin", "治咳嗽、喘息、呼吸困難等症狀", "104-2 國考；★別名：Apricot pits"],
-            ["人參（根）\nGinseng Radix", "Panax ginseng", "★五加科（Araliaceae）", "★Triterpenoid saponins：Ginsenosides、Panaxosides、Chikusetsusaponins", "強壯劑", "103-1, 103-2 國考；★Adaptogenic activity"],
-            ["★★甘草（根莖及根）\nGlycyrrhizae Radix", "Glycyrrhizae glabra", "★豆科（Leguminosae）", "★Glycyrrhizin\nGlycyrrhetic acid", "★治療安迪生氏病（Addison's disease）", "★幾乎年年都有在選項（103-2, 104-2 國考）；★別名：Licorice"],
+            ["人參（根）\nGinseng Radix", "Panax ginseng", "★五加科（Araliaceae）", "★Triterpenoid saponins：Ginsenosides、Panaxosides、Chikusetsusaponins", "強壯劑", "103-1, 103-2 國考；★{{Adaptogenic|作用|Anticoagulant/Antimalarial/Antispasmodic}} activity"],
+            ["★★甘草（根莖及根）\nGlycyrrhizae Radix", "Glycyrrhizae glabra", "★豆科（Leguminosae）", "★Glycyrrhizin\nGlycyrrhetic acid", "★治療{{安迪生氏病|疾病|庫欣氏症/糖尿病/甲狀腺亢進}}（Addison's disease）", "★幾乎年年都有在選項（103-2, 104-2 國考）；★別名：Licorice"],
             ["薄荷（葉）\nMenthae Herba", "Mentha piperita", "★唇形科（Lamiaceae/Labiatae）", "★l-menthol（左旋性）", "★抗刺激劑", "103-2 國考"],
-            ["★★青蒿（葉及花端）\nArtemisiae Apiaceae Herba", "★Artemisia annua", "菊科（Asteraceae/Compositae）", "★倍半萜內脂環衍生物：Artemisinin；活性部分結構為★endoperoxide 環", "★治療瘧疾（malaria）", "103-2 國考"],
-            ["薑（根莖）\nZingiberis Rhizoma", "Zingiber officinale", "薑科（Zingiberaceae）", "★★三香二辣：倍半萜類：Zingiberol、Zingiberene、Bisabolene（三香）；芳香酮類：Zingerone、Shogaol（二辣）", "芳香健胃劑；用於止嘔吐、感冒", "覺得 105-1 會考"],
+            ["★★青蒿（葉及花端）\nArtemisiae Apiaceae Herba", "★Artemisia annua", "菊科（Asteraceae/Compositae）", "★倍半萜內脂環衍生物：Artemisinin；活性部分結構為★{{endoperoxide 環|結構|lactone 環/epoxide 環/furan 環}}", "★治療瘧疾（malaria）", "103-2 國考"],
+            ["薑（根莖）\nZingiberis Rhizoma", "Zingiber officinale", "薑科（Zingiberaceae）", "★★三香二辣：倍半萜類：Zingiberol、Zingiberene、Bisabolene（三香）；芳香酮類：{{Zingerone、Shogaol|成分|Zingiberol、Bisabolene/Eugenol、Anethole/Cinnamaldehyde、Citral}}（二辣）", "芳香健胃劑；用於止嘔吐、感冒", "覺得 105-1 會考"],
             ["小茴香（成熟果實）\nFoeniculi Fructus", "★Foeniculum capillaceum", "★繖形科（Umbelliferae/Apiaceae）", "酚醚類揮發油：E-Anethole", "矯味劑、驅風劑", "104-2 國考；★別名：Fennel"],
             ["丁香（未開放花蕾）\nCaryophylli Flos", "Eugenia caryophyllus", "丁香科（Myrtaceae）", "★酚類揮發油：Eugenol", "矯味劑、驅風劑", "103-2, 104-1 都有在選項"],
             ["桂皮（樹皮）\nCinnamomi Cortex", "Cinnamomum loureirii", "樟科（Lauraceae）", "★醛類揮發油：Cinnamaldehyde", "芳香性健胃劑；矯味劑", "103-2 國考"],
-            ["★★麻黃（全草）\nEphedrae Herba", "Ephedra sinica", "麻黃科（Gnetacea）", "★Alkaloidal 生物鹼：(-)-erythro-ephedrine", "支氣管擴張劑", "★Atypical alkaloid"]
-          ] },
-        points: [
-          "大黃：{{小劑量|名詞|大劑量/中劑量/單次劑量}}為苦味健胃劑，大劑量為瀉下、收斂",
-          "甘草：★治療{{安迪生氏病|疾病|庫欣氏症/糖尿病/甲狀腺亢進}}（Addison's disease）；別名 Licorice",
-          "人參：★{{Adaptogenic|作用|Anticoagulant/Antimalarial/Antispasmodic}} activity；成分為 ★Triterpenoid saponins（Ginsenosides…）",
-          "青蒿：活性部分結構為★{{endoperoxide 環|結構|lactone 環/epoxide 環/furan 環}}，★治療瘧疾",
-          "薑：★★三香二辣：三香為倍半萜類 Zingiberol、Zingiberene、Bisabolene；二辣為芳香酮類 {{Zingerone、Shogaol|成分|Zingiberol、Bisabolene/Eugenol、Anethole/Cinnamaldehyde、Citral}}",
-          "麻黃：★{{Atypical alkaloid|名詞|Isoquinoline alkaloid/Indole alkaloid/Steroidal alkaloid}}，成分 (-)-erythro-ephedrine，為支氣管擴張劑"
-        ] }
+            ["★★麻黃（全草）\nEphedrae Herba", "Ephedra sinica", "麻黃科（Gnetacea）", "★Alkaloidal 生物鹼：(-)-erythro-ephedrine", "支氣管擴張劑", "★{{Atypical alkaloid|名詞|Isoquinoline alkaloid/Indole alkaloid/Steroidal alkaloid}}"]
+          ] } }
     ] }
   ]
 };
@@ -2375,52 +2363,85 @@ PI.KNOWLEDGE.ch10 = {
     { id: "tcm-index", title: "常見中藥：索引", items: [
       { title: "依科別整理", source: SRC12,
         table: {
-          head: ["科別", "中藥"],
+          cols: ["科別", "中藥", "科別", "中藥"], rowNames: ["", "", "Orchidaceae 蘭科", "", "", "", "", "", "Ranunculaceae 毛茛科", "", "", "", "", "", "", "", "", "Rutaceae 芸香科", "", "Solanaceae 茄科", "", "", "Liliaceae 百合科", "", "", "Umbelliferae 繖形科", ""],
           rows: [
-            [{ t: "Campanulaceae 桔梗科", b: true }, "桔梗、黨參"],
-            [{ t: "Compositae 菊科", b: true }, "紅花、蒲公英、蒼朮、艾葉、白朮、蒼耳子"],
-            [{ t: "Labiatae 唇形科", b: true }, "夏枯草、黃芩、紫蘇、荊芥、丹蔘、益母草"],
-            [{ t: "Leguminosae 豆科", b: true }, "葛根、黃耆、蘇木、補骨脂、苦參"],
-            [{ t: "Liliaceae 百合科", b: true }, "知母、麥門冬、貝母、黃精"],
-            [{ t: "Magnoliaceae 木蘭科", b: true }, "辛夷、厚朴"],
-            [{ t: "Oleaceae 木犀科", b: true }, "女貞子、連翹"],
-            [{ t: "Orchidaceae 蘭科", b: true }, "天麻、石斛、白芨"],
-            [{ t: "Ranunculaceae 毛茛科", b: true }, "牡丹皮、木通、白芍、赤芍、升麻、黃連、附子"],
-            [{ t: "Rhamnaceae 鼠李科", b: true }, "酸棗仁、大棗"],
-            [{ t: "Rosaceae 薔薇科", b: true }, "枇杷葉、覆盆子"],
-            [{ t: "Rubiaceae 茜草科", b: true }, "梔子、鉤藤"],
-            [{ t: "Rutaceae 芸香科", b: true }, "陳皮、黃柏、吳茱萸"],
-            [{ t: "Solanaceae 茄科", b: true }, "枸杞子、地骨皮"],
-            [{ t: "Umbelliferae 繖形科", b: true }, "柴胡、白芷、防風、川芎、當歸、蛇床子"]
-          ] },
-        points: [
-          "蘭科（Orchidaceae）：天麻、石斛、{{白芨|生藥中文名|白芷/白朮/白芍}}",
-          "毛茛科（Ranunculaceae）：牡丹皮、木通、白芍、赤芍、升麻、{{黃連|生藥中文名|黃柏/黃芩/黃耆}}、附子",
-          "芸香科（Rutaceae）：陳皮、{{黃柏|生藥中文名|黃連/黃芩/黃耆}}、吳茱萸",
-          "繖形科（Umbelliferae）：柴胡、白芷、防風、川芎、{{當歸|生藥中文名|丹蔘/黨參/紅花}}、蛇床子",
-          "百合科（Liliaceae）：知母、麥門冬、貝母、{{黃精|生藥中文名|黃耆/黃芩/黃柏}}",
-          "茄科（Solanaceae）：{{枸杞子、地骨皮|生藥中文名|酸棗仁、大棗/女貞子、連翹/辛夷、厚朴}}"
-        ] },
+            [{ t: "Campanulaceae 桔梗科", rs: 2, b: true }, "桔梗 Platycodi Radix", { t: "Orchidaceae 蘭科", rs: 3, b: true }, "天麻 Gastrodiae Rhizoma"],
+            [null, "黨參 Codonopsis Pilosulae Radix", null, "石斛 Dendrobii Herba"],
+            [{ t: "Compositae 菊科", rs: 6, b: true }, "紅花 Carthami Flos", null, "{{白芨|生藥中文名|白芷/白朮/白芍}} Bletillae Rhizoma"],
+            [null, "蒲公英 Taraxaci Herba", { t: "Ranunculaceae 毛茛科", rs: 7, b: true }, "牡丹皮 Moutan Cortex"],
+            [null, "蒼朮 Atractylodis Lanceae Rhizoma", null, "木通 Akebiae Caulis"],
+            [null, "艾葉 Artemisiae Argyi Folium", null, "白芍 Paeoniae Alba Radix"],
+            [null, "白朮 Atractylodis Ovatae Rhizoma", null, "赤芍 Paeoniae Rubra Radix"],
+            [null, "蒼耳子 Xanthii Fructus", null, "升麻 Cimicifugae Rhizoma"],
+            [{ t: "Labiatae 唇形科", rs: 6, b: true }, "夏枯草 Prunellae Spica", null, "{{黃連|生藥中文名|黃柏/黃芩/黃耆}} Coptidis Rhizoma"],
+            [null, "黃芩 Scutellariae Radix", null, "附子 Aconiti Tuber"],
+            [null, "紫蘇 Perillae Folium", { t: "Rhamnaceae 鼠李科", rs: 2, b: true }, "酸棗仁 Zizyphus Spinosi Semen"],
+            [null, "荊芥 Schizonepetae Herba", null, "大棗 Zizyphus Fructus"],
+            [null, "丹蔘 Salviae Miltiorrhizae Radix", { t: "Rosaceae 薔薇科", rs: 2, b: true }, "枇杷葉 Eriobotryae Folium"],
+            [null, "益母草 Leonuri Herba", null, "覆盆子 Rubi Fructus"],
+            [{ t: "Leguminosae 豆科", rs: 5, b: true }, "葛根 Puerariae Radix", { t: "Rubiaceae 茜草科", rs: 2, b: true }, "梔子 Gardeniae Fructus"],
+            [null, "黃耆 Astragali Radix", null, "鉤藤 Uncariae Ramulus et Uncus"],
+            [null, "蘇木 Sappan Lignum", { t: "Rutaceae 芸香科", rs: 3, b: true }, "陳皮 Citri Reticulatae Pericarpium"],
+            [null, "補骨脂 Psoraleae Semen", null, "{{黃柏|生藥中文名|黃連/黃芩/黃耆}} Phellodendri Cortex"],
+            [null, "苦參 Sophrae Radix", null, "吳茱萸 Evodiae Fructus"],
+            [{ t: "Liliaceae 百合科", rs: 4, b: true }, "知母 Anemarrhena rhizome", { t: "Solanaceae 茄科", rs: 2, b: true }, "{{枸杞子|生藥中文名|酸棗仁/女貞子/覆盆子}} Lycii Fructus"],
+            [null, "麥門冬 Ophiopogonis Radix", null, "地骨皮 Lycii Radicis Cortex"],
+            [null, "貝母 Fritillariae Bulbus", { t: "Umbelliferae 繖形科", rs: 6, b: true }, "柴胡 Bupleuri radix"],
+            [null, "{{黃精|生藥中文名|黃耆/黃芩/黃柏}} Polygonati Rhizoma", null, "白芷 Angelicae Dahuricae Radix"],
+            [{ t: "Magnoliaceae 木蘭科", rs: 2, b: true }, "辛夷 Magnoliae Flos", null, "防風 Saposhinikoviae Radix"],
+            [null, "厚朴 Magnoliae Cortex", null, "川芎 Ligusticum Rhizoma"],
+            [{ t: "Oleaceae 木犀科", rs: 2, b: true }, "女貞子 Privet Fructus", null, "{{當歸|生藥中文名|丹蔘/黨參/紅花}} Angelicae Sinensis Radix"],
+            [null, "連翹 Forsythiae Fructus", null, "蛇床子 Cnidii Fructus"]
+          ] } },
       { title: "依成分分類整理", source: SRC12,
         table: {
-          head: ["成分分類", "中藥：成分"],
+          head: ["", ""], cols: ["中藥", "成分"],
           rows: [
-            [{ t: "Iridoid glycosides", b: true }, "地黃：Catalpol、Rehmannioside D\n續斷：Cantleyoside\n女貞子：Ligustroside、Oleuropein\n山茱萸：Loganin、Sweroside、Morroniside\n金銀花：Loganin、Secoxyloganin\n杜仲：Aucubin、Ulmoside"],
-            [{ t: "單萜類配醣體／單萜苷類", b: true }, "梔子：Geniposide、Gardenoside\n龍膽：Gentiopicrin、Gentiamarin\n白芍：Paeoniflorin、Benzoylpaeoniflorin\n赤芍：Paeoniflorin、Lactiflorin、Benzoylpaeoniflorin"],
-            [{ t: "單萜類", b: true }, "紫蘇：l-Perillaldehyde、d-Limonene\n荊芥：d-Menthone、l-Pulegone\n金銀花：Pinene、Linalool、Geraniol\n補骨脂：Bakuchiol"],
-            [{ t: "倍半萜類", b: true }, "荊芥：Caryophyllene、β-Elemene（倍半萜類生物鹼）\n蒲公英：Mongolicumin B\n澤瀉：Oreintalol A~F、Alismol、Alismoxide\n白朮：蒼朮酮（Atractylon）、Atractylenolide I-VII\n石斛：★Dendrobine（石斛鹼，倍半萜類生物鹼）\n蒼耳子：Xanthatin"],
-            [{ t: "雙萜類", b: true }, "丹蔘：Tanshinone I & IIA & IIB、Cryptotanshinone\n覆盆子：Goshonoside F1~F7（雙萜苷類）\n附子：★Aconitine★（烏頭鹼）、Hypaconitine（次烏頭鹼）、Mesaconitine（新烏頭鹼）（雙萜類生物鹼）"],
-            [{ t: "三萜類", b: true }, "夏枯草、枇杷葉：熊果酸（Ursolic acid）、齊墩果酸（Oleanolic acid）\n鎖陽：熊果酸（Ursolic acid）\n酸棗仁：Jujuboside A、B\n升麻：Cimigenol、Dahurinol、Cimigeol\n蒲公英：蒲公英固醇（Taraxasterol）\n茯苓：Pachymic acid；3,4-Secolanostanes：Poricoic acids A~F\n澤瀉：Alisol A~C、O、P\n桑白皮：α-Amyrin、Betulinic acid\n黃耆：Astragalosides I~IV\n覆盆子：Fupenzic acid\n吳茱萸：Rutaevin\n栝蔞根：Cucurbitacins B&D、Isocucurbitacins B&D"],
-            [{ t: "Isoquinoline alkaloids", b: true }, "黃連：★Berberine★、Epiberberine、Berberastine\n黃柏：Berberine\n延胡索：protopine、★d-Tetrahydropalmatine"]
-          ] },
-        points: [
-          "Iridoid glycosides：杜仲含 {{Aucubin|成分|Catalpol/Loganin/Ligustroside}}、Ulmoside；地黃含 Catalpol、Rehmannioside D",
-          "單萜苷類：白芍、赤芍皆含 {{Paeoniflorin|成分|Geniposide/Gentiopicrin/Gastrodin}}；赤芍另含 Lactiflorin",
-          "倍半萜類生物鹼：石斛的★{{Dendrobine|成分|Aconitine/Berberine/Matrine}}（石斛鹼）",
-          "雙萜類生物鹼：附子的★{{Aconitine|成分|Dendrobine/Berberine/Leonurine}}（烏頭鹼）",
-          "Isoquinoline alkaloids：黃連、黃柏的 {{Berberine|成分|protopine/Evodiamine/Matrine}}；延胡索的 protopine、★d-Tetrahydropalmatine",
-          "三萜類 Cucurbitacins B&D：{{栝蔞根|生藥中文名|胖大海/白芨/牛膝}}"
-        ] }
+            ["地黃 Rehmanniae Rhizoma", "Iridoid glycosides：Catalpol、Rehmannioside D"],
+            ["續斷 Dipsaci Asperoidis Radix", "Iridoid glycosides：Cantleyoside"],
+            ["女貞子 Privet Fructus", "Iridoid glycosides：Ligustroside、Oleuropein"],
+            ["山茱萸 Corni Fructus", "Iridoid glycosides：Loganin、Sweroside、Morroniside"],
+            ["金銀花 Lonicerae Flos", "Iridoid glycosides：Loganin、Secoxyloganin"],
+            ["杜仲 Eucommiae Cortex", "Iridoid glycosides：{{Aucubin|成分|Catalpol/Loganin/Ligustroside}}、Ulmoside"],
+            ["", ""],
+            ["梔子 Gardeniae Fructus", "單萜類配醣體：Geniposide、Gardenoside"],
+            ["龍膽 Gentianae Radix", "單萜類配醣體：Gentiopicrin、Gentiamarin"],
+            ["白芍 Paeoniae Alba Radix", "單萜苷類：{{Paeoniflorin|成分|Geniposide/Gentiopicrin/Gastrodin}}、Benzoylpaeoniflorin"],
+            ["赤芍 Paeoniae Rubra Radix", "單萜苷類：Paeoniflorin、Lactiflorin、Benzoylpaeoniflorin"],
+            ["紫蘇 Perillae Folium", "單萜類：l-Perillaldehyde、d-Limonene"],
+            ["荊芥 Schizonepetae Herba", "單萜類：d-Menthone、l-Pulegone"],
+            ["金銀花 Lonicerae Flos", "單萜類：Pinene、Linalool、Geraniol"],
+            ["補骨脂 Psoraleae Semen", "單萜類：Bakuchiol"],
+            ["", ""],
+            ["荊芥 Schizonepetae Herba", "倍半萜類生物鹼(Sesquiterpenoid alkaloid)：Caryophyllene、β-Elemene"],
+            ["蒲公英 Taraxaci Herba", "倍半萜類：Mongolicumin B"],
+            ["澤瀉 Alismatis Rhizoma", "倍半萜類：Oreintalol A~F、Alismol、Alismoxide"],
+            ["白朮 Atractylodis Ovatae Rhizoma", "倍半萜類：蒼朮酮(Atractylon)Atractylenolide I-VII"],
+            ["石斛 Dendrobii Herba", "倍半萜類生物鹼(Sesquiterpenoid alkaloid)：★{{Dendrobine|成分|Aconitine/Berberine/Matrine}}(石斛鹼)"],
+            ["蒼耳子 Xanthii Fructus", "倍半萜類：Xanthatin"],
+            ["", ""],
+            ["丹蔘 Salviae Miltiorrhizae Radix", "雙萜類：Tanshinone I & IIA & IIB、Cryptotanshinone"],
+            ["覆盆子 Rubi Fructus", "雙萜苷類：Goshonoside F1~F7"],
+            ["附子 Aconiti Tuber", "雙萜類生物鹼(Diterpenoid alkaloid)：★{{Aconitine|成分|Dendrobine/Berberine/Leonurine}}★(烏頭鹼)、Hypaconitine(次烏頭鹼)、Mesaconitine(新烏頭鹼)"],
+            ["", ""],
+            ["夏枯草 Prunellae Spica", "三萜類：熊果酸(Ursolic acid)、齊墩果酸(Oleanolic acid)"],
+            ["枇杷葉 Eriobotryae Folium", "三萜類：熊果酸(Ursolic acid)、齊墩果酸(Oleanolic acid)"],
+            ["鎖陽 Cynomorii Herba", "三萜類：熊果酸(Ursolic acid)"],
+            ["酸棗仁 Zizyphus Spinosi Semen", "三萜類：Jujuboside A、B"],
+            ["升麻 Cimicifugae Rhizoma", "三萜類：Cimigenol、Dahurinol、Cimigeol"],
+            ["蒲公英 Taraxaci Herba", "三萜類：蒲公英固醇(Taraxasterol)"],
+            ["茯苓 Poria", "三萜類：Pachymic acid 3,4-Secolanostanes：Poricoic acids A~F"],
+            ["澤瀉 Alismatis Rhizoma", "三萜類：Alisol A~C、O、P"],
+            ["桑白皮 Mori Radicis Cortex", "三萜類：α-Amyrin、Betulinic acid"],
+            ["黃耆 Astragali Radix", "三萜類：Astragalosides I~IV"],
+            ["覆盆子 Rubi Fructus", "三萜類：Fupenzic acid"],
+            ["吳茱萸 Evodiae Fructus", "三萜類：Rutaevin"],
+            ["{{栝蔞根|生藥中文名|胖大海/白芨/牛膝}} Trichosanthis Radix", "三萜類：Cucurbitacins B&D、Isocucurbitacins B&D"],
+            ["", ""],
+            ["黃連 Coptidis Rhizoma", "Isoquinoline alkaloids：★{{Berberine|成分|protopine/Evodiamine/Matrine}}★、Epiberberine、Berberastine"],
+            ["黃柏 Phellodendri Cortex", "Isoquinoline alkaloids：Berberine"],
+            ["延胡索 Corydalis Tuber", "Isoquinoline alkaloids：protopine、★d-Tetrahydropalmatine"]
+          ] } }
     ] }
   ]
 };
