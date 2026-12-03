@@ -399,7 +399,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .pill, .icon-btn { height: 38px; }
   .icon-btn { width: 38px; }
   .pill { padding: 0 12px; font-size: 14px; }
-  .subjects { order: 3; flex: 1 1 100%; min-width: 0; max-width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
+  .subjects { order: 3; flex: 1 1 100%; min-width: 0; max-width: 100%; margin: 0; overflow: visible; }   /* 只剩兩個按鈕，不用橫向捲動（捲動會把下拉選單切掉） */
+  .sub-menu { flex: 1 0 auto; display: flex; } .sub-menu > summary { flex: 1; justify-content: center; padding: 6px 10px; font-size: 14px; letter-spacing: .02em; }
   .subjects::-webkit-scrollbar { display: none; }
   .subjects a { flex: 1 0 auto; text-align: center; padding: 6px 10px; font-size: 14px; letter-spacing: .02em; }
   .body { grid-template-columns: minmax(0, 1fr); --gap: 16px; }
@@ -640,3 +641,18 @@ li.k-sub.k-arrow { list-style-type: none; }
 .pf-sub { margin-top: 8px; font-size: 15px; letter-spacing: .12em; color: #F3E6C4; opacity: .9; }
 @keyframes piFelled { 0% { opacity: 0; transform: scale(1.04); } 12% { opacity: 1; transform: scale(1); } 78% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pi-felled.is-on { animation: none; opacity: 1; } }
+
+/* 上方選單：「分科」下拉（藥理、藥劑…）＋「世界地圖」 */
+.sub-menu { position: relative; }
+.sub-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--sub); font-weight: 700; font-size: 15px; letter-spacing: .08em;
+  padding: 6px 16px; border-radius: 999px; white-space: nowrap; user-select: none; transition: background .15s, color .15s; }
+.sub-menu > summary::-webkit-details-marker { display: none; }
+.sub-menu > summary:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.sub-menu.is-current > summary { background: var(--cream); color: var(--forest); box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.sub-menu > summary:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.sub-cur { letter-spacing: .04em; margin-left: -4px; }
+.sub-caret { font-size: 11px; opacity: .8; transition: transform .15s; }
+.sub-menu[open] .sub-caret { transform: rotate(180deg); }
+.sub-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; min-width: 190px; display: flex; flex-direction: column; gap: 2px; padding: 6px;
+  background: var(--forest); border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); }
+.subjects .sub-pop a { justify-content: flex-start; padding: 8px 14px; }
