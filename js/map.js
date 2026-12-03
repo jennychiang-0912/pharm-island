@@ -281,8 +281,15 @@ PI.map = (function () {
       if (placedLands.length && rel.length) {
         const far = { ...land.center }, need = myGap + SQ3 * R;
         const at = t => ({ x: origin.x + (far.x - origin.x) * t, y: origin.y + (far.y - origin.y) * t });
+        // 效能：已放好的格子先按 need 大小分桶，每格只跟附近 3×3 桶比距離（結果和全部比一樣，世界地圖快很多）
+        const grid = new Map(), key = (i, j) => i + "," + j;
+        placedCells.forEach(p => { const k = key(Math.floor(p[0] / need), Math.floor(p[1] / need)); (grid.get(k) || grid.set(k, []).get(k)).push(p); });
+        const clear = (x, y) => { const i = Math.floor(x / need), j = Math.floor(y / need);
+          for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) { const B = grid.get(key(a, b)); if (!B) continue;
+            for (let n = 0; n < B.length; n++) if (Math.hypot(x - B[n][0], y - B[n][1]) < need) return false; }
+          return true; };
         const ok = t => { const { x: cx, y: cy } = at(t);
-          return rel.every(([x, y]) => placedCells.every(([px, py]) => Math.hypot(cx + x - px, cy + y - py) >= need)); };
+          return rel.every(([x, y]) => clear(cx + x, cy + y)); };
         let lo = 0, hi = 1;
         for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; }
         land.center = at(hi);
@@ -407,7 +414,7 @@ PI.map = (function () {
     // 待機畫面：放大到第一章的起點格（看得清楚格子和藥名），不是一開始就縮到整張地圖；按「顯示整張地圖」才看全部
     const s0 = cells.find(c => c.isStart && c.chapter === PI.CHAPTERS[0].id) || cells[0];
     if (s0) lastFrame = { b: { minX: s0.x - R * 2, maxX: s0.x + R * 2, minY: s0.y - R * 2, maxY: s0.y + R * 2 }, cap: PI.MAP.startZoom || 1.2 };
-    new ResizeObserver(() => frame(lastFrame.b, false, lastFrame.cap)).observe(container);
+    new ResizeObserver(() => { sizeCache = null; frame(lastFrame.b, false, lastFrame.cap); }).observe(container);
     render();
     return cells;
   }
@@ -576,8 +583,19 @@ PI.map = (function () {
       // 每個候選位置和已放好的名牌重疊多少；完全不重疊就用，都會重疊就挑重疊最少的（不再直接退回第一個位置）
       // 同一座島的名牌重疊算重（一定避開）；別章的名牌只算輕一點——主島上別章的名牌框可能是排版移動前留下來的舊位置，
       // 算太重的話這一章的名牌會被擠到離自己的藥很遠、甚至疊到自己島上的名牌
-      const titleHit = box => Object.values(titleBoxes).reduce((s, b) => s + (b ? Math.max(0, Math.min(box[1], b[1]) - Math.max(box[0], b[0])) * Math.max(0, Math.min(box[3], b[3]) - Math.max(box[2], b[2])) : 0), 0);   // 壓到章節牌子：和同島名牌一樣硬性避開
-      const overlap = (box, own = true) => grpBoxes.reduce((s, b) => s + ((b.ch === isl.chapter) === own ? 1 : 0) * Math.max(0, Math.min(box[1], b[1]) - Math.max(box[0], b[0])) * Math.max(0, Math.min(box[3], b[3]) - Math.max(box[2], b[2])), 0);
+      // 效能：只拿這一類附近的名牌框／章節牌子框來比（候選位置都在這一類格子周圍幾格內，遠的框重疊一定是 0，結果不變）。
+      // 世界地圖有上千個名牌框，原本每個候選位置都要掃全部的框，載入要二十幾秒。
+      const mx0 = Math.min(...mine.map(c => c.lx)) + ox - MAXW / 2 - R * 5, mx1 = Math.max(...mine.map(c => c.lx)) + ox + MAXW / 2 + R * 5;
+      const my0 = Math.min(...mine.map(c => c.ly)) + oy - R * 4, my1 = Math.max(...mine.map(c => c.ly)) + oy + R * 4;
+      const nearBox = b => b && b[1] >= mx0 && b[0] <= mx1 && b[3] >= my0 && b[2] <= my1;
+      const localBoxes = grpBoxes.filter(nearBox), localTitles = Object.values(titleBoxes).filter(nearBox);
+      // 兩個框重疊的面積；框用 [左, 右, 上, 下]。用一般 for 迴圈加總（候選位置 × 名牌框數量很大，reduce 太慢）
+      const area = (box, list) => { let s = 0; for (let i = 0; i < list.length; i++) { const b = list[i];
+        const w = Math.min(box[1], b[1]) - Math.max(box[0], b[0]); if (w <= 0) continue;
+        const h = Math.min(box[3], b[3]) - Math.max(box[2], b[2]); if (h > 0) s += w * h; } return s; };
+      const ownBoxes = localBoxes.filter(b => b.ch === isl.chapter), otherBoxes = localBoxes.filter(b => b.ch !== isl.chapter);
+      const titleHit = box => area(box, localTitles);   // 壓到章節牌子：和同島名牌一樣硬性避開
+      const overlap = (box, own = true) => area(box, own ? ownBoxes : otherBoxes);
       // 每個候選位置打分數，挑最低的：
       //   1. 和別的名牌真的疊到 → 重罰（一定避開）
       //   2. 離這一類的藥越遠越扣分（名牌要貼著自己的藥）
@@ -848,16 +866,25 @@ PI.map = (function () {
     const { ox, oy, w, h } = overscan();
     return { x0: (-ox - view.x) / view.k, y0: (-oy - view.y) / view.k, x1: (w + ox - view.x) / view.k, y1: (h + oy - view.y) / view.k };
   }
+  /* 畫面外的島：整組從 SVG 拿下來（留一個空白註解佔位，回來時放回原位），不是只設 display:none。
+     Chrome 每次縮放改世界座標時，連 display:none 的 SVG 節點也會重新計算，世界地圖有三萬多個節點，一次要 0.2～0.3 秒；
+     拿下來之後只剩畫面附近的幾千個，縮放就不會卡。 */
+  function showEl(g, on) {
+    if (on) { if (g.__ph) { g.__ph.replaceWith(g); g.__ph = null; } }
+    else if (!g.__ph && g.parentNode) { g.__ph = document.createComment(""); g.replaceWith(g.__ph); }
+  }
+  // 所有島的分類名牌（包含目前拿下來、不在 SVG 裡的島）
+  const allGroupSigns = () => islands.flatMap(isl => [...isl.g.label.querySelectorAll(".grp-sign")]);
   function cull() {
     const v = visibleRect(), m = 300 / view.k;   // 牌子會放大，邊界多留一點
     const vis = b => b.maxX + m > v.x0 && b.minX - m < v.x1 && b.maxY + m > v.y0 && b.minY - m < v.y1;
     islands.forEach(isl => {
       const on = vis(isl.bounds);
-      if (on !== isl.on) { isl.on = on; Object.values(isl.g).forEach(g => { g.style.display = on ? "" : "none"; }); }
+      if (on !== isl.on) { isl.on = on; Object.values(isl.g).forEach(g => showEl(g, on)); }
     });
     lands.forEach(land => {
       const on = !!land.bounds && vis(land.bounds);
-      if (on !== land.on) { land.on = on; land.g.style.display = on ? "" : "none"; }
+      if (on !== land.on) { land.on = on; showEl(land.g, on); }
     });
     const kx0 = Math.floor(v.x0 / CH) - 1, kx1 = Math.floor(v.x1 / CH) + 1;
     const ky0 = Math.floor(v.y0 / CH) - 1, ky1 = Math.floor(v.y1 / CH) + 1;
@@ -865,7 +892,7 @@ PI.map = (function () {
     for (let kx = kx0; kx <= kx1; kx++) for (let ky = ky0; ky <= ky1; ky++) ensureDecor(kx, ky);
     decorChunks.forEach((d, key) => {
       const on = d.kx >= kx0 && d.kx <= kx1 && d.ky >= ky0 && d.ky <= ky1;
-      if (on !== d.on) { d.on = on; d.g.style.display = on ? "" : "none"; }
+      if (on !== d.on) { d.on = on; showEl(d.g, on); }
       const far = Math.max(kx0 - d.kx, d.kx - kx1, ky0 - d.ky, d.ky - ky1);
       if (far > 4) { d.g.remove(); decorChunks.delete(key); }   // 離很遠的區塊直接移除，避免越拖越卡
     });
@@ -920,7 +947,13 @@ PI.map = (function () {
     decorLayer.appendChild(g);
     decorChunks.set(key, { g, kx, ky, on: true });
   }
-  function size() { const r = mapEl.getBoundingClientRect(); return { w: r.width, h: r.height }; }
+  // 效能：地圖容器大小記起來，只在容器尺寸改變（ResizeObserver）時重新量。
+  // 原本每次拖曳／縮放都呼叫 getBoundingClientRect，會強迫瀏覽器重新排版整張上萬個節點的 SVG（世界地圖一次就要 0.3 秒）
+  let sizeCache = null;
+  function size() {
+    if (!sizeCache || !sizeCache.w) { const r = mapEl.getBoundingClientRect(); sizeCache = { w: r.width, h: r.height }; }
+    return sizeCache;
+  }
   function fitScale(b) {
     const { w, h } = size(); const pad = Math.min(PI.MAP.padding, Math.min(w, h) * 0.06);   // 小螢幕時留白跟著縮小
     return Math.min((w - pad * 2) / (b.maxX - b.minX), (h - pad * 2) / (b.maxY - b.minY));
@@ -966,9 +999,16 @@ PI.map = (function () {
 
   function bindPanZoom(container) {
     const pts = new Map(); let moved = 0, last = null, pinch = null;
-    const local = e => { const r = mapEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    // 容器在畫面上的位置：按下滑鼠／手指時才重新量一次，拖曳和滾輪連續觸發時沿用（避免每一下都強迫整張 SVG 重新排版）
+    let rect = null, rectAt = 0;
+    const local = (e, fresh) => {
+      const now = performance.now();
+      if (fresh || !rect || now - rectAt > 400) { rect = mapEl.getBoundingClientRect(); }
+      rectAt = now;
+      return [e.clientX - rect.left, e.clientY - rect.top];
+    };
     svg.addEventListener("pointerdown", e => {
-      svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e)); moved = 0;
+      svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e, true)); moved = 0;
       if (pts.size === 1) last = local(e);
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; }
       container.classList.add("is-dragging");
@@ -1030,7 +1070,7 @@ PI.map = (function () {
   function highlightGroup(ch, name) {
     const same = litGroup && litGroup.ch === ch && litGroup.name === name;
     cells.forEach(c => c.el && c.el.classList.remove("grp-lit"));
-    svg.querySelectorAll(".grp-sign.is-lit").forEach(s => s.classList.remove("is-lit"));
+    allGroupSigns().forEach(s => s.classList.remove("is-lit"));
     svg.classList.remove("has-grp-lit");
     if (litRing) litRing.style.display = "none";
     litGroup = null;
@@ -1038,7 +1078,7 @@ PI.map = (function () {
     const mine = groupCells(ch, name);
     if (!mine.length) return;
     mine.forEach(c => c.el.classList.add("grp-lit"));
-    svg.querySelectorAll(".grp-sign").forEach(s => { if (s.dataset.group === name && +s.dataset.ch === ch) s.classList.add("is-lit"); });
+    allGroupSigns().forEach(s => { if (s.dataset.group === name && +s.dataset.ch === ch) s.classList.add("is-lit"); });
     if (litRing) { litRing.setAttribute("d", ringPath(mine)); litRing.style.display = ""; }
     svg.classList.add("has-grp-lit"); litGroup = { ch, name };
   }
@@ -1095,13 +1135,15 @@ PI.map = (function () {
   /* 鏡頭飛到告示牌（group 為空）或某個小白標，放大到和 focusCell 差不多，並讓它閃一下 */
   function focusSign(key, chId, group) {
     if (!svg) return false;
+    const isl = islandOf.get(chId) || [...islandOf.values()].find(i => String(i.chapter) === String(chId));
     const pick = group
-      ? [...svg.querySelectorAll(".grp-sign")].find(s => s.dataset.group === group && String(s.dataset.ch) === String(chId))
-      : [...svg.querySelectorAll(".k-tree.k-sign")].find(s => s.dataset.tree === key);
+      ? isl && [...isl.g.label.querySelectorAll(".grp-sign")].find(s => s.dataset.group === group)
+      : trees.get(key) && trees.get(key).g;
     if (!pick) return false;
     select(null);
-    const bb = pick.getBBox(), m = world.getCTM().inverse().multiply(pick.getCTM());
-    const p = new DOMPoint(bb.x + bb.width / 2, bb.y + bb.height / 2).matrixTransform(m);
+    // 位置直接從 transform 算（名牌所在的島可能在畫面外、暫時不在 SVG 裡，不能用 getBBox）
+    const tr = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(pick.getAttribute("transform") || "") || [0, 0, 0];
+    const p = group ? { x: isl.origin.x + +tr[1], y: isl.origin.y + +tr[2] - 8 } : { x: +tr[1], y: +tr[2] - 14 };
     const { w, h } = size(); if (!w || !h) return true;
     const k = focusK();
     view.ready = true;
