@@ -3025,7 +3025,27 @@ kA(31, "抗凝血解毒劑總整理", 205, "抗凝血解毒劑總整理", [
   "Rivaroxaban：{{Andexanet alfa|藥名}}"
 ]);
 
-/* 講義第 206 頁（32. 貧血藥物）暫時沒有收錄。 */
+/* ===== 第 32 章 貧血藥物（拍攝第 206 頁）===== */
+chA(32, "32", "貧血藥物", "206");
+kA(32, "貧血類型", 206, "貧血類型與考點", { table: { head: ["貧血類型", "病因", "藥理特色及考點"], rows: [
+  [{ t: "小球性貧血\n（缺鐵性貧血）", b: true }, "缺鐵", "1. 服用鐵劑副作用為{{黑便|副作用}}、腹瀉\n2. 鐵吸收↑：服用 {{Vitamin C|物質}}、柳橙汁\n3. 鐵吸收↓：茶葉、制酸劑、{{Tetracycline|藥名}}、FQ\n4. 鐵中毒的解毒劑為 Deferasirox（口服）、{{Deferoxamine|藥名}}（IV）"],
+  [{ t: "惡性貧血", b: true }, "缺乏{{內在因子|名詞}}（intrinsic factor）", "1. 患者因缺乏內在因子，無法吸收 {{B12|物質|B9}}，而引起惡性貧血\n2. 胃切除手術患者，需補充 B12（Cyanocobalamin）"],
+  [{ t: "巨母紅血球性貧血", b: true }, "Vitamin B12 或葉酸（Vitamin {{B9|名詞|B6}}）", "1. 孕期補充葉酸可降低新生兒{{神經管|名詞}}缺陷的機率\n2. 缺乏葉酸原因：營養不良、懷孕酗酒、服用 Phenytoin、Valproic acid、Carbamazepine"] ] } });
+kA(32, "貧血類型", 206, "溶血性疾病與鐮刀型貧血", [
+  "溶血性疾病：母 Rh（-）生下 Rh（+）嬰兒，{{72|數值}} 小時內母應注射 Rho D 免疫球蛋白（含 15% {{IgG|物質|IgM}} 抗體）",
+  "治療鐮刀型貧血：{{Hydroxyurea|藥名}}"]);
+dA(32, "紅血球缺乏", 206, "erythropoietin", "紅血球生成素（Erythropoietin）", "Erythropoietin", { cls: ["紅血球缺乏治療藥物"],
+  feat: ["由{{腎臟|器官|肝臟}}製造", "可以改善腎衰竭患者末期之貧血症", "能刺激骨髓中的 {{erythroid progenitors|名詞}}，增加紅血球產生", "副作用：{{高血壓|副作用}}、血栓"] });
+dA(32, "白血球缺乏", 206, "filgrastim", "Filgrastim", null, { cls: ["白血球生長激素"],
+  feat: ["是一種 Granulocyte colony-stimulating factor（{{G-CSF|名詞|GM-CSF}}）", "屬於白血球生長激素，可用於{{嗜中性|名詞}}白血球缺乏症"] });
+dA(32, "白血球缺乏", 206, "sargramostim", "Sargramostim", null, { cls: ["白血球生長激素"],
+  feat: ["是一種 Granulocyte-macrophage colony-stimulating factor（{{GM-CSF|名詞|G-CSF}}）", "屬於白血球生長激素，可用於嗜中性白血球缺乏症"] });
+dA(32, "血小板缺乏（Thrombocytopenia）", 206, "oprelvekin", "Oprelvekin", null, { cls: ["血小板缺乏治療藥物"],
+  feat: ["是 {{Interleukin-11|物質|Interleukin-2}} 的基因重組商品", "可刺激血小板的生成，治療血小板低下（Thrombocytopenia）"] });
+dA(32, "血小板缺乏（Thrombocytopenia）", 206, "romiplostim", "Romiplostim（SC）", "Romiplostim", { cls: ["血小板缺乏治療藥物"],
+  feat: ["屬於{{血小板生成素|物質}}（Thrombopoietin）致效劑", "給藥途徑：{{SC|名詞|PO}}"] });
+dA(32, "血小板缺乏（Thrombocytopenia）", 206, "eltrombopag", "Eltrombopag（PO）", "Eltrombopag", { cls: ["血小板缺乏治療藥物"],
+  feat: ["屬於血小板生成素（Thrombopoietin）致效劑", "給藥途徑：{{PO|名詞|SC}}"] });
 
 /* ===== 第 33 章 降血脂藥物 ===== */
 chA(33, "33", "降血脂藥物", "207～211");
