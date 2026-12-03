@@ -7128,8 +7128,8 @@ PI.KNOWLEDGE = {
             [{ t: "Clozapine", cs: 2 }, "+", "++++", "+++", "+", "++++"],
             [{ t: "Olanzapine", cs: 2 }, "++", "++", { t: "++++", s: true }, "+", "++"],
             [{ t: "Risperidone", cs: 2 }, "++", "+", "++", { t: "++++", s: true }, "+"],
-            [{ t: "Paliperidone", cs: 2 }, "++", "+", "++", { t: "++++", s: true }, "+"]] } },
-        { title: "副作用重點", source: "統整（一）p.50", points: [
+            [{ t: "Paliperidone", cs: 2 }, "++", "+", "++", { t: "++++", s: true }, "+"]] },
+          points: [
           "(1) 錐體外症狀：主要由{{第一代|藥物類別|第二代}}★抗精神病藥物引起，會產生類帕金森氏症的症狀",
           "(2) 高泌乳激素血症：Prolactin 的分泌會被 Dopamine 所抑制；{{Risperidone|藥名|Olanzapine/Clozapine}}★、Paliperidone 容易產生此副作用",
           "(3) 顆粒性白血球減少：嚴重程度 {{Clozapine|藥名|Olanzapine/Risperidone}}★ > Chlorpromazine > Olanzapine",
@@ -7260,17 +7260,7 @@ PI.KNOWLEDGE = {
               [null, "心輸出量", { t: "心輸出量增加，雖然會增加麻醉劑運輸到肺部的濃度，但同時會將藥物送到體內其他地方，\n使誘導速率變慢 → 心輸出量{{↑|性質|↓}}、誘導速率{{↓|性質|↑}}", cs: 2 }, null],
               [null, "分布係數\nλ (Blood/Gas)", { t: "定義：藥物在{{血中|性質|肺中}}的溶解度，代表誘導速率 → 血中溶解度{{↑|性質|↓}}、誘導速率{{↓|性質|↑}}\n分布係數/血中溶解度越{{小|性質|大}}、Onset 越{{快|性質|慢}}（溶解度高會使藥物黏在血液中，無法作用）", cs: 2 }, null],
               [{ t: "治療指數\nTherapeutic index" }, { t: "MAC 和 LP₅₀ 之間的距離\n（LP₅₀：半致死濃度，Lethal pressure）", cs: 2 }, null,
-                "● 判斷麻醉劑的安全性及安全劑量\n● 治療指數越{{小|性質|大}}、距離越小，表示麻醉劑越{{危險|性質|安全}}"]] } },
-        { title: "麻醉劑比較", source: "統整（一）p.71", points: [
-          "※ 代謝率：{{Methoxyflurane|藥名}} > Halothane > Sevoflurane > Enflurane > Isoflurane > Desflurane > N₂O",
-          "※ λ (Oil/Gas)：{{Methoxyflurane|藥名}} > Halothane > [u]Enflurane[/u] > Isoflurane > Ether > Sevoflurane > {{Desflurane|藥名}} > N₂O →即{{親脂性|性質|親水性}}大小，和 MAC 相反",
-          "※ λ (Blood/Gas)：{{Methoxyflurane|藥名}} > Halothane > [u]Isoflurane[/u] > Enflurane > Ether > Sevoflurane > N₂O > {{Desflurane|藥名}} →即[u]{{血中溶解度|性質|親脂性}}[/u]，和誘導速率相反",
-          "※ 麻醉效果最佳：{{Methoxyflurane|藥名}}",
-          "※ 誘導速率：最快 {{Desflurane|藥名}}、最慢 {{Methoxyflurane|藥名}}",
-          "※ 具有肝毒性：{{Halothane|藥名}}",
-          "※ 嚴重腎毒性：{{Methoxyflurane|藥名}}",
-          "※ 用於門診手術：{{Desflurane|藥名}}",
-          "※ 對呼吸道無刺激性：{{Sevoflurane|藥名}}"] }
+                "● 判斷麻醉劑的安全性及安全劑量\n● 治療指數越{{小|性質|大}}、距離越小，表示麻醉劑越{{危險|性質|安全}}"]], note: "※ 代謝率：{{Methoxyflurane|藥名}} > Halothane > Sevoflurane > Enflurane > Isoflurane > Desflurane > N₂O\n※ λ (Oil/Gas)：{{Methoxyflurane|藥名}} > Halothane > [u]Enflurane[/u] > Isoflurane > Ether > Sevoflurane > {{Desflurane|藥名}} > N₂O →即{{親脂性|性質|親水性}}大小，和 MAC 相反\n※ λ (Blood/Gas)：{{Methoxyflurane|藥名}} > Halothane > [u]Isoflurane[/u] > Enflurane > Ether > Sevoflurane > N₂O > {{Desflurane|藥名}} →即[u]{{血中溶解度|性質|親脂性}}[/u]，和誘導速率相反\n※ 麻醉效果最佳：{{Methoxyflurane|藥名}}\n※ 誘導速率：最快 {{Desflurane|藥名}}、最慢 {{Methoxyflurane|藥名}}\n※ 具有肝毒性：{{Halothane|藥名}}\n※ 嚴重腎毒性：{{Methoxyflurane|藥名}}\n※ 用於門診手術：{{Desflurane|藥名}}\n※ 對呼吸道無刺激性：{{Sevoflurane|藥名}}" } }
       ] },
       { id: "inhaled", title: "一、吸入型全身麻醉劑", items: [
         { title: "※ 補充（毒性來源）", group: "吸入型全身麻醉劑：沒有特定的目標受器與之結合", source: "統整（一）p.72", points: [
