@@ -347,7 +347,7 @@ PI.map = (function () {
   }
 
   /* ================= 繪製 ================= */
-  let titleBoxes = {}, hl, hov, litRing, svg, world, mapEl, stage, sea, decorLayer, terrainLayer, cellLayer, labelLayer, titleLayer, treeLayer, onSelect = () => {}, onSelectIsland = () => {}, onOpenTree = () => {}, selected = null, focusCh = null;
+  let titleBoxes = {}, borderLayer, hl, hov, litRing, svg, world, mapEl, stage, sea, decorLayer, terrainLayer, cellLayer, labelLayer, titleLayer, treeLayer, onSelect = () => {}, onSelectIsland = () => {}, onOpenTree = () => {}, selected = null, focusCh = null;
   let grpBoxes = [];   // 全部島共用的名牌範圍（世界座標），連相鄰島的名牌也不會疊在一起
   const CH = PI.ART.chunkSize;
   const decorChunks = new Map();   // 海上裝飾：區塊 → 群組（需要時才產生）
@@ -388,13 +388,14 @@ PI.map = (function () {
     cellLayer = el("g", { class: "layer-cells" });                           // 六角格
     treeLayer = el("g", { class: "layer-trees" });                           // 知識樹（每座島一棵）
     labelLayer = el("g", { class: "layer-labels" });                         // 小分類名牌
-    titleLayer = el("g", { class: "layer-titles" });                         // 章節標記：放在所有島的名牌上面，才不會被別座島的名牌壓到
+    titleLayer = el("g", { class: "layer-titles" });
+    borderLayer = el("g", { class: "layer-borders", "pointer-events": "none" });   // 小分類交界線：在所有名牌底下（世界地圖多章共用一塊陸地時，別章的框線才不會壓到這章的名牌）                         // 章節標記：放在所有島的名牌上面，才不會被別座島的名牌壓到
     hl = el("path", { class: "sel-ring", d: HEX_PATH, fill: "none", "stroke-width": 6, "pointer-events": "none" });   // 選取外框
     hov = el("path", { class: "hover-hex", d: SHINE_PATH, "pointer-events": "none" });   // 滑鼠所在格子的高亮（全地圖共用一個）
     hov.style.display = "none";
     litRing = el("path", { class: "grp-lit-ring", fill: "none", "pointer-events": "none" });   // 點名牌時圈住整個分類的外框線
     litRing.style.display = "none";
-    world.append(decorLayer, terrainLayer, cellLayer, hov, treeLayer, labelLayer, titleLayer, litRing, hl);
+    world.append(decorLayer, terrainLayer, cellLayer, hov, borderLayer, treeLayer, labelLayer, titleLayer, litRing, hl);
     svg.appendChild(world);
     stage.append(sea, svg);
     container.appendChild(stage);
@@ -406,7 +407,8 @@ PI.map = (function () {
       isl.g.cells = el("g", { class: "island-g island-cells" });
       isl.g.label = el("g", { class: "island-g" });
       isl.g.title = el("g", { class: "island-g" });
-      cellLayer.appendChild(isl.g.cells); labelLayer.appendChild(isl.g.label); titleLayer.appendChild(isl.g.title);
+      isl.g.border = el("g", { class: "island-g" });
+      cellLayer.appendChild(isl.g.cells); borderLayer.appendChild(isl.g.border); labelLayer.appendChild(isl.g.label); titleLayer.appendChild(isl.g.title);
       isl.cells.forEach(drawCell); drawLabel(isl);
     });
     islands.forEach(drawLabel);   // 再畫一次名牌：第一輪時後面幾座島的章節牌子還沒算出來，前面的島的名牌會壓到它們
@@ -505,7 +507,7 @@ PI.map = (function () {
   // 章節標記：島的上方一塊牌子（章節徽章＋名稱），縮小地圖時牌子維持可讀的大小
   function drawLabel(isl) {
     const ch = chapterOf(isl.chapter), cat = catOf(ch.cat);
-    const g = isl.g.label; g.textContent = ""; isl.g.title.textContent = "";
+    const g = isl.g.label; g.textContent = ""; isl.g.title.textContent = ""; isl.g.border.textContent = "";
     let x = isl.coast.cx, y = isl.coast.minY + R * 0.35;
     if (isl.signPos && !isl.shared) { x = isl.signPos.x - isl.origin.x; y = isl.signPos.y - isl.origin.y - R * 1.25; }   // 有告示牌島：章節牌子放在告示牌上面
     else
@@ -552,7 +554,7 @@ PI.map = (function () {
     }); });
     lines.append(el("path", { d, class: "grp-border-shadow" }), el("path", { d, class: "grp-border" }));
     if (dSub) lines.append(el("path", { d: dSub, class: "grp-border-shadow" }), el("path", { d: dSub, class: "grp-border grp-border-sub" }));
-    g.appendChild(lines);
+    isl.g.border.appendChild(lines);   // 交界線放在獨立的圖層（在所有名牌底下）
     // 名牌：每個小分類＋它的上層分類（第三層小標）；上層自己沒有格子時，名牌放在整個上層區塊上
     const groups = [...new Set(isl.cells.flatMap(c => c.group ? [topOf(c.group), c.group] : []))];
     // 格子少的小分類先放名牌（能放的位置少，最容易被擠到別人家）；格子多的大區塊後放，位置多比較好找
