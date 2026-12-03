@@ -629,3 +629,14 @@ li.k-sub.k-arrow { list-style-type: none; }
 .k-num-cap { font-family: var(--font); font-size: 12px; font-weight: 600; fill: var(--forest); fill-opacity: .75; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 /* 世界地圖：和別的名牌疊到、先藏起來的名牌（選到那一章時會再出現） */
 .grp-sign.is-crowded { display: none; }
+
+/* 世界地圖：通過號碼牌考驗、整章佔領時的「章節征服」橫幅（交界地風：暗色橫帶＋金色大字，淡入淡出） */
+.pi-felled { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; z-index: 30; }
+.pi-felled.is-on { animation: piFelled 4.2s ease-in-out forwards; }
+.pf-band { width: 100%; padding: 26px 0 22px; text-align: center;
+  background: linear-gradient(90deg, rgba(14,12,8,0) 0%, rgba(14,12,8,.78) 22%, rgba(14,12,8,.82) 50%, rgba(14,12,8,.78) 78%, rgba(14,12,8,0) 100%); }
+.pf-title { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; font-size: clamp(34px, 6vw, 64px); font-weight: 700; letter-spacing: .35em; padding-left: .35em;
+  color: #E9C46A; text-shadow: 0 0 18px rgba(233,196,106,.55), 0 2px 0 rgba(0,0,0,.6); }
+.pf-sub { margin-top: 8px; font-size: 15px; letter-spacing: .12em; color: #F3E6C4; opacity: .9; }
+@keyframes piFelled { 0% { opacity: 0; transform: scale(1.04); } 12% { opacity: 1; transform: scale(1); } 78% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pi-felled.is-on { animation: none; opacity: 1; } }

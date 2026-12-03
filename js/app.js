@@ -52,6 +52,7 @@
   const prevIsland = chId => { const i = islandOrder.indexOf(chId); return i > 0 ? islandOrder[i - 1] : null; };
   function computeOpen() {
     const open = new Set();
+    if (PI.SIGN_ON_LAND) { PI.CHAPTERS.forEach(ch => open.add(ch.id)); return open; }   // 世界地圖：所有章節（號碼牌）一開始就開放
     islandOrder.forEach((id, i) => {
       if (i === 0 || cells.some(c => c.chapter === id && PI.state.isOccupied(c.id)) || (open.has(islandOrder[i - 1]) && islandCleared(islandOrder[i - 1]))) open.add(id);
     });
@@ -832,6 +833,27 @@
 
   /* ---------- 進度變動時全部更新 ---------- */
   PI.state.onChange(() => { openCache = null; PI.map.render(); renderStats(); renderChapters(); if (current) showInfo(current); });
+
+  /* ---------- 世界地圖：交界地式「討伐」 ----------
+     每一章的號碼牌（原本的告示牌）就是這一章的守門者，一開始全部開放、哪一章先打都可以。
+     號碼牌的題目全部答對＝通過考驗：這一章的地一次全部佔領，畫面跳出「章節征服」的金色橫幅。
+     沒有號碼牌題目的章節（例如藥分、藥劑）照原本一格一格佔領。 */
+  if (PI.SIGN_ON_LAND) {
+    const conquer = announce => PI.CHAPTERS.forEach(ch => {
+      const f = flowOf(ch.id); if (!f.sign.length || !allDone(f.sign)) return;
+      const ids = cells.filter(c => c.chapter === ch.id && c.unit && !PI.state.isOccupied(c.id)).map(c => c.id);
+      if (ids.length && PI.state.occupyMany(ids) && announce) felled(ch, ids.length);
+    });
+    conquer(false);   // 之前就答完的章節：載入時直接補佔領，不跳橫幅
+    PI.state.onChange(() => conquer(true));
+  }
+  function felled(ch, n) {
+    let b = $("piFelled");
+    if (!b) { b = document.createElement("div"); b.id = "piFelled"; b.className = "pi-felled"; b.setAttribute("role", "status"); $("map").appendChild(b); }
+    b.innerHTML = `<div class="pf-band"><div class="pf-title">章節征服</div><div class="pf-sub">第 ${esc(String(ch.no ?? ch.id).replace(/^.*:/, ""))} 章 ${esc(ch.short || ch.name)}・佔領 ${n} 格</div></div>`;
+    b.classList.remove("is-on"); void b.offsetWidth; b.classList.add("is-on");
+    clearTimeout(felled.t); felled.t = setTimeout(() => b.classList.remove("is-on"), 4200);
+  }
 
   renderStats();
   renderChapters();

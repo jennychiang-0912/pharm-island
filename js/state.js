@@ -71,6 +71,7 @@ PI.state = (function () {
     isOccupied(cellId) { return occupied.has(cellId); },
 
     /* 答題系統之後會呼叫這個：答對就佔領格子 */
+    occupyMany(ids) { const t = now(); let n = 0; ids.forEach(id => { if (!occupied.has(id)) { ts.occ[id] = t; occupied.add(id); n++; } }); if (n) { save(); emit(); } return n; },   // 一次佔領很多格（只存檔、通知一次）
     occupy(cellId) { if (!occupied.has(cellId)) ts.occ[cellId] = now(); occupied.add(cellId); save(); emit(); },
 
     reset() { occupied = new Set(); treeDone = new Set(); ts.occ = {}; ts.done = {}; ts.resetAt = now(); save(); emit(); },   // 筆記和知識卡片的修改不會被清掉
