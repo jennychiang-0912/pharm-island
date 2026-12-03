@@ -822,136 +822,135 @@ PI.KNOWLEDGE.ch2 = {
   chapter: 2, title: "醣類、配醣體",
   sections: [
     { id: "polysaccharide", title: "壹、醣類（字尾通常是 -an）[★國考]", items: [
-      { title: "同質型多糖（Homoglycan）整理", group: "Homoglycan", source: SRC3 + " p.15",
-        points: [
-          "聚葡萄糖（Polyglucan）：{{Amylose、Dextran、Cellulose|分類|Starch、Cellulose、Inulin/Hetastarch、Dextran/Agar、Carrageenan}}",
-          "高分子量多糖（High molecular weight polysaccharides）：Starch、Cellulose、Inulin",
-          "鍵結方式：Dextran：{{α-1,6 型|鍵結|α-1,4 型/β-1,4 型/β-2,1 型}}；Starch：{{α-1,4 型|鍵結|α-1,6 型/β-1,4 型/β-2,1 型}}；Cellulose：{{β-1,4 型|鍵結|α-1,4 型/α-1,6 型/β-2,1 型}}[★國考]",
-          "代用血漿：{{Hetastarch、Dextran|分類|Amylose、Dextran、Cellulose/Starch、Cellulose、Inulin/Agar、Carrageenan}}"
-        ] }
-    ] },
-    { id: "cardiac", title: "貳、配醣體（字尾通常是 -in）：強心配醣體（Cardiac Glycosides）", items: [
-      { title: "結構[★國考]", group: "Cardiac Glycosides", source: SRC3 + " p.18",
-        diagram: "assets/knowledge/cardiac-structure.svg",
+      { title: "同質型多糖（Homoglycan）：整理", group: "Homoglycan", source: SRC3 + " p.15",
         table: {
           rows: [
-            [{ t: "非醣基", cs: 2, b: true }, { t: "Cardenolide", b: true }, { t: "Bufadienolide", b: true }],
-            [{ t: "結構", rs: 2, b: true }, "總碳數", "23C", "24C"],
-            [null, "C₁₇ 支鏈", "α,β 不飽和雙鍵五元內酯環\n（α,β-Unsaturated 5-membered lactone ring）", "兩個不飽和鍵六元內酯環\n（Double unsaturated 6-membered lactone ring）"],
-            [{ t: "來源", cs: 2, b: true }, "紫花毛地黃（Digitalis purpurea）\n長葉毛地黃（Digitalis lanata）", "蟾蜍（Toad cake）"]
+            [{ t: "整理", b: true }, "1. 聚葡萄糖(Polyglucan)：{{Amylose、Dextran、Cellulose|分類|Starch、Cellulose、Inulin/Hetastarch、Dextran/Agar、Carrageenan}}\n2. 高分子量多糖(High molecular weight polysaccharides)：Starch、Cellulose、Inulin\n3. 鍵結方式：Dextran：{{α-1,6 型|鍵結|α-1,4 型/β-1,4 型/β-2,1 型}}；Starch：{{α-1,4 型|鍵結|α-1,6 型/β-1,4 型/β-2,1 型}}；Cellulose：{{β-1,4 型|鍵結|α-1,4 型/α-1,6 型/β-2,1 型}}[★國考]\n4. 代用血漿：{{Hetastarch、Dextran|分類|Amylose、Dextran、Cellulose/Starch、Cellulose、Inulin/Agar、Carrageenan}}"]
+          ] } }
+    ] },
+    { id: "cardiac", title: "貳、配醣體（字尾通常是 -in）：強心配醣體（Cardiac Glycosides）", items: [
+      { title: "結構[★國考]", group: "Cardiac Glycosides", source: SRC3 + " p.18", plain: true,
+        diagram: "assets/knowledge/cardiac-structure.svg",
+        table: {
+          head: [{ t: "非醣基", cs: 2 }, "Cardenolide", "Bufadienolide"],
+          rows: [
+            [{ t: "結構", rs: 2, b: true }, { t: "總碳數", b: true }, "{{23C|數值|24C/21C/27C}}", "24C"],
+            [null, { t: "C₁₇ 支鏈", b: true }, "α,β不飽和雙鍵{{五元內酯環|結構|六元內酯環/七元內酯環/四元內酯環}}\n(α,β-Unsaturated 5-membered lactone ring)", "兩個不飽和鍵{{六元內酯環|結構|五元內酯環/七元內酯環/四元內酯環}}\n(Double unsaturated 6-membered lactone ring)"],
+            [{ t: "來源", cs: 2, b: true }, null, "紫花毛地黃(Digitalis purpurea)\n長葉毛地黃(Digitalis lanata)", "{{蟾蜍|來源|紫花毛地黃/長葉毛地黃/海蔥}}(Toad cake)"]
           ] },
         points: [
-          "配糖體（Glycosides）＝苷元（Genins）＝醣基（Glycone）＋非醣基（{{Aglycone|名詞|Glycone/Genins/Lactone}}，又稱苷基）",
-          "A/B/C/D 環的連接方式為 {{cis-trans-cis|結構|trans-trans-trans/cis-cis-cis/trans-cis-trans}}",
-          "C-3 上接{{醣基|結構|OH 基/非醣基/甲基}}、C-14 上接 {{OH 基|結構|醣基/非醣基/甲基}}、C-17 上接非醣基（lactone ring），皆以 {{β 型|結構|α 型/γ 型/δ 型}}式連接[★國考]",
-          "Cardenolide 總碳數 {{23C|數值|24C/21C/27C}}，C₁₇ 支鏈為{{五元內酯環|結構|六元內酯環/七元內酯環/四元內酯環}}；Bufadienolide 總碳數 24C，C₁₇ 支鏈為六元內酯環"
+          "➢ 基本骨架",
+          "1. 配糖體(Glycosides)＝苷元(Genins)＝醣基(Glycone)＋非醣基({{Aglycone|名詞|Glycone/Genins/Lactone}}，又稱苷基)",
+          "2. A/B/C/D 環的連接方式為 {{cis-trans-cis|結構|trans-trans-trans/cis-cis-cis/trans-cis-trans}}",
+          "3. C-3 上接{{醣基|結構|OH 基/非醣基/甲基}}、C-14 上接 {{OH 基|結構|醣基/非醣基/甲基}}、C-17 上接非醣基(lactone ring)，皆以 {{β 型|結構|α 型/γ 型/δ 型}}式連接[★國考]"
         ] },
-      { title: "作用機制及副作用", group: "Cardiac Glycosides", source: SRC3 + " p.18",
-        text: "強心配醣體會抑制細胞膜上 {{Na⁺/K⁺-ATPase|標的|Ca²⁺-ATPase/H⁺/K⁺-ATPase/Na⁺-Ca²⁺ exchanger}} 的作用[★國考]，使胞內 [Na⁺]↑、[K⁺]↓，胞內激增的 [Na⁺] 會導致 Na⁺-Ca²⁺ 離子通道交換的驅動力下降，使胞內 [Ca²⁺] 顯著提升。細胞內多的 Ca²⁺ 會和 {{Troponin|標的|Tropomyosin/Myosin/Calmodulin}} 結合，使肌動蛋白上的橫橋結合位裸露，進入橫橋週期，增強心肌收縮力。",
+      { title: "作用機制及副作用", group: "Cardiac Glycosides", source: SRC3 + " p.18", plain: true,
         points: [
-          "副作用：低血鉀（Hypokalaemia）：因此併用 Thiazides 利尿劑與礦物性皮質類固醇（Mineralocorticoid）時，會增加{{毛地黃|生藥中文名|甘草/蟾蜍/大黃}}（Digitalis）的毒性",
-          "副作用：高血鈣（Hypercalcemia）",
-          "副作用：低血鎂（Hypomagnesemia）"
+          "一、作用機制：",
+          "> 強心配醣體會抑制細胞膜上 {{Na⁺/K⁺-ATPase|標的|Ca²⁺-ATPase/H⁺/K⁺-ATPase/Na⁺-Ca²⁺ exchanger}} 的作用[★國考]，使胞內[Na⁺]↑、[K⁺]↓，胞內激增的[Na⁺]會導致 Na⁺-Ca²⁺ 離子通道交換的驅動力下降，使胞內 [Ca²⁺]顯著提升。細胞內多的 Ca²⁺ 會和 {{Troponin|標的|Tropomyosin/Myosin/Calmodulin}} 結合，使肌動蛋白上的橫橋結合位裸露，進入橫橋週期，增強心肌收縮力。",
+          "二、副作用：",
+          "> 1. 低血鉀(Hypokalaemia)：因此併用 Thiazides 利尿劑與礦物性皮質類固醇(Mineralocorticoid)時，會增加{{毛地黃|生藥中文名|甘草/蟾蜍/大黃}}(Digitalis)的毒性。",
+          "> 2. {{高血鈣|副作用|低血鈣/高血鉀/高血鎂}}(Hypercalcemia)",
+          "> 3. {{低血鎂|副作用|高血鎂/低血鈣/低血鈉}}(Hypomagnesemia)"
         ] },
       { title: "毛地黃（Digitalis purpurea）的成分[★國考]", group: "Cardiac Glycosides", source: SRC3 + " p.19",
         table: {
-          head: ["成分[★國考]", "", "醣基", "非醣基（苷基）", "共同產物"],
+          head: ["成分[★國考]", "", "醣基", "非醣基(苷基)", "共同產物"],
           rows: [
-            ["Purpurea glycosides A", { t: "水\n解", rs: 3 }, "★Digitoxin", "★Digitoxigenin", { t: "3 Digitoxose\n+\n1 Glucose", rs: 3 }],
+            ["Purpurea glycosides A", { t: "水\n解", rs: 3 }, "★{{Digitoxin|成分|Gitoxin/Gitaloxin/Digoxin}}", "★{{Digitoxigenin|成分|Gitoxigenin/Gitaloxigenin/Digoxigenin}}", { t: "3 Digitoxose\n+\n1Glucose", rs: 3 }],
             ["Purpurea glycosides B", null, "Gitoxin", "Gitoxigenin", null],
-            ["Gluco-gitaloxin\n（Purpurea glycosides C）", null, "Gitaloxin", "Gitaloxigenin", null]
+            ["Gluco-gitaloxin\n(Purpurea glycosides C)", null, "Gitaloxin", "Gitaloxigenin", null]
           ],
-          note: "✧ Digitoxose 結構：2,6-Dideoxy-β-D-ribo-hexo-pyranose[★國考]" } },
+          note: "✧ Digitoxose 結構：{{2,6-Dideoxy|結構|2,3-Dideoxy/2-Deoxy/6-Deoxy}}-β-D-ribo-hexo-pyranose[★國考]" } },
       { title: "長葉毛地黃（Digitalis lanata）的成分[★國考]", group: "Cardiac Glycosides", source: SRC3 + " p.19",
         table: {
-          head: ["成分[★國考]", "", "醣基", "★非醣基（苷基）", "共同產物"],
+          head: ["成分[★國考]", "", "醣基", "★非醣基(苷基)", "共同產物"],
           rows: [
-            ["Lanatoside A", { t: "水\n解", rs: 5 }, "★Digitoxin", "Digitoxigenin", { t: "3 Digitoxose\n+\n1 Glucose\n+\n1 Acetyldigoxin", rs: 5 }],
+            ["Lanatoside A", { t: "水\n解", rs: 5 }, "★Digitoxin", "Digitoxigenin", { t: "3 Digitoxose\n+\n1Glucose\n+\n1Acetyldigoxin", rs: 5 }],
             ["Lanatoside B", null, "Gitoxin", "Gitoxigenin", null],
-            ["Lanatoside C", null, "★Digoxin", "Digoxigenin", null],
+            ["Lanatoside C", null, "★{{Digoxin|成分|Digitoxin/Gitoxin/Diginatin}}", "Digoxigenin", null],
             ["Lanatoside D", null, "Diginatin", "Diginatigenin", null],
-            ["Lanatoside E", null, "Gitaloxin", "Gitaloxigenin", null]
+            ["Lanatoside E", null, "Gitaloxin", "gitaloxigenin", null]
           ],
-          note: "✧ Lanatoside C 去乙醯基得 Deacetyllanatoside，再去醣基得★Digoxin（主要來源）" } }
+          note: "✧ Lanatoside C 去乙醯基得 Deacetyllanatoside，再去醣基得★{{Digoxin|成分|Digitoxin/Gitoxin/Diginatin}}(主要來源)" } }
     ] },
     { id: "saponin", title: "皂苷類配醣體（Saponin Glycoside）", items: [
       { title: "合成與代謝", group: ["Triterpenoid saponins", "Steroid saponins"], source: SRC3 + " p.21",
-        diagram: "assets/knowledge/saponin-pathway.svg",
-        points: ["合成途徑：{{Acetate-Mevalonate pathway|反應|Acetate-Malonate pathway/Shikimic acid pathway/Mannich-type condensation}}[★國考]"] },
-      { title: "結構與特性", group: ["Triterpenoid saponins", "Steroid saponins"], source: SRC3 + " p.21",
+        text: "➢ 合成途徑：{{Acetate-Mevalonate pathway|反應|Acetate-Malonate pathway/Shikimic acid pathway/Mannich-type condensation}} [★國考]",
+        diagram: "assets/knowledge/saponin-pathway.svg" },
+      { title: "結構與特性", group: ["Triterpenoid saponins", "Steroid saponins"], source: SRC3 + " p.21", plain: true,
         points: [
-          "結構：Saponin 由親水性醣基和親脂性非醣基所組成，醣基接於非醣基的 {{C-3|結構|C-14/C-17/C-6}} 上",
-          "Saponin Glycosides 水解後所得到的非醣基稱為 {{Sapogenin|名詞|Genins/Aglycone/Glycone}}，可分為：[★國考]",
-          "中性皂苷（Neutral saponins）：{{固醇類|分類|三萜類/蒽類/黃酮類}}（Steroid），ex：Diogenin",
-          "酸性皂苷（Acid saponins）：{{三萜類|分類|固醇類/蒽類/黃酮類}}（Triterpenoid），ex：β-Amyrin（在 β 位有兩個甲基取代）",
-          "特性：Saponin Glycosides 廣泛分佈於高等植物中",
-          "特性：具苦味（Bitter）、辛辣味（Acrid taste）",
-          "特性：★對{{黏膜具刺激性|性質|具溶血作用/易產生結晶/降低表面張力}}，可作為催噴嚏劑（Sternutatory）及黏膜刺激劑（Mucous membrane）",
-          "特性：具{{溶血作用|性質|黏膜刺激性/界面活性劑效果/易產生結晶}}，可破壞紅血球，對冷血動物特別具毒性，可作為魚毒（Fish poisons）",
-          "特性：具界面活性劑效果，降低表面張力，與水振搖會產生持續性泡沫，並形成膠體溶液，可作為{{清潔劑|用途|魚毒/催噴嚏劑/血漿增多劑}}[★國考]",
-          "特性：經{{乙醯化|反應|水解/氧化/甲基化}}（Acetylation）作用，易產生結晶（Crystallizable）化合物，可利用此方法純化[★國考]"
+          "一、結構：",
+          "> 1. Saponin 由親水性醣基和親脂性非醣基所組成，醣基接於非醣基的 {{C-3|結構|C-14/C-17/C-6}} 上",
+          "> 2. Saponin Glycosides 水解後所得到的非醣基稱為 {{Sapogenin|名詞|Genins/Aglycone/Glycone}}，可分為：[★國考]",
+          "> (1) 中性皂苷(Neutral saponins)：{{固醇類|分類|三萜類/蒽類/黃酮類}}(Steroid)，ex：Diogenin",
+          "> (2) 酸性皂甘(Acid saponins)：{{三萜類|分類|固醇類/蒽類/黃酮類}}(Triterpenoid)，ex：β-Amyrin(在β位有兩個甲基取代)",
+          "二、特性：",
+          "> 1. Saponin Glycosides 廣泛分佈於高等植物中",
+          "> 2. 具苦味(Bitter)、辛辣味(Acrid taste)",
+          "> 3. ★對{{黏膜具刺激性|性質|具溶血作用/易產生結晶/降低表面張力}}，可作為催噴嚏劑(Sternutatory)及黏膜刺激劑(Mucous membrane)",
+          "> 4. 具{{溶血作用|性質|黏膜刺激性/界面活性劑效果/易產生結晶}}，可破壞紅血球，對冷血動物特別具毒性，可作為魚毒(Fish poisons)",
+          "> 5. 具界面活性劑效果，降低表面張力，與水振搖會產生持續性泡沫，並形成膠體溶液，可作為{{清潔劑|用途|魚毒/催噴嚏劑/血漿增多劑}}[★國考]",
+          "> 6. 經{{乙醯化|反應|水解/氧化/甲基化}}(Acetylation)作用，易產生結晶(Crystallizable)化合物，可利用此方法純化[★國考]"
         ] }
     ] },
     { id: "anthraquinone", title: "蒽醌類配醣體（Anthraquinone Glycosides）", items: [
-      { title: "合成與代謝", group: "Anthraquinone Glycosides", source: SRC3 + " p.23",
+      { title: "合成與代謝", group: "Anthraquinone Glycosides", source: SRC3 + " p.23", plain: true,
+        text: "➢ 合成途徑：{{Acetate-Malonate pathway|反應|Acetate-Mevalonate pathway/Shikimic acid pathway/Mannich-type condensation}}",
         points: [
-          "合成途徑：{{Acetate-Malonate pathway|反應|Acetate-Mevalonate pathway/Shikimic acid pathway/Mannich-type condensation}}",
-          "第一個中間產物：由 {{8|數值|6/10/4}} 個頭尾相連（head-to-tail）的醋酸鹽單元（Acetate unit）所構成的 {{Poly-β-Ketomethylene acid|中間產物|Mevalonate/squalene/Anthranol}}",
-          "接著經分子內縮合，形成各種的氧化芳香化合物，包括蒽酚（Anthranols）和蒽酮（Anthrones）等中間產物"
+          "1. 第一個中間產物：由 {{8|數值|6/10/4}} 個頭尾相連(head-to-tail)的醋酸鹽單元(Acetate unit)所構成的 {{Poly-β-Ketomethylene acid|中間產物|Mevalonate/squalene/Anthranol}}",
+          "2. 接著經分子內縮合，形成各種的氧化芳香化合物，包括蒽酚(Anthranols)和蒽酮(Anthrones)等中間產物。"
         ] },
-      { title: "結構與特性", group: "Anthraquinone Glycosides", source: SRC3 + " p.23",
-        diagram: "assets/knowledge/anthraquinone-structures.svg",
-        points: [
-          "此類配醣體皆含有蒽類（Anthracene）的非醣基，因此可以當成★{{峻瀉劑|用途|止瀉劑/強心劑/祛痰劑}}（Cathartics）[★國考]",
-          "蒽醌類（Anthraquinone），又稱 Dioxoanthracene 或 Anthracenedione", "代表性蒽醌的 R₁：大黃酚（Chrysophanol）、蘆薈大黃素（Aloe-emodin）、大黃酸（Rhein）為 {{H|結構|OH/CH₃/COOH}}；大黃素（Emodin）為 {{OH|結構|H/CH₃/COOH}}",
-          "★第 3 碳上甲基之氧化生合成[★國考]：R₂ 由 CH₃（大黃酚、大黃素）→ CH₂OH（蘆薈大黃素）→ {{COOH|結構|CHO/CH₃/OH}}（大黃酸 {{Rhein|成分|Emodin/Chrysophanol/Aloe-emodin}}），越往下越氧化"
-        ] }
+      { title: "結構與特性：一、結構 1.", group: "Anthraquinone Glycosides", source: SRC3 + " p.23",
+        text: "1. 此類配醣體皆含有蒽類(Anthracene)的非醣基，因此可以當成★{{峻瀉劑|用途|止瀉劑/強心劑/祛痰劑}}(Cathartics) [★國考]",
+        table: {
+          head: ["非醣基", "蒽類(Anthracene)", "蒽醌類(Anthraquinone，又稱 Dioxoanthracene 或 Anthracenedione)"],
+          rows: [
+            [{ t: "結構特徵", b: true, rs: 2 }, { img: "assets/knowledge/pcog/anthracene.jpg", t: "Anthracene" }, { img: "assets/knowledge/pcog/anthraquinone.jpg", t: "Anthraquinone", rs: 2 }],
+            [null, "✓ 三個相連的苯環結構(蒽)", null]
+          ] } },
+      { title: "結構與特性：2. ★第 3 碳上甲基之氧化生合成[★國考]", group: "Anthraquinone Glycosides", source: SRC3 + " p.23",
+        table: {
+          head: ["還原態 V.S.氧化態", "R₁", "R₂", "還原氧化過程", "骨架"],
+          rows: [
+            ["1. 大黃酚(Chrysophanol)", "H", "CH₃", { t: "↓\n氧\n化", rs: 4 }, { img: "assets/knowledge/pcog/anthraquinone-skeleton.jpg", t: "骨架", rs: 4 }],
+            ["2. 大黃素(Emodin)", "{{OH|結構|H/CH₃/COOH}}", "CH₃", null, null],
+            ["3. 蘆薈大黃素(Aloe-emodin)", "H", "{{CH₂OH|結構|CH₃/COOH/CHO}}", null, null],
+            ["4. 大黃酸(Rhein)", "H", "{{COOH|結構|CHO/CH₃/CH₂OH}}", null, null]
+          ] } }
     ] },
     { id: "cyanogenic", title: "氰苷配糖體（Cyanogenic Glycoside）", items: [
-      { title: "合成與代謝", group: "Cyanogenic Glycosides", source: SRC3 + " p.26",
-        points: [
-          "氰苷配醣體為 {{Mandelonitrile|成分|Benzaldehyde/Amygdalin/Phenylalanine}}（Benzaldehyde-Cyanohydrin）的衍生物，含有 {{CN⁻|結構|SCN⁻/COOH/OH}}，依化學結構可分為下表",
-          "合成途徑：{{Shikimate pathway|反應|Acetate-Mevalonate pathway/Acetate-Malonate pathway/Mannich-type condensation}} → Phenylalanine（Amino acid）→ Mandelonitrile → Prunasin"
-        ],
+      { title: "合成與代謝", group: "Cyanogenic Glycosides", source: SRC3 + " p.26", plain: true,
+        text: "1. 氰苷配醣體為 {{Mandelonitrile|成分|Benzaldehyde/Amygdalin/Phenylalanine}}(Benzaldehyde-Cyanohydrin)的衍生物，含有 {{CN⁻|結構|SCN⁻/COOH/OH}}，依化學結構可分為：",
         table: {
           head: ["結構", "衍生之配糖體", "來源"],
           rows: [
-            [{ t: "D-mandelonitrile 或 R-mandelonitrile", rs: 2, b: true }, "苦杏仁苷（Amygdalin）", "1. 分布最廣，亦被歸類為醛苷（Aldehyde glycoside）　2. 大量存在於苦杏仁、杏核仁、櫻桃、桃子、梅、李等薔薇科植物種子中"],
-            [null, "櫻芽苷（Prunasin）", "來自野生黑櫻桃（Prunus serotina）"],
-            [{ t: "L-mandelonitrile 或 S-mandelonitrile", b: true }, "接骨木苷（Sambunigrin）", "來自接骨木花（Sambucus nigra）"]
-          ]
-        } },
-      { title: "結構與特性：產氰現象（Cyanogenesis）[國考必考★★★]", group: "Cyanogenic Glycosides", source: SRC3 + " p.26",
+            [{ t: "D-mandelonitrile 或 R-mandelonitrile", rs: 2 }, "苦杏仁苷({{Amygdalin|成分|Prunasin/Sambunigrin/Salicin}})", "1. 分布最廣，亦被歸類為醛苷(Aldehyde glycoside)\n2. 大量存在於苦杏仁、杏核仁、櫻桃、桃子、梅、李等薔薇科植物種子中"],
+            [null, "櫻芽苷(Prunasin)", "來自野生黑櫻桃(Prunus serotine)"],
+            ["L-mandelonitrile 或 S-mandelonitrile", "接骨木苷(Sambunigrin)", "來自接骨木花(Sambucus nigra)"]
+          ] },
+        points: ["2. 合成途徑：{{Shikimate pathway|反應|Acetate-Mevalonate pathway/Acetate-Malonate pathway/Mannich-type condensation}} → Phenylalanine(Amnio acid) → Mandelonitrile → Prunasin"] },
+      { title: "結構與特性：➢ 產氰現象(Cyanogenesis) [國考必考★★★]", group: "Cyanogenic Glycosides", source: SRC3 + " p.26", plain: true,
+        images: ["assets/knowledge/pcog/cyanogenesis.jpg"],
         points: [
-          "反應共有三個步驟（特別注意酵素及醣基的變化以及原始物、反應物、產物之間的關係）",
-          "Step 1：Amygdalin（Mandelonitrile-β-gentiobioside）被 {{Amygdalase|酵素|Prunase/Hydroxynitrilase/Myrosinase}}（Amygdalin hydrolase）水解，生成 D-glucose 和 Prunasin（Mandelonitrile-β-glucoside），即 Amygdalin 含有{{兩種糖|結構|一種糖/三種糖/四種糖}}",
-          "Step 2：Prunasin 被 {{Prunase|酵素|Amygdalase/Hydroxynitrilase/Emulsin}}（Prunasin hydrolase）水解，生成 D-glucose 和 (R)-Mandelonitrile（Benzaldehyde cyanohydrin）；此步驟切斷 glycone 與 aglycone 連結",
-          "Step 3：(R)-Mandelonitrile 被 {{Hydroxynitrilase|酵素|Amygdalase/Prunase/Myrosinase}}（Mandelonitrile lyase）分解，生成 {{HCN|成分|CO₂/NH₃/H₂S}} 和 Benzaldehyde（有香味）",
-          "苦杏仁酶（{{Emulsin|酵素|Myrosinase/Alliinase/Rhamnase}}，β-glucosidases）由 Amygdalase 和 Prunase 所組成",
-          "配醣體經 Amygdalase（Amygdalin hydrolase）、Prunase（Prunasin hydrolase）、Myrosin（Myrosinase）水解後可得葡萄糖，但 {{Rhamnase|酵素|Emulsin/Prunase/Amygdalase}} 除外"
-        ],
-        table: {
-          head: ["步驟", "★酵素", "反應物", "產物"],
-          rows: [
-            [{ t: "Step 1", b: true }, "Amygdalase", "Amygdalin（C₆H₁₀O₅–O–C₆H₁₁O₅，Gentibiose）+ H₂O", "Prunasin（Mandelonitrile Glucoside）+ C₆H₁₂O₆（Glucose）"],
-            [{ t: "Step 2", b: true }, "Prunase", "Prunasin + H₂O", "Mandelonitrile（Benzaldehyde Cyanohydrin）+ C₆H₁₂O₆"],
-            [{ t: "Step 3", b: true }, "Hydroxynitrilase", "Mandelonitrile", "HCN（Hydrocyanic Acid）+ Benzaldehyde"]
-          ]
-        } }
+          "1. 反應共有三個步驟(特別注意酵素及醣基的變化以及原始物、反應物、產物之間的關係)",
+          "> (1) Amygdalin(Mandelonitrile-β-gentiobioside)，被 {{Amygdalase|酵素|Prunase/Hydroxynitrilase/Myrosinase}}(Amygdalin hydrolase)水解，生成 D-glucose 和 Prunasin(Mandelonitrile-β-glucoside)，即 Amygdalin 含有{{兩種糖|結構|一種糖/三種糖/四種糖}}。",
+          "> (2) Prunasin 被 {{Prunase|酵素|Amygdalase/Hydroxynitrilase/Emulsin}}(Prunasin hydrolase)水解，生成 D-glucose 和 (R)-Mandelonitrile(Benzaldehyde cyanohydrin)。",
+          "> (3) (R)-Mandelonitrile 被 {{Hydroxynitrilase|酵素|Amygdalase/Prunase/Myrosinase}} (Mandelonitrile lyase)分解，生成 {{HCN|成分|CO₂/NH₃/H₂S}} 和 Benzaldehyde(有香味)。",
+          "2. 苦杏仁酶({{Emulsin|酵素|Myrosinase/Alliinase/Rhamnase}}，β-glucosidases)由 Amygdalase 和 Prunase 所組成",
+          "3. 配糖體經 Amygdalase(Amygdalin hydrolase)、Prunase(Prunasin hydrolase)、Myrosin(Myrosinase)水解後可得葡萄糖，但 {{Rhamnase|酵素|Emulsin/Prunase/Amygdalase}} 除外"
+        ] }
     ] },
     { id: "aldehyde", title: "醛類配糖體（Aldehyde glycosides）", items: [
       { title: "合成與代謝", group: "Aldehyde glycosides", source: SRC3 + " p.28",
-        points: [
-          "合成途徑 1：{{Glucovanillin|成分|Glucovanillic alcohol/Coniferin/Salicin}} 經水解 → 得到 Glucose + Vanillin（香草醛）",
-          "合成途徑 2：Glucovanillic alcohol 經水解 → 得到 Glucose + Vanillic alcohol；Vanillic alcohol 再經{{氧化|反應|還原/水解/乙醯化}} → 得到 Vanillic aldehyde（Vanillin），為香味來源",
-          "Vanillin 結構：4-Hydroxy-3-methoxybenzaldehyde（苯環上 1 號位 CHO、3 號位 OCH₃、4 號位 OH）"
-        ],
+        text: "➢ 合成途徑：\n1. {{Glucovanillin|成分|Glucovanillic alcohol/Coniferin/Salicin}}經水解 → 得到Glucose+Vanillin(香草醛)\n2. Glucovanillic alcohol經水解 → 得到Glucose+Vanillic alcohol；\nVanillic alcohol再經{{氧化|反應|還原/水解/乙醯化}} → 得到Vanillic aldehyde(Vanillin)，為香味來源。",
+        images: ["assets/knowledge/pcog/vanillin.jpg"],
         table: {
           head: ["", "Glucovanillin", "Vanillin"],
           rows: [
             [{ t: "別名", b: true }, "Vanilloside、Avenein、Vanillin-D-glucoside", "4-Hydroxy-3-methoxybenzaldehyde、Methylprotocatechuic aldehyde"],
-            [{ t: "來源／製備", b: true }, "Coniferin 經 Chromium-6-oxide（CrO₃）氧化而得", "天然：Vanilla bean 經 Curing process（醃晒）[★國考★] 乾燥而成；合成：木質素（Lignin）為市售 Vanillin 主要來源"],
-            [{ t: "性質", b: true }, "1. 針狀，具苦味　2. 親水性物質，可快速溶於熱水及乙醇中，幾乎不溶於醚類", "1. 白中帶黃的針狀結晶物　2. 易溶於酒精、氯仿及醚類，微溶於水及甘油"]
+            [{ t: "來源/製備", b: true }, "{{Coniferin|成分|Lignin/Salicin/Vanillin}} 經 Chromium-6-oxide (CrO₃)氧化而得。", "天然：Vanilla bean 經 {{Curing process|製程|Fermentation/Oxidation/Hydrolysis}}(醃晒)[★國考★]乾燥而成。\n合成：木質素(Ligin)為市售 Vanillin 主要來源。"],
+            [{ t: "性質", b: true }, "1. 針狀，具苦味。\n2. 親水性物質，可快速溶於熱水及乙醇中，幾乎不溶於醚類。", "1. 白中帶黃的針狀結晶物。\n2. 易溶於酒精、氯仿及醚類，微溶於水及甘油。"]
           ]
         } }
     ] }
