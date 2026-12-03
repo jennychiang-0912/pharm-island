@@ -771,12 +771,11 @@ PI.map = (function () {
       const ch = chapterOf(K.chapter), no = String(ch.no ?? ch.id).replace(/^.*:/, "");
       const tipN = el("title"); tipN.textContent = `第 ${no} 章 ${ch.name}・告示牌（點一下看題目）`;
       const art = el("g", { class: "k-sign-art k-num-sign" });
-      const num = el("text", { class: "k-num", y: -4 }); num.textContent = no;
-      const cap = el("text", { class: "k-num-cap", y: 21 }); cap.textContent = "告示牌";
+      const num = el("text", { class: "k-num", y: 1 }); num.textContent = no;
       art.append(
         el("circle", { class: "k-hit", r: 46 }),
         el("circle", { r: 38, fill: cat.tint || "#E4F1DA", stroke: cat.color || "#7FB069", "stroke-width": 5 }),
-        num, cap);
+        num);
       g.append(tipN, art);
       return g;
     }
