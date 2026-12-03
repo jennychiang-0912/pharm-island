@@ -314,7 +314,7 @@ PI.map = (function () {
     placeTrees();
     // 世界地圖（PI.SIGN_ON_LAND）：位置都定好之後，所有章節的名牌照順序重新找一次位置。
     // 這時候每個名牌框都是最後的真實位置，別章的名牌也可以當成「一定要避開」，相鄰兩章的名牌才不會疊在一起。
-    if (PI.SIGN_ON_LAND) { grpBoxes = []; islands.forEach(drawLabel); }
+    if (PI.SIGN_ON_LAND) { grpBoxes = []; islands.forEach(drawLabel); declutter(true); }
     const clusterBoxes = drawClusterLabels();
     const all = [...islands.map(i => i.bounds), ...lands.map(l => l.bounds).filter(Boolean), ...clusterBoxes,   // 包含未解鎖格子、群島名稱
       ...[...trees.values()].map(t => ({ minX: t.x - R * 1.6, maxX: t.x + R * 1.6, minY: t.y - R * 1.6, maxY: t.y + R * 1.6 }))];   // 告示牌島
@@ -648,6 +648,9 @@ PI.map = (function () {
         "aria-label": has ? `${name}：打開這一類的機轉` : `${name}：圈出這一類的藥`, transform: `translate(${cx.toFixed(1)},${y.toFixed(1)})` };
       if (has) attrs["data-tree"] = kKey;
       const sign = el("g", attrs);
+      // 世界地圖整理名牌用：字的範圍（世界座標）、章節、優先順序（大分類＞子分類，格子多的優先）
+      sign.__box = [cx - total / 2 + ox, cx + total / 2 + ox, y - fs + oy, y + fs * 0.3 + oy];
+      sign.__ch = isl.chapter; sign.__pri = (isSub ? 0 : 1e4) + sizeOf(name);
       // 滑鼠移到名牌上（或鍵盤選到）：金黃色框框出這一類的藥（大分類連子分類一起）
       sign.addEventListener("pointerenter", () => hoverGroup(isl.chapter, name));
       sign.addEventListener("pointerleave", unhoverGroup);
@@ -663,6 +666,26 @@ PI.map = (function () {
         sign.append(sh, t);
       });
       g.appendChild(sign);
+    });
+  }
+
+  /* ---------- 世界地圖：疊到的名牌先藏起來 ----------
+     由優先順序高的名牌先放（大分類、格子多的優先），和已經顯示的名牌疊到就藏起來。
+     正在看的章節（左邊選的章節，或點到的格子所在的章節）名牌全部顯示，蓋過別章的名牌。 */
+  let declutterFor;
+  function declutter(force) {
+    if (!PI.SIGN_ON_LAND) return;
+    const active = focusCh != null ? focusCh : (selected && cellById.get(selected) ? cellById.get(selected).chapter : null);
+    if (!force && active === declutterFor) return;
+    declutterFor = active;
+    const list = allGroupSigns().filter(s => s.__box)
+      .sort((a, b) => ((b.__ch === active) - (a.__ch === active)) || (b.__pri - a.__pri));
+    const shown = [];
+    list.forEach(sg => {
+      const A = sg.__box;
+      const hit = sg.__ch !== active && shown.some(B => Math.min(A[1], B[1]) - Math.max(A[0], B[0]) > 2 && Math.min(A[3], B[3]) - Math.max(A[2], B[2]) > 4);
+      sg.classList.toggle("is-crowded", hit);
+      if (!hit) shown.push(A);
     });
   }
 
@@ -1144,7 +1167,7 @@ PI.map = (function () {
   function clearLit() { if (litGroup) highlightGroup(litGroup.ch, litGroup.name); }
 
   function select(id) {
-    selected = id; render();
+    selected = id; render(); declutter();
     onSelect(id ? cellById.get(id) : null);
   }
   function selectIsland(chId) {
@@ -1188,7 +1211,7 @@ PI.map = (function () {
   }
 
   function focusChapter(chId, noFrame) {
-    focusCh = chId; render();
+    focusCh = chId; render(); declutter();
     if (noFrame) return;   // 只換章節篩選，不移動鏡頭
     if (chId === null) { fit(true); return; }
     const isl = islandOf.get(chId);
