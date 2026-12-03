@@ -312,6 +312,9 @@ PI.map = (function () {
     });
     lands.forEach(drawTerrain);
     placeTrees();
+    // 世界地圖（PI.SIGN_ON_LAND）：位置都定好之後，所有章節的名牌照順序重新找一次位置。
+    // 這時候每個名牌框都是最後的真實位置，別章的名牌也可以當成「一定要避開」，相鄰兩章的名牌才不會疊在一起。
+    if (PI.SIGN_ON_LAND) { grpBoxes = []; islands.forEach(drawLabel); }
     const clusterBoxes = drawClusterLabels();
     const all = [...islands.map(i => i.bounds), ...lands.map(l => l.bounds).filter(Boolean), ...clusterBoxes,   // 包含未解鎖格子、群島名稱
       ...[...trees.values()].map(t => ({ minX: t.x - R * 1.6, maxX: t.x + R * 1.6, minY: t.y - R * 1.6, maxY: t.y + R * 1.6 }))];   // 告示牌島
@@ -620,7 +623,8 @@ PI.map = (function () {
         const x0 = cellX != null ? cellX : row.reduce((s, c) => s + c.lx, 0) / row.length + sx, y0 = ry + dy;
         const box = [x0 - total / 2 - 24 + ox, x0 + total / 2 + 24 + ox, y0 - fs * 1.1 + oy, y0 + fs * 0.6 + oy];
         const tight = [x0 - total / 2 + ox, x0 + total / 2 + ox, y0 - fs + oy, y0 + fs * 0.3 + oy];
-        const real = overlap(tight) + titleHit(tight), other = overlap(tight, false);   // real：同島（硬性避開）；other：別章（只輕扣分）
+        // real：同島（硬性避開）；other：別章（只輕扣分）。世界地圖最後那一輪所有框都是真實位置，別章也硬性避開
+        const other = overlap(tight, false), real = overlap(tight) + titleHit(tight) + (PI.SIGN_ON_LAND ? other : 0);
         const near = Math.min(...mine.map(c => Math.hypot(x0 - c.lx, y0 - c.ly)));
         const under = mine.filter(c => Math.abs(c.lx - x0) < total / 2 + R * 0.4 && Math.abs(c.ly - y0) < R * 1.2).length;
         // 離自己的藥超過一格半就重罰：名牌寧可小擠一點，也不要跑到別類的區塊
