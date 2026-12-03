@@ -2472,6 +2472,108 @@ dA(22, "延長鈉離子通道的不活化期", 143, "rufinamide", "Rufinamide", 
 dA(22, "增強緩慢不活化鈉離子通道", 143, "lacosamide", "Lacosamide", null, { cls: EP_NA, struct: ["具有 L-serine 骨架"], feat: [] });
 
 
+/* ===== 第 23 章 抗精神病藥物（拍攝第 144～159 頁）===== */
+chA(23, "23", "抗精神病藥物", "144～159");
+kA(23, "抗精神病藥物分類", 144, "第一代與第二代藥物分類", { images: ["assets/amulet/fig/antipsychotic-classes.png"], points: [
+  "第一代：Phenothiazines（Phenothiazines、Thioxanthenes）、Butyrophenones、Diphenylbutylpiperidine、Indole",
+  "第二代：Dibenzodiazepines、Dibenzoxazepines、Dibenzothiazepines、Dibenzoxepine、Thienobenzodiazepines、Benzisoxazole、Benzisothiazole、Indole、Phenylpiperazine、Benzamide"
+] });
+kA(23, "抗精神病藥物作用機轉", 145, "疾病病因、多巴胺路徑與典型／非典型藥物", { table: { head: ["項目", "講義重點"], rows: [
+  ["病因", "精神分裂症因主要多巴胺濃度過高或過度被活化所致"],
+  ["典型（第一代）", "主要阻斷 D₂ 接受器"],
+  ["非典型（第二代）", "阻斷 D₂ + 5-HT₂A 接受器；第二代為首選，錐體外副作用較小、較不易使催乳激素上升，對負性症狀較有療效"],
+  ["中腦邊緣路徑（Mesolimbic）", "與妄想、幻覺等正性症狀有關"],
+  ["中腦皮質路徑（Mesocortical）", "與認知功能、情緒症狀及負性症狀有關"],
+  ["黑質紋狀體路徑（Nigrostriatal）", "阻斷造成巴金森氏症、遲發性運動困難；運動障礙統稱錐體外效應（EPS）"],
+  ["結節漏斗路徑（Tuberoinfundibular）", "阻斷會增加催乳激素（Prolactin）釋放"],
+  ["第一代藥物阻斷 D₂", "可改善正向症狀，但無法治療負向症狀，甚至會加重負向症狀"],
+  ["第二代藥物阻斷 5-HT₂A", "增加中腦皮質路徑的多巴胺濃度，治療負性症狀"]
+] } });
+kA(23, "抗精神病藥物副作用", 146, "第一代藥物常見副作用與處置", { table: { head: ["影響／副作用", "機轉或症狀", "治療藥物／處置"], rows: [
+  ["自主神經：M antagonist", "口乾、排尿困難、便秘", "抗膽鹼作用"],
+  ["自主神經：α receptor antagonist", "姿勢性低血壓、射精障礙", ""],
+  ["內分泌：D₂ antagonist", "月經不順、乳漏症、陽痿", ""],
+  ["內分泌：H₁ antagonist", "體重增加、嗜睡（鎮靜）", ""],
+  ["巴金森氏症效應（Parkinsonian syndrome）", "錐體外症狀（EPS）", "抗膽鹼藥物：Benztropine、Biperiden、Procyclidine、Trihexyphenidyl、Diphenhydramine；促 Dopamine 釋放：Amantadine"],
+  ["靜坐不能（Akathisia）", "錐體外症狀（EPS）", "β-blocker：Propranolol；BZD：Diazepam、Lorazepam、Clonazepam"],
+  ["急性肌張力異常（Acute dystonia）", "常發生於剛開始用藥 1–4 天", "抗膽鹼藥物：Benztropine、Diphenhydramine"],
+  ["抗精神病藥物惡性症候群（NMS）", "體溫上升、意識不清、心跳加速", "Bromocriptine、Dantrolene"],
+  ["遲發性運動障礙（Tardive dyskinesia）", "長期阻斷多巴胺受體，年長者較易發生；尚無有效治療方式", ""]
+] } });
+kA(23, "抗精神病藥物副作用", 147, "典型與非典型藥物副作用比較（+ 越多表示越明顯）", { table: { head: ["藥物", "鎮靜", "抗膽鹼", "姿勢性低血壓", "EPS", "泌乳激素↑", "體重↑"], rows: [
+  [{t:"Typical（Low potency）",cs:7},null,null,null,null,null,null],
+  ["Chlorpromazine", "++++", "+++", "++++", "+++", "+++", "++"],
+  ["Thioridazine", "++++", "++++", "++++", "++", "+++", "+++"],
+  [{t:"Typical（High potency）",cs:7},null,null,null,null,null,null],
+  ["Fluphenazine", "++", "++", "++", "+++++", "+++", "++"],
+  ["Thiothixene", "++", "++", "++", "++++", "+++", "++"],
+  ["Haloperidol", "+", "+", "+", "+++++", "+++", "++"],
+  ["Molindone", "+", "++", "++", "++++", "+++", "+"],
+  [{t:"Atypicals（第二代）",cs:7},null,null,null,null,null,null],
+  ["Clozapine", "++++", "++++", "++++", "+", "0", "++++"],
+  ["Risperidone", "+++", "++", "+++", "+", "0 to +++", "++"],
+  ["Paliperidone", "++", "+", "++", "+", "0 to +++", "++"],
+  ["Olanzapine", "+++", "+++", "++", "+", "+", "+++"],
+  ["Quetiapine", "+++", "++", "++", "+", "0", "++"],
+  ["Ziprasidone", "++", "++", "++", "+", "0", "+"],
+  ["Aripiprazole", "++", "++", "++", "+", "0", "+"]
+] } });
+kA(23, "抗精神病藥物副作用", 148, "副作用整理", { table: { head: ["副作用", "藥物／特色"], rows: [
+  ["鎮靜", "Chlorpromazine、Thioridazine"], ["錐體外作用", "Fluphenazine、Haloperidol（最強）"],
+  ["泌乳激素↑", "Paliperidone、Risperidone"], ["體重↑", "Clozapine、Olanzapine、Thioridazine"],
+  ["較不會使體重增加", "Aripiprazole、Ziprasidone"], ["心律不整", "Ziprasidone、Clozapine"],
+  ["補充", "Olanzapine 易造成體重增加；Ziprasidone 易引起心律不整；Anticholinergic effects 最常出現於 Low-potency 類藥品"]
+] } });
+kA(23, "抗精神病藥物藥化", 149, "Phenothiazines 藥物之 SAR", [
+  "2 號位取代基為拉電子基時，藥物活性較強；拉電子能力越高，藥物活性越強",
+  "10 號位之氮原子與支鏈氮相隔三個原子距為活性必須；若減為兩個原子距，則具有抗組織胺作用",
+  "Phenothiazines 具 Propylamine、Piperidine 或 Piperazine 側鏈；Piperazine 活性較強於 Piperidine，後者強於 Propylamine"
+]);
+kA(23, "第一代抗精神病藥物", 152, "Butyrophenones 藥物之 SAR", [
+  "在碳鏈上的含三個碳原子為主要活性來源；芳香環與 N 需要間隔 4 個原子距",
+  "當酮基經還原後，活性會降低；X 可為 F（活性最佳）或 OCH₃（Anisoperidone）"
+]);
+kA(23, "第二代抗精神病藥物", 154, "Diarylazepine 類結構整理", { table: { head: ["藥物", "5 號位", "芳香環"], rows: [
+  ["Clozapine", "N", "苯環 × 2"], ["Loxapine", "O", "苯環 × 2"], ["Quetiapine", "S", "苯環 × 2"], ["Asenapine", "O", "苯環 × 2"], ["Olanzapine", "N", "苯環 + thiophene"]
+] } });
+kA(23, "第二代抗精神病藥物", 156, "Benzisoxazole 與 Benzisothiazole 命名規則", { table: { head: ["藥物字尾", "分類", "Y", "X", "Z"], rows: [
+  ["-peridone", "Benzisoxazole", "O", "CH", "F"], ["-rasidone", "Benzisothiazole", "S", "N", "H"]
+] } });
+const AP1=["{{主要阻斷 D₂|機轉}}"], AP2=["{{阻斷 D₂ 與 5-HT₂A|機轉}}"];
+dA(23,"Phenothiazines（Propylamine）",147,"chlorpromazine","Chlorpromazine",null,{cls:AP1,struct:["Phenothiazine 類，2 號位具 Cl；具 Propylamine 側鏈"],feat:["鎮靜作用顯著；易引發射精障礙、巴金森氏症", "代謝：活性代謝物 7-OH、N-脫烷基；非活性代謝物 Sulfoxide"]});
+dA(23,"Phenothiazines（Propylamine）",147,"triflupromazine","Triflupromazine",null,{cls:AP1,struct:["Phenothiazine 類；2 號位具 CF₃"]});
+dA(23,"Phenothiazines（Piperidine）",150,"thioridazine","Thioridazine",null,{cls:AP1,struct:["Phenothiazine 類；具 Piperidine 側鏈"],feat:["側鏈為 Alkylpiperidyl", "抗膽鹼活性最強", "不易產生錐體外副作用"]});
+dA(23,"Phenothiazines（Piperidine）",150,"mesoridazine","Mesoridazine",null,{cls:AP1,struct:["Thioridazine 氧化後形成的活性代謝物"],feat:["藥效較強"]});
+dA(23,"Phenothiazines（Piperazine）",150,"fluphenazine","Fluphenazine",null,{cls:AP1,struct:["Phenothiazine 類，具 Piperazine 側鏈；末端 OH"],feat:["錐體外副作用最大", "Fluphenazine decanoate 可作長效劑型，以 IM 給藥"]});
+dA(23,"Phenothiazines（Piperazine）",150,"perphenazine","Perphenazine",null,{cls:AP1,struct:["Phenothiazine 類，具 Piperazine 側鏈；末端 Cl"]});
+dA(23,"Phenothiazines（Piperazine）",150,"prochlorperazine","Prochlorperazine",null,{cls:AP1,feat:["主要用於止吐"]});
+dA(23,"Thioxanthenes",151,"chlorprothixene","Chlorprothixene",null,{cls:AP1,struct:["Thioxanthene 類；與 Chlorpromazine 互為等效異構物"],feat:["Cis isomer 活性較強"]});
+dA(23,"Thioxanthenes",151,"thiothixene","Thiothixene",null,{cls:AP1,struct:["Thioxanthene 類，含 Sulfonamide 側鏈"]});
+dA(23,"Thioxanthenes",150,"flupentixol-decanoate","Flupentixol decanoate","Flupentixol",{cls:AP1,struct:["Thioxanthene 類；長效 decanoate 劑型"]});
+dA(23,"Butyrophenones",152,"haloperidol","Haloperidol",null,{cls:AP1,struct:["Fluorobutyrophenone 類"],feat:["錐體外作用最強", "Haloperidol decanoate 可作長效劑型，以 IM 給藥"]});
+dA(23,"Butyrophenones",152,"droperidol","Droperidol",null,{cls:AP1,struct:["Butyrophenone 類"],feat:["Droperidol + Fentanyl = Innovar，用於麻醉前給藥"]});
+dA(23,"Diphenylbutylpiperidine",153,"pimozide","Pimozide",null,{cls:AP1,feat:["結構類似 Haloperidol，差別在以 4-Fluorophenyl 取代 Haloperidol 之酮基", "可治療 Tourette syndrome"]});
+dA(23,"Diphenylbutylpiperidine",153,"fluspirilene","Fluspirilene",null,{cls:AP1,struct:["具有 Di-4-fluorophenylmethane"]});
+dA(23,"Indole",153,"molindone","Molindone",null,{cls:AP1,struct:["Indole 類；具有 Tetrahydroindole、Morpholine"],feat:["與 Ondansetron 結構類似；同屬 β-aminoketones"]});
+dA(23,"Benzamide",159,"metoclopramide-23","Metoclopramide（抗精神病）","Metoclopramide",{cls:AP1,struct:["Benzamide 衍生物；結構不具有 Pyrrolidine"],feat:["為止吐劑", "副作用：易引起 EPS"]});
+dA(23,"Dibenzodiazepines",155,"clozapine","Clozapine",null,{cls:AP2,struct:["Dibenzodiazepine 類"],feat:["不容易誘發巴金森氏症", "副作用：顆粒性白血球缺乏、體重增加"]});
+dA(23,"Dibenzoxazepines",155,"loxapine","Loxapine",null,{cls:AP2,struct:["Dibenzoxazepine 類"],feat:["經 N-脫甲基形成代謝物 Amoxapine，具抗憂鬱功效"]});
+dA(23,"Dibenzothiazepines",156,"quetiapine","Quetiapine",null,{cls:AP2,struct:["Dibenzothiazepine 類"],feat:["錐體外副作用較少", "主要由 CYP3A4 代謝：S-oxide 及末端支鏈氧化形成羧酸", "活性代謝物 7-hydroxyquetiapine"]});
+dA(23,"Dibenzoxepine",156,"asenapine","Asenapine",null,{cls:AP2,struct:["Dibenzoxepine 類，具融合四環結構；無 Piperazine 環"]});
+dA(23,"Thienobenzodiazepines",156,"olanzapine","Olanzapine",null,{cls:AP2,struct:["Thienobenzodiazepine 類，含 Thiophene"],feat:["服藥後最容易造成病患體重增加"]});
+dA(23,"Benzisoxazole",157,"risperidone","Risperidone",null,{cls:AP2,struct:["Benzisoxazole 類"],feat:["5-HT₂/D₂ antagonist", "治療以負性症狀表現為主的精神分裂症", "最易發生高泌乳血症"]});
+dA(23,"Benzisoxazole",157,"paliperidone","Paliperidone",null,{cls:AP2,struct:["Risperidone 經 CYP3A4/2D6 行羥基化（9 號位）後形成"],feat:["最易發生高泌乳血症"]});
+dA(23,"Benzisoxazole",157,"iloperidone","Iloperidone",null,{cls:AP2,feat:["主要以原型藥便排除，少部分以 3A4/2D6 行 N-脫烷基代謝"]});
+dA(23,"Benzisothiazole",157,"ziprasidone","Ziprasidone",null,{cls:AP2,struct:["Benzisothiazole 類"],feat:["代謝：Aldehyde oxidase 行 S-N 裂鍵（還原），並在 S 上甲基化；CYP3A4 行 N-脫烷基及 S-氧化", "副作用：心律不整"]});
+dA(23,"Benzisothiazole",157,"lurasidone","Lurasidone",null,{cls:AP2,struct:["Benzisothiazole 類；含 Norborane 環"],feat:["半衰期長，一天給藥一次", "代謝：CYP3A4 行 N-脫烷基、S-氧化、Norborane 環上羥基化"]});
+dA(23,"Benzisothiazole",157,"tiospirone","Tiospirone",null,{cls:AP2,struct:["Benzisothiazole 類"]});
+dA(23,"Indole",158,"sertindole","Sertindole",null,{cls:AP2,struct:["Indole 類衍生物"]});
+dA(23,"Phenylpiperazine",158,"aripiprazole","Aripiprazole",null,{cls:AP2,struct:["Phenylpiperazine 類；字尾有 -prazole"],feat:["第二代中較不會造成體重增加", "經 2D6/3A4 由 Quinolinone 脫氫形成活性代謝物 Dehydroaripiprazole"]});
+dA(23,"Phenylpiperazine",158,"brexpiprazole","Brexpiprazole",null,{cls:AP2,struct:["Phenylpiperazine 類"],feat:["代謝：經 2D6/3A4 硫氧化，代謝物失效", "可用於憂鬱症的輔助治療"]});
+dA(23,"Phenylpiperazine",158,"cariprazine","Cariprazine",null,{cls:AP2,struct:["Phenylpiperazine 類"],feat:["經 2D6/3A4 行 N-脫烷基，形成活性代謝物 desmethyl／didesmethyl Cariprazine"]});
+dA(23,"Benzamide",159,"sulpiride","S-(-)-Sulpiride",null,{cls:AP2,struct:["Benzamide 衍生物；末端支鏈環化形成 Pyrrolidine，結構具 Phenyl sulfamate"],feat:["D₂ 阻斷", "末端支鏈環化形成 Pyrrolidine"]});
+dA(23,"Benzamide",159,"amisulpride","Amisulpride",null,{cls:AP2,struct:["Benzamide 衍生物；具 Pyrrolidine、Sulfone 結構"],feat:["D₂/D₃ antagonist，可治療負性症狀", "副作用：心律不整，禁止與 Citalopram 併用"]});
+
 /* ===== 第 23-1 章 亨庭頓手足舞蹈症（拍攝第 160 頁）===== */
 chA(123, "23-1", "亨庭頓手足舞蹈症", "160");
 kA(123, "亨庭頓手足舞蹈症", 160, "亨庭頓手足舞蹈症（Huntington's disease）", { table: { head: ["藥物機轉", "藥名"], rows: [
