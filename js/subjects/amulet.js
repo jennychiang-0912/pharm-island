@@ -2419,6 +2419,13 @@ kA(123, "亨庭頓手足舞蹈症", 160, "亨庭頓手足舞蹈症（Huntington'
   [{ t: "疾病說明", b: true }, "1. 是一種{{遺傳性|性質}}的退化性中樞疾病\n2. 基底神經核中多巴胺、{{乙醯膽鹼|物質}}及 GABA 三種神經傳遞物質的不平衡所產生的中樞疾病\n3. 抑制{{多巴胺|物質}}神經傳遞系統的藥物可以緩解亨庭頓手足舞蹈症的臨床病症"],
   [{ t: "Dopamine-antagonist", b: true }, "Haloperidol、Olanzapine、{{Risperidone|藥名}}"],
   [{ t: "排空單胺（Dopamine）", b: true }, "{{Tetrabenazine|藥名}}、Deutetrabenazine、Reserpine"] ] } });
+const HD_A = ["{{Dopamine-antagonist|機轉}}"], HD_D = ["{{排空單胺（Dopamine）|機轉}}"];
+dA(123, "Dopamine-antagonist", 160, "haloperidol-hd", "Haloperidol（亨庭頓）", "Haloperidol", { cls: HD_A, feat: ["可緩解亨庭頓手足舞蹈症的臨床病症"] });
+dA(123, "Dopamine-antagonist", 160, "olanzapine-hd", "Olanzapine（亨庭頓）", "Olanzapine", { cls: HD_A, feat: ["可緩解亨庭頓手足舞蹈症的臨床病症"] });
+dA(123, "Dopamine-antagonist", 160, "risperidone-hd", "Risperidone（亨庭頓）", "Risperidone", { cls: HD_A, feat: ["可緩解亨庭頓手足舞蹈症的臨床病症"] });
+dA(123, "排空單胺（Dopamine）", 160, "tetrabenazine", "Tetrabenazine", null, { cls: HD_D, feat: ["可緩解亨庭頓手足舞蹈症的臨床病症"] });
+dA(123, "排空單胺（Dopamine）", 160, "deutetrabenazine", "Deutetrabenazine", null, { cls: HD_D, feat: ["可緩解亨庭頓手足舞蹈症的臨床病症"] });
+dA(123, "排空單胺（Dopamine）", 160, "reserpine-hd", "Reserpine（亨庭頓）", "Reserpine", { cls: HD_D, feat: ["可緩解亨庭頓手足舞蹈症的臨床病症"] });
 /* 講義第 161 頁（24 章）暫時沒有收錄。 */
 /* ===== 第 25 章 酒精（拍攝第 162 頁）===== */
 chA(25, "25", "酒精", "162");
@@ -2431,6 +2438,10 @@ kA(25, "酒精代謝", 162, "Disulfiram 與 Fomepizole", [
   "使用 Disulfiram 戒酒癮時會發生臉紅噁心嘔吐等不適症狀，乃血中乙醛代謝為乙酸的反應受抑制，{{乙醛|物質|乙醇}}濃度太高",
   "誤飲假酒（甲醇）、乙二醇時應以 {{Fomepizole|藥名}} 急救或靜脈注射 Ethanol",
   "會引發 Disulfiram-like reaction 的藥物：Cephalosporin、{{Metronidazole|藥名}}、Griseofulvin"]);
+dA(25, "乙醇代謝", 162, "fomepizole", "Fomepizole", null, { cls: ["抑制 {{Alcohol dehydrogenase|酵素|Aldehyde dehydrogenase}}"],
+  feat: ["誤飲假酒（甲醇）、乙二醇時應以 Fomepizole 急救或靜脈注射 {{Ethanol|藥名}}"] });
+dA(25, "乙醇代謝", 162, "disulfiram", "Disulfiram", null, { cls: ["抑制 {{Aldehyde dehydrogenase|酵素|Alcohol dehydrogenase}}"],
+  feat: ["使用 Disulfiram 戒酒癮時會發生臉紅噁心嘔吐等不適症狀，乃血中乙醛代謝為乙酸的反應受抑制，{{乙醛|物質|乙醇}}濃度太高", "會引發 Disulfiram-like reaction 的藥物：Cephalosporin、{{Metronidazole|藥名}}、Griseofulvin"] });
 
 /* ================= 心血管島（26～33） ================= */
 isleA("cardio", "心血管島", { ground: "#E8A9B6", light: "#F0C2CB", cliff: "#C27A89" });
