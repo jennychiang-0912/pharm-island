@@ -767,6 +767,19 @@ PI.map = (function () {
     const title = K.title || chapterOf(K.chapter).name;
     const cat = catOf(chapterOf(K.chapter).cat) || {};
     const g = el("g", { class: "k-tree k-sign", "data-tree": key, tabindex: 0, role: "button", "aria-label": `${title}知識樹：打開背景知識` });
+    if (PI.SIGN_ON_LAND) {   // 世界地圖：告示牌改成章節號碼牌（和左邊章節列表的圓形章號同一個樣子），點一下一樣打開告示牌題目
+      const ch = chapterOf(K.chapter), no = String(ch.no ?? ch.id).replace(/^.*:/, "");
+      const tipN = el("title"); tipN.textContent = `第 ${no} 章 ${ch.name}・告示牌（點一下看題目）`;
+      const art = el("g", { class: "k-sign-art k-num-sign" });
+      const num = el("text", { class: "k-num", y: -4 }); num.textContent = no;
+      const cap = el("text", { class: "k-num-cap", y: 21 }); cap.textContent = "告示牌";
+      art.append(
+        el("circle", { class: "k-hit", r: 46 }),
+        el("circle", { r: 38, fill: cat.tint || "#E4F1DA", stroke: cat.color || "#7FB069", "stroke-width": 5 }),
+        num, cap);
+      g.append(tipN, art);
+      return g;
+    }
     const sign = el("g", { class: "k-sign-art", transform: "translate(0,6) scale(1.3)" });   // 島上只有告示牌
     const tip = el("title"); tip.textContent = `${title}・知識樹（點一下看背景知識）`;
     const badge = el("g", { class: "k-badge", transform: "translate(0,-19)" });
