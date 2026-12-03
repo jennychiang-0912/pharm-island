@@ -162,7 +162,8 @@
   // 藥化（medchem.js）自己把 PI.MAP.clusterGap 設成 22（它自己單科頁面用的「大洲間隔」），
   // 但 PI.MAP 是五科共用的全域設定，這個值會一路留到合併地圖，害其他科目之間隔的海也變超大、
   // 看起來像一堆各自偏遠的小島而不是五塊大洲——在這裡蓋掉，重新設一個合併地圖專用的間隔。
-  window.PI.MAP.clusterGap = 6;
+  window.PI.MAP.clusterGap = 0.4;
+  window.PI.MAP.compact = true;     // 各地區往中間靠攏，拼成一整塊大陸   // 地區之間只隔一道窄海峽，看起來是同一塊大陸
   // 每科只留一座大島（真正的「五大洲」）：把同一科的所有島（藥化原本一章一座、生藥分生藥／配醣體／中藥…）併成一塊陸地，
   // 章節變成同一座島上的區塊。只影響世界地圖，各科自己的頁面還是原本的島。陸地顏色用該科第一座島的配色。
   (function () {
@@ -175,9 +176,17 @@
     });
     const assigned = new Set(PI.LANDMASSES.flatMap(l => l.chapters));   // 沒有被分到島的章節也併進自己那一科
     PI.CHAPTERS.filter(ch => !assigned.has(ch.id)).forEach(ch => { const b = bySub.get(String(ch.id).split(":")[0]); if (b) b.chapters.push(ch.id); });
-    // 每科一洲：照真實的洲輪廓長（格子最多的藥化是亞洲），位置也大致照世界地圖排（angle：從亞洲往哪個方向找位置）
-    const SHAPE = { medchem: ["asia", 0, 0], pharmaceutics: ["europe", 202, 1], amulet: ["africa", 148, 2], analysis: ["america", 182, 3], pharmacognosy: ["oceania", 30, 4] };
-    bySub.forEach((l, sub) => { const s = SHAPE[sub]; if (s) Object.assign(l, { shape: s[0], angle: s[1], order: s[2], spread: 0.3 }); });
+    // 每科一個地區，拼成一整塊奇幻大陸（參考艾爾登法環的交界地）：輪廓不規則，有半島、海灣、內陸湖，地區之間只隔一道窄海峽。
+    // shape：雜訊參數（seed 換了形狀就換；asp>1 橫長、<1 直長；rot 旋轉；bays 海灣數；lakes 內陸湖數）
+    // angle：從藥化（最大、在東北）往哪個方向找位置；order：擺放順序
+    const SHAPE = {
+      medchem:       { shape: { seed: 11, asp: 1.3, rot: -10, bays: 3, lakes: 1 }, angle: 0,   order: 0 },
+      amulet:        { shape: { seed: 23, asp: 0.7, rot: 5,   bays: 3, lakes: 3 }, angle: 178, order: 1 },   // 西邊，直長、多湖
+      analysis:      { shape: { seed: 37, asp: 1.1, rot: 0,   bays: 4, lakes: 0 }, angle: 118, order: 2 },   // 西南
+      pharmaceutics: { shape: { seed: 52, asp: 1.0, rot: 20,  bays: 3, lakes: 1 }, angle: 62,  order: 3 },   // 東南
+      pharmacognosy: { shape: { seed: 68, asp: 1.2, rot: -15, bays: 4, lakes: 1 }, angle: 92,  order: 4 },   // 正南
+    };
+    bySub.forEach((l, sub) => { const s = SHAPE[sub]; if (s) Object.assign(l, s, { spread: 0.45 }); });
     PI.LANDMASSES = [...bySub.values()].sort((a, b) => (a.order ?? 9) - (b.order ?? 9));
     PI.CLUSTERS = Object.fromEntries([...bySub.keys()].map(sub => [sub + ":all", NAMES[sub] || sub]));
     PI.CLUSTER_RING = {}; PI.CLUSTER_DIR = {};
@@ -188,8 +197,8 @@
 <script src="js/state.js?v=20261117k"></script>
 <script src="js/edits.js?v=20261108a"></script>
 <script src="js/sync.js?v=20261117a"></script>
-<script src="js/continents.js?v=20261203a"></script>
-  <script src="js/map.js?v=20261203m"></script>
+<script src="js/continents.js?v=20261203b"></script>
+  <script src="js/map.js?v=20261203q"></script>
 <script src="js/quiz.js?v=20261118b"></script>
 <script src="js/app.js?v=20261203f"></script>
 </body>

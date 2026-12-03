@@ -302,6 +302,34 @@ PI.map = (function () {
       rel.forEach(([x, y]) => placedCells.push([land.center.x + x, land.center.y + y]));
       placedLands.push({ ...land.center, rad: land.radius });
     });
+    // 2b) PI.MAP.compact（世界地圖）：各塊陸地一小步一小步往整體中心靠，直到和別塊只隔 clusterGap 格海——拼成一整塊大陸
+    if (PI.MAP.compact && lands.length > 1) {
+      const need = cGap + SQ3 * R, rels = lands.map(landCellsRel);
+      const key = (i, j) => i + "," + j;
+      const clearOf = i => {   // 第 i 塊的格子和其他塊都隔夠遠嗎（分桶加速）
+        const grid = new Map();
+        lands.forEach((l, j) => { if (j === i) return; rels[j].forEach(([x, y]) => { const px = l.center.x + x, py = l.center.y + y, k = key(Math.floor(px / need), Math.floor(py / need)); (grid.get(k) || grid.set(k, []).get(k)).push([px, py]); }); });
+        return C => rels[i].every(([x, y]) => { const px = C.x + x, py = C.y + y, a = Math.floor(px / need), b = Math.floor(py / need);
+          for (let u = a - 1; u <= a + 1; u++) for (let v = b - 1; v <= b + 1; v++) { const B = grid.get(key(u, v)); if (B) for (const q of B) if (Math.hypot(px - q[0], py - q[1]) < need) return false; }
+          return true; });
+      };
+      for (let it = 0; it < 120; it++) {
+        let moved = false;
+        const gx = lands.reduce((s, l, i) => s + l.center.x * rels[i].length, 0) / rels.flat().length;
+        const gy = lands.reduce((s, l, i) => s + l.center.y * rels[i].length, 0) / rels.flat().length;
+        lands.forEach((l, i) => {
+          const dx = gx - l.center.x, dy = gy - l.center.y, d = Math.hypot(dx, dy); if (d < R) return;
+          const ok = clearOf(i);
+          // 直接往中心走；被擋住就斜著滑（±40°、±75°），才能繞過別塊的半島再靠近
+          outer: for (const st of [R * 2, R * 0.8, R * 0.3]) for (const a of [0, 0.7, -0.7, 1.3, -1.3]) {
+            const ux = (dx * Math.cos(a) - dy * Math.sin(a)) / d, uy = (dx * Math.sin(a) + dy * Math.cos(a)) / d;
+            const C = { x: l.center.x + ux * st, y: l.center.y + uy * st };
+            if (Math.hypot(gx - C.x, gy - C.y) < d - st * 0.25 && ok(C)) { l.center = C; moved = true; break outer; }
+          }
+        });
+        if (!moved) break;
+      }
+    }
     // 3) 套用位置
     islands.forEach(isl => {
       const land = landOf.get(isl.chapter);
@@ -451,7 +479,20 @@ PI.map = (function () {
     const C = PI.MAP.coast, P = land.def.palette || { ground: "#B4D69A", light: "#C5E2AA", cliff: "#8CB57A" };
     const all = land.regions.flatMap(r => r.cells);
     const occ = all.filter(c => PI.state.statusOf(c) === "occupied");
-    if (!occ.length) { land.bounds = null; land.groundEls = null; return; }
+    // 世界地圖：還沒佔領的陸地也先畫成一片淺灘（像地圖上未探索的區域），整塊大陸的輪廓一眼看得出來
+    if (PI.SIGN_ON_LAND && all.length) {
+      const V0 = [...Array(6)].map((_, i) => { const a = Math.PI / 180 * (60 * i - 90); return [Math.cos(a), Math.sin(a)]; });
+      const ghost = r => all.map(c => V0.map(([vx, vy], i) => (i ? "L" : "M") + (c.x + r * vx).toFixed(1) + "," + (c.y + r * vy).toFixed(1)).join("") + "Z").join("");
+      g.append(el("path", { d: ghost(R * 1.45), fill: C.shallow, "fill-opacity": .45, class: "t-ghost" }),
+               el("path", { d: ghost(R * 1.06), fill: P.light || "#C5E2AA", "fill-opacity": .32, class: "t-ghost" }));
+    }
+    if (!occ.length) {
+      // 世界地圖有畫淺灘：範圍用整塊陸地（畫面外才會被拿下來）；單科頁面沒有地形就沒有範圍
+      if (PI.SIGN_ON_LAND && all.length) { const ax = all.map(c => c.x), ay = all.map(c => c.y), p0 = R * 1.6;
+        land.bounds = { minX: Math.min(...ax) - p0, minY: Math.min(...ay) - p0, maxX: Math.max(...ax) + p0, maxY: Math.max(...ay) + p0 }; }
+      else land.bounds = null;
+      land.groundEls = null; return;
+    }
     const xs = occ.map(c => c.x), ys = occ.map(c => c.y), pad = R * 1.8;
     land.bounds = { minX: Math.min(...xs) - pad, minY: Math.min(...ys) - pad, maxX: Math.max(...xs) + pad, maxY: Math.max(...ys) + pad + 24 };
     const V = [...Array(6)].map((_, i) => { const a = Math.PI / 180 * (60 * i - 90); return [Math.cos(a), Math.sin(a)]; });

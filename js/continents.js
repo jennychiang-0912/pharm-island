@@ -58,7 +58,55 @@
     });
     return main;
   }
+  /* ---------- 奇幻大陸（像艾爾登法環的交界地）：用雜訊長出不規則的地區 ----------
+     每個地區有：幾個大方向的突出（半島）、海岸的碎邊、被咬進去的海灣、內陸湖（湖裡不放格子，畫出來就是水）。 */
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function vnoise(seed) {   // 平滑的 2D 數值雜訊（-1～1）
+    const h = (i, j) => { let x = Math.imul(i, 374761393) ^ Math.imul(j, 668265263) ^ Math.imul(seed, 2246822519); x = Math.imul(x ^ (x >>> 13), 1274126177); return (((x ^ (x >>> 16)) >>> 0) / 4294967296) * 2 - 1; };
+    const sm = t => t * t * (3 - 2 * t);
+    const n = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = sm(x - i), fy = sm(y - j);
+      const a = h(i, j), b = h(i + 1, j), c = h(i, j + 1), d = h(i + 1, j + 1);
+      return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; };
+    return (x, y) => n(x, y) * 0.6 + n(x * 2.1 + 17, y * 2.1 - 9) * 0.28 + n(x * 4.3 - 5, y * 4.3 + 31) * 0.12;
+  }
+  function fantasy(o) {
+    const R = rng(o.seed), N = vnoise(o.seed), W = vnoise(o.seed + 99);
+    const lobes = [2, 3, 4, 5].map(k => ({ k, a: (0.06 + R() * 0.16) * (k === 2 ? 1.4 : 1), p: R() * Math.PI * 2 }));
+    const bays = [...Array(o.bays ?? 3)].map(() => { const t = R() * Math.PI * 2; return { x: Math.cos(t) * (0.95 + R() * 0.15), y: Math.sin(t) * (0.95 + R() * 0.15), r: 0.22 + R() * 0.16 }; });
+    const lakes = [...Array(o.lakes ?? 0)].map(() => { const t = R() * Math.PI * 2, d = 0.25 + R() * 0.3; return { x: Math.cos(t) * d, y: Math.sin(t) * d, r: 0.1 + R() * 0.08 }; });
+    const rot = (o.rot || 0) * Math.PI / 180, asp = o.asp || 1;
+    return (x0, y0) => {
+      let x = (x0 * Math.cos(rot) + y0 * Math.sin(rot)) / asp, y = (-x0 * Math.sin(rot) + y0 * Math.cos(rot)) * asp;
+      x += W(x * 1.6, y * 1.6) * 0.22; y += W(x * 1.6 + 40, y * 1.6 - 40) * 0.22;   // 扭一下，邊才不會圓滾滾
+      const th = Math.atan2(y, x), rho = Math.hypot(x, y);
+      let edge = 1 + lobes.reduce((s, l) => s + l.a * Math.cos(l.k * th - l.p), 0) + N(Math.cos(th) * 2.2, Math.sin(th) * 2.2) * 0.22;
+      if (rho > edge) return false;
+      if (bays.some(b => Math.hypot(x - b.x, y - b.y) < b.r)) return false;
+      if (lakes.some(b => Math.hypot(x - b.x, y - b.y) < b.r * (1 + N(x * 5, y * 5) * 0.3))) return false;
+      return true;
+    };
+  }
+  // 任意形狀函數 f(x,y)（大約在 -1.5～1.5 內）→ 六角格陸地，格數 ≈ n
+  function maskFrom(f, n) {
+    const at = k => { const out = new Set(), rMax = Math.ceil(2 / (1.5 * k)) + 1, qMax = Math.ceil(2 / (SQ3 * k)) + rMax + 1;
+      for (let r = -rMax; r <= rMax; r++) for (let q = -qMax; q <= qMax; q++) {
+        const x = k * SQ3 * (q + r / 2), y = k * 1.5 * r; if (Math.abs(x) > 2 || Math.abs(y) > 2) continue;
+        let c = f(x, y) ? 1 : 0; for (let t = 0; t < 6; t++) { const a = Math.PI / 3 * t + Math.PI / 6; if (f(x + Math.cos(a) * k * 0.6, y + Math.sin(a) * k * 0.6)) c++; }
+        if (c >= 4) out.add(q + "," + r);
+      } return connect(out); };
+    let lo = 0.004, hi = 1, best = null;
+    for (let it = 0; it < 30; it++) { const k = Math.sqrt(lo * hi), m = at(k); if (m.size >= n * 1.03) { lo = k; best = m; } else hi = k; }
+    return recenter(best || at(lo));
+  }
+  function recenter(set) {
+    const pts = [...set].map(P), mx = pts.reduce((s, p) => s + p[0] + p[1] / 2, 0) / pts.length, my = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+    let c0 = pts[0], cd = Infinity;
+    pts.forEach(p => { const d = Math.hypot(p[0] + p[1] / 2 - mx, (p[1] - my) * 0.866); if (d < cd) { cd = d; c0 = p; } });
+    return new Set(pts.map(p => (p[0] - c0[0]) + "," + (p[1] - c0[1])));
+  }
+  // shape 可以是真實的洲名（"asia"…），也可以是 { seed, asp, rot, bays, lakes } 的奇幻地區
   PI.continentMask = function (name, n) {
+    if (name && typeof name === "object") return n ? maskFrom(fantasy(name), n) : null;
     const g = grid(name); if (!g || !n) return null;
     // 二分搜尋格子大小，讓陸地格數 ≈ 要放的格子數（多留 3%）
     let lo = 0.05, hi = 30, best = null;
