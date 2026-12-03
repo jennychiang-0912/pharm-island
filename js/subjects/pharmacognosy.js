@@ -1271,36 +1271,35 @@ PI.KNOWLEDGE.ch4 = {
   sections: [
     { id: "lipid", title: "壹、脂質", items: [
       { title: "合成與代謝", source: SRC5 + " p.37",
+        text: "1. 以 {{Acetyl-CoA|成分|Malonyl-CoA/Mevalonate/Butyryl-ACP}} 為主體，Malonyl-CoA 為原料 (意即 Malonyl-CoA 為脂肪酸鏈延長的 C 來源)\n2. 需 ATP、NADPH、{{Mn²⁺|成分|Mg²⁺/Ca²⁺/Fe³⁺}}、ACP({{醯基載體蛋白|名詞|輔酶 A/脂肪酸合成酶/去飽和酶}})參與\n3. ★飽和脂肪酸的生合成：(每一循環會增加 {{2|數值|1/3/4}} 個碳長) (★沒有出現 {{deacetylation|反應|decarboxylation/reduction/dehydration}})；飽和脂肪酸 —{{去飽和酶|酵素|ACP/lipase/Mn²⁺}}→ 不飽和脂肪酸",
+        images: ["assets/knowledge/pcog/fatty-acid-synthesis.jpg"] },
+      { title: "成分分類與特性", source: SRC5 + " p.37", plain: true,
         points: [
-          "以 {{Acetyl-CoA|成分|Malonyl-CoA/Mevalonate/Butyryl-ACP}} 為主體，Malonyl-CoA 為原料（意即 Malonyl-CoA 為脂肪酸鏈延長的 C 來源）",
-          "需 ATP、NADPH、{{Mn²⁺|成分|Mg²⁺/Ca²⁺/Fe³⁺}}、ACP（{{醯基載體蛋白|名詞|輔酶 A/脂肪酸合成酶/去飽和酶}}）參與",
-          "★飽和脂肪酸的生合成：每一循環會增加 {{2|數值|1/3/4}} 個碳長（★沒有出現 {{deacetylation|反應|decarboxylation/reduction/dehydration}}）；飽和脂肪酸經{{去飽和酶|酵素|ACP/lipase/Mn²⁺}} → 不飽和脂肪酸",
-          "流程：① Acetate-Malonate Pathway：Acetyl-CoA ＋ CO₂（耗 1 ATP）→ Malonyl-CoA（3C）；② 和 ACP 結合、③ {{Decarboxylation|反應|Reduction/Dehydration/Hydrolysis}}（每個 cycle 增加 2 個碳）→ Acetoacetyl-ACP（4C）；④ Reduction、⑤ Dehydration、⑥ Reduction → Butyryl-ACP（4C）；⑦ 鏈的延長（2C/cycle）、⑧ 水解後釋出 ACP、⑨ 得到想要的脂肪酸"
+          "一、分類：(有多種分法，以下列出此整理表的分類)",
+          "> Fatty/Fixed oil(液體)、Fats(固體或半固體)：主要由★{{三酸甘油酯|結構|蠟酸烷基酯/磷脂質/膽固醇}}(triacylglycerol)組成",
+          "> Wax(蠟)：高分子量值鏈脂肪酸＋高分子量{{一級直鏈醇|結構|甘油/膽固醇/二級醇}}經縮合反應而得",
+          "二、特性：",
+          "> 1. 脂質鑑定(用以檢測 fixed oil 的特性、品質、純度)",
+          "> (1) 酸價：中和 1g 檢品中的{{游離脂肪酸|名詞|酯類/不飽和雙鍵/甘油}}所需 KOH 之 mg 數 → 表示游離脂肪酸含量",
+          "> (2) 酯價：使 1g 檢品中的酯{{皂化|反應|中和/氧化/氫化}}所需 KOH 之 mg 數 → 表示酯類含量",
+          "> 皂化價：酸價＋酯價 → 表示游離脂肪酸和酯類含量",
+          "> (3) 碘價：{{100g|數值|1g/10g/1000g}} 檢品之脂肪或油所能吸收碘的 g 數 → 表示{{不飽和程度|性質|游離脂肪酸含量/酯類含量/皂化程度}}(碘價越高，不飽和雙鍵越多)，<100：非乾性油；>120：乾性油",
+          "> 2. 可用於 IM 注射：花生油(Peanut oil)、玉米油(Corn oil)、芝麻油(Sesame oil)、{{棉花籽油|生藥中文名|椰子油/亞麻仁油/蓖麻子油}}(Cottonseed oil)",
+          "> 3. 可用於 Eternal Nutrition Therapy：★{{椰子油|生藥中文名|橄欖油/亞麻仁油/棉花籽油}}(Coconut oil)(有 8 or 10C 的中鏈結構)、玉米油(Corn oil)、紅花籽油(Safflower oil)",
+          "> 4. 哺乳動物缺乏某些去飽和酶，無法形成 ω3 和 ω6 脂肪酸，需從食物獲取，為必須脂肪酸，例：{{Linoleic acid(18:2), Linolenic acid(18:3)|成分|Lauric acid, Myristic acid/Palmitic acid, Stearic acid/Oleic acid, Euric acid}}"
         ] },
-      { title: "成分分類與特性", source: SRC5 + " p.37",
+      { title: "其他", source: SRC5 + " p.43", plain: true,
         points: [
-          "Fatty/Fixed oil（液體）、Fats（固體或半固體）：主要由★{{三酸甘油酯|結構|蠟酸烷基酯/磷脂質/膽固醇}}（triacylglycerol）組成",
-          "Wax（蠟）：高分子量值鏈脂肪酸 ＋ 高分子量{{一級直鏈醇|結構|甘油/膽固醇/二級醇}}經縮合反應而得",
-          "脂質鑑定：酸價：中和 1g 檢品中的{{游離脂肪酸|名詞|酯類/不飽和雙鍵/甘油}}所需 KOH 之 mg 數 → 表示游離脂肪酸含量",
-          "脂質鑑定：酯價：使 1g 檢品中的酯{{皂化|反應|中和/氧化/氫化}}所需 KOH 之 mg 數 → 表示酯類含量；皂化價 ＝ 酸價 ＋ 酯價 → 表示游離脂肪酸和酯類含量",
-          "脂質鑑定：碘價：{{100g|數值|1g/10g/1000g}} 檢品之脂肪或油所能吸收碘的 g 數 → 表示{{不飽和程度|性質|游離脂肪酸含量/酯類含量/皂化程度}}（碘價越高，不飽和雙鍵越多）；< 100：非乾性油；> 120：乾性油",
-          "可用於 IM 注射：花生油、玉米油、芝麻油、{{棉花籽油|生藥中文名|椰子油/亞麻仁油/蓖麻子油}}",
-          "可用於 Eternal Nutrition Therapy：★{{椰子油|生藥中文名|橄欖油/亞麻仁油/棉花籽油}}（有 8 or 10C 的中鏈結構）、玉米油、紅花籽油",
-          "哺乳動物缺乏某些去飽和酶，無法形成 ω3 和 ω6 脂肪酸，需從食物獲取，為必須脂肪酸，例：{{Linoleic acid（18:2）、Linolenic acid（18:3）|成分|Lauric acid、Myristic acid/Palmitic acid、Stearic acid/Oleic acid、Euric acid}}"
-        ] },
-      { title: "其他：脂肪酸分類小總覽", source: SRC5 + " p.43",
-        points: [
-          "飽和脂肪酸：月桂酸（lauric acid, {{12C|數值|14C/16C/18C}}）、肉豆蔻酸（myristic acid, 14C）、棕梠油酸（palmitic acid, 16C）、硬脂酸（stearic, 18C）",
-          "不飽和脂肪酸：油酸（oleic acid, {{18:1|數值|18:2/18:3/22:1}}）、亞麻油酸（linoleic acid, 18:2）、次亞麻油酸（linolenic acid, 18:3）；★{{氫化|反應|皂化/水解/乙醯化}}為半固體可避免酸敗",
-          "不飽和環狀脂肪酸：大風子油酸（chaulmoogric acid，可治{{痲瘋|疾病|肺結核/牛皮癬/白斑症}}）、次大風子油酸（hydnocarpic acid）",
-          "有光學活性：{{蓖麻油酸|成分|大風子油酸/芥酸/油酸}}（riciholeic acid，★[R-(Z)]-12-Hydroxy-9-octadecenoic acid）→ 具瀉下作用"
-        ] },
-      { title: "其他：依不飽和度分類（油脂吸收空氣中氧的能力）", source: SRC5 + " p.43",
-        points: [
-          "乾性油（Drying oil，碘價 > {{120|數值|100/80/150}}）：不飽和度最高，空氣中易氧化形成薄膜，常用於油漆，如：亞麻仁油、★紅花籽油（次亞麻油酸比例最高 55–81%）、大豆油",
-          "半乾性油（Semidrying oil，碘價 100–120）：介於乾性及非乾性間，如：{{芝麻油、棉花籽油、玉米油|生藥中文名|亞麻仁油、紅花籽油、大豆油/花生油、橄欖油/椰子油、棕櫚油}}",
-          "非乾性油（Nonedrying oil，碘價 < 100）：含較少甚至不含不飽和鍵",
-          "脂肪油與蘇丹三號（Sudan Ⅲ）作用會呈{{紅色|顏色|藍色/黑綠色/黃色}}"
+          "一、脂肪酸分類小總覽：",
+          "> 1. 飽和脂肪酸：月桂酸(lauric acid, {{12C|數值|14C/16C/18C}})、肉豆蔻酸(myristic acid, 14C)、棕梠油酸(palmitic acid, 16C)、硬脂酸(stearic, 18C)",
+          "> 2. 不飽和脂肪酸：油酸(oleic acid, {{18:1|數值|18:2/18:3/22:1}})、亞麻油酸(linoleic acid, 18:2)、次亞麻油酸(linolenic acid, 18:3) ★{{氫化|反應|皂化/水解/乙醯化}}為半固體可避免酸敗",
+          "> 3. 不飽和環狀脂肪酸：大風子油酸(chaulmoogric acid,可治{{痲瘋|疾病|肺結核/牛皮癬/白斑症}})、次大風子油酸(hydnocarpic acid)",
+          "> 4. 有光學活性：{{蓖麻油酸|成分|大風子油酸/芥酸/油酸}}(riciholeic acid, ★[R-(Z)]-12-Hydroxy-9-octadecenoic acid) → 具瀉下作用",
+          "二、脂肪油的另一種分類法：依不飽和度(油脂吸收空氣中氧的能力)",
+          "> 1. 乾性油(Drying oil，碘價>{{120|數值|100/80/150}})：不飽和度最高，空氣中易氧化形成薄膜，常用於油漆，如：亞麻仁油(Linseed oil)、★紅花籽油(Safflower oil，次亞麻油酸比例最高 55-81%)、大豆油(Soybean oil)",
+          "> 2. 半乾性油(Semidrying oil，碘價 100~120)：介於乾性及非乾性間，如：{{芝麻油(Sesame oil)、棉花籽油(Cottonseed oil)、玉米油|生藥中文名|亞麻仁油、紅花籽油、大豆油/花生油、橄欖油/椰子油、棕櫚油}}",
+          "> 3. 非乾性油(Nonedrying oil，碘價<100)：含較少甚至不含不飽和鍵",
+          "三、脂肪油與蘇丹三號(Sudan Ⅲ)作用會呈{{紅色|顏色|藍色/黑綠色/黃色}}"
         ] }
     ] }
   ]
