@@ -1079,7 +1079,7 @@ PI.map = (function () {
   }
   const FOCUS_CELL_PX = 230;               // 按「目前挑戰的格子」時，一格在畫面上大約多寬（px）
   const focusK = () => FOCUS_CELL_PX / (SQ3 * R);
-  function limits() { const f = fitScale(bounds); return { min: f * 0.6, max: Math.max(f * 4, 1.6, focusK()) }; }
+  function limits() { const f = fitScale(bounds); return { min: f, max: Math.max(f * 4, 1.6, focusK()) }; }
   function clamp() {
     // 讓地圖至少有一部分留在畫面裡，不會被拖到看不見
     const { w, h } = size(), m = 80;
@@ -1112,6 +1112,10 @@ PI.map = (function () {
     const { min, max } = limits();
     const k = Math.max(min, Math.min(max, view.k * factor));
     view.x = px - (px - view.x) * (k / view.k); view.y = py - (py - view.y) * (k / view.k); view.k = k;
+    if (factor < 1 && k === min) {   // 縮到底：整張地圖置中
+      const { w, h } = size();
+      view.x = w / 2 - (bounds.minX + bounds.maxX) / 2 * k; view.y = h / 2 - (bounds.minY + bounds.maxY) / 2 * k;
+    }
     clamp(); apply();
   }
   function zoomBy(factor) { const { w, h } = size(); zoomAt(factor, w / 2, h / 2); }
